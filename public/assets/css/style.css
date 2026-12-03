@@ -1,0 +1,425 @@
+/* ==========================================
+   1. FONTES OFICIAIS DO PROJETO
+========================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Red+Hat+Mono:wght@400;500;600&family=Red+Hat+Text:wght@400;500;600;700&display=swap');
+
+/* ==========================================
+   2. CONFIGURAÇÕES GLOBAIS
+========================================== */
+
+/* Padronização dos elementos */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Comportamento da página */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Configurações gerais do documento */
+body {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #171719;
+    background-color: #F5F5F3;
+    min-height: 100vh;
+}
+
+/* Padronização dos títulos */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Red Hat Text', sans-serif;
+}
+
+/* Padronização dos códigos */
+code, pre {
+    font-family: 'Red Hat Mono', monospace;
+}
+
+/* Imagens adaptáveis */
+img {
+    display: block;
+    max-width: 100%;
+}
+
+/* Área principal do conteúdo */
+main {
+    width: 100%;
+}
+
+/* ==========================================
+   3. CABEÇALHO PRINCIPAL
+========================================== */
+
+.cabecalho {
+    width: 100%;
+    min-height: 88px;
+    margin: 0;
+    padding: 16px 40px;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+
+    background-color: #FFFFFF;
+    border-bottom: 1px solid #E6E6E2;
+}
+
+/* Logo completa no cabeçalho */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    text-decoration: none;
+    flex-shrink: 0;
+    justify-self: start;
+}
+
+/* Símbolo da marca */
+.logo-simbolo {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+}
+
+/* Animação de rotação do símbolo da marca */
+@keyframes girarLogo {
+    0% {
+        transform: rotate(0deg);
+    }
+
+    50% {
+        transform: rotate(90deg);
+    }
+
+    100% {
+        transform: rotate(0deg);
+    }
+}
+
+/* Aplicação da animação somente no símbolo */
+.logo-simbolo {
+    animation: girarLogo 1s ease-in-out;
+    transform-origin: center;
+}
+
+/* Nome da plataforma */
+.logo-texto {
+    width: 140px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Navegação principal */
+.menu-principal {
+    display: flex;
+    align-items: center;
+    justify-self: center;
+}
+
+/* Lista de links */
+.menu-lista {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 32px;
+
+    list-style: none;
+}
+
+/* Links do menu */
+.menu-lista a {
+    display: inline-block;
+    padding: 8px 0;
+
+    font-family: 'Red Hat Text', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #171719;
+
+    text-decoration: none;
+    transition: color 120ms ease-out;
+}
+
+/* Interação com os links */
+.menu-lista a:hover,
+.menu-lista a:focus-visible {
+    color: #C92335;
+}
+
+/* Link da página inicial */
+.menu-lista a[href="#inicio"] {
+    color: #C92335;
+}
+
+/* ==========================================
+   4. SEÇÃO INICIAL — HERO SECTION
+========================================== */
+
+.secao-inicio {
+    width: 100%;
+    max-width: 1200px;
+    min-height: 480px;
+    margin: 0 auto;
+    padding: 64px 24px;
+    background-color: #F5F5F3;
+
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    align-items: center;
+    gap: 48px;
+}
+
+/* Conteúdo textual */
+.inicio-conteudo {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Selo de identificação */
+.inicio-selo {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    margin-bottom: 20px;
+    padding: 6px 12px;
+
+    background-color: #ECECE9;
+    border-radius: 9999px;
+
+    font-family: 'Red Hat Text', sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    color: #5C5C60;
+}
+
+/* Pequeno indicador vermelho do selo */
+.inicio-selo::before {
+    content: "";
+    width: 7px;
+    height: 7px;
+
+    background-color: #C92335;
+    border-radius: 50%;
+}
+
+/* Título principal */
+.inicio-conteudo h1 {
+    max-width: 580px;
+    margin-bottom: 20px;
+
+    font-size: 42px;
+    line-height: 1.15;
+    font-weight: 700;
+    color: #171719;
+}
+
+/* Texto de apresentação */
+.inicio-descricao {
+    max-width: 560px;
+    margin-bottom: 28px;
+
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    color: #5C5C60;
+}
+
+/* Área dos botões */
+.inicio-acoes {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* Botão principal */
+.botao-principal {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 12px 18px;
+
+    background-color: #C92335;
+    border: 1px solid #C92335;
+    border-radius: 8px;
+
+    font-family: 'Red Hat Text', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #FFFFFF;
+
+    text-decoration: none;
+    transition: background-color 120ms ease-out;
+}
+
+/* Interação do botão principal */
+.botao-principal:hover {
+    background-color: #A91D2D;
+}
+
+/* Botão secundário */
+.botao-secundario {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 12px 18px;
+
+    background-color: #FFFFFF;
+    border: 1px solid #D4D4D0;
+    border-radius: 8px;
+
+    font-family: 'Red Hat Text', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    color: #171719;
+
+    text-decoration: none;
+    transition: border-color 120ms ease-out,
+                color 120ms ease-out;
+}
+
+.botao-secundario svg {
+    width: 22px;
+    height: 22px;
+    color: #C7254E;
+    stroke: #C7254E;
+}
+
+/* Interação do botão secundário */
+.botao-secundario:hover {
+    border-color: #C92335;
+    color: #C92335;
+}
+
+/* Área da imagem */
+.inicio-imagem {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Fotografia de Alan Turing */
+.imagem-alan-turing {
+    width: 100%;
+    max-width: 380px;
+    max-height: 400px;
+
+    object-fit: contain;
+    border-radius: 12px;
+}
+
+/* ==========================================
+   5. RODAPÉ PRINCIPAL
+========================================== */
+
+.rodape {
+    width: 100%;
+    background-color: #FFFFFF;
+    border-top: 1px solid #E6E6E2;
+}
+
+/* Conteúdo interno do rodapé */
+.rodape-conteudo {
+    width: calc(100% - 48px);
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 48px 0;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 64px;
+}
+
+/* Área institucional */
+.rodape-institucional {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Logo completa */
+.logo-completa {
+    width: 180px;
+    height: auto;
+    object-fit: contain;
+}
+
+/* Descrição institucional */
+.rodape-descricao {
+    max-width: 420px;
+    margin-top: 20px;
+
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #5C5C60;
+}
+
+/* Área de identificação */
+.rodape-identificacao {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+/* Título da identificação */
+.rodape-identificacao h3 {
+    margin-bottom: 16px;
+
+    font-family: 'Red Hat Text', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: #171719;
+}
+
+/* Informações do grupo */
+.rodape-grupo {
+    margin-bottom: 12px;
+
+    font-size: 14px;
+    font-weight: 600;
+    color: #171719;
+}
+
+/* Lista de integrantes */
+.rodape-integrantes {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    list-style: none;
+}
+
+/* Nomes dos integrantes */
+.rodape-integrantes li {
+    font-family: 'Instrument Sans', sans-serif;
+    font-size: 14px;
+    color: #5C5C60;
+}
+
+/* Faixa de direitos autorais */
+.rodape-direitos {
+    width: 100%;
+    padding: 20px 24px;
+
+    border-top: 1px solid #E6E6E2;
+    text-align: center;
+}
+
+/* Texto dos direitos autorais */
+.rodape-direitos p {
+    font-size: 12px;
+    color: #777777;
+}
