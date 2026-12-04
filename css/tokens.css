@@ -1,0 +1,82 @@
+/* Arquivo: tokens.css
+   Função: centraliza a paleta e os valores visuais do CRIPTO Laboratório.
+   Uso: carregado por includes/head.php antes dos estilos próprios.
+   Data: 2026-12-03.
+*/
+
+/* ===== TOKENS DA MARCA E SOBREPOSIÇÃO DO BOOTSTRAP ===== */
+:root {
+    /* Vermelho institucional usado em ações principais e estados ativos. */
+    --cor-primaria: #C92335;
+    --cor-sobre-primaria: #FFFFFF;
+    --cor-primaria-container: #FFEDEB;
+    --cor-sobre-primaria-container: #680011;
+
+    /* Cores de superfície mantêm o conteúdo claro e legível. */
+    --cor-superficie: #FFFFFF;
+    --cor-sobre-superficie: #171719;
+    --cor-fundo-claro: #F5F5F3;
+    --cor-superficie-2: #ECECE9;
+    --cor-superficie-3: #E2E2DE;
+    --cor-texto-variante: #5C5C60;
+    --cor-cinza-secundario: #777777;
+    --cor-borda: #D4D4D0;
+    --cor-borda-suave: #E6E6E2;
+
+    /* Tons escuros são reservados para painéis técnicos e rodapé. */
+    --cor-painel-escuro: #171719;
+    --cor-sobre-painel-escuro: #FFFFFF;
+    --cor-painel-escuro-suave: #A1A1A6;
+
+    /* Estados semânticos distinguem acerto, erro e aviso. */
+    --cor-sucesso: #15803D;
+    --cor-sobre-sucesso: #FFFFFF;
+    --cor-sucesso-container: #DCFCE7;
+    --cor-sobre-sucesso-container: #14532D;
+    --cor-erro: #BA1A1A;
+    --cor-sobre-erro: #FFFFFF;
+    --cor-erro-container: #FFDAD6;
+    --cor-sobre-erro-container: #410002;
+    --cor-alerta: #B45309;
+    --cor-sobre-alerta: #FFFFFF;
+    --cor-alerta-container: #FEF3C7;
+    --cor-sobre-alerta-container: #78350F;
+
+    /* A escala usa múltiplos de quatro para manter os espaçamentos consistentes. */
+    --espaco-1: 4px;
+    --espaco-2: 8px;
+    --espaco-3: 16px;
+    --espaco-4: 24px;
+    --espaco-5: 32px;
+    --espaco-secao: 64px;
+    --margem-pagina: 24px;
+    --largura-conteudo: 1200px;
+
+    /* Cantos e tempos seguem o sistema visual aprovado. */
+    --raio-botao: 8px;
+    --raio-card: 12px;
+    --raio-pilula: 9999px;
+    /* Aliases explícitos mantêm os componentes novos ligados à escala de cantos existente. */
+    --raio-padrao: var(--raio-botao);
+    --raio-md: var(--raio-card);
+    --raio-total: var(--raio-pilula);
+    --duracao-interacao: 120ms;
+    --duracao-painel: 220ms;
+    --curva-painel: cubic-bezier(0.2, 0, 0, 1);
+
+    /* O Bootstrap usa estas variáveis para herdar as cores da marca. */
+    --bs-primary: var(--cor-primaria);
+    --bs-primary-rgb: 201, 35, 53;
+    --bs-secondary: var(--cor-texto-variante);
+    --bs-secondary-rgb: 92, 92, 96;
+    --bs-body-bg: var(--cor-fundo-claro);
+    --bs-body-color: var(--cor-sobre-superficie);
+    --bs-body-font-family: "Instrument Sans", sans-serif;
+    --bs-border-color: var(--cor-borda-suave);
+    --bs-border-radius: var(--raio-botao);
+    --bs-border-radius-sm: 4px;
+    --bs-border-radius-lg: var(--raio-card);
+    --bs-link-color: var(--cor-primaria);
+    --bs-link-hover-color: var(--cor-primaria);
+    --bs-focus-ring-color: rgb(201 35 53 / 25%);
+}

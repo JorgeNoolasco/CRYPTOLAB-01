@@ -1,0 +1,101 @@
+/* Arquivo: formulario.css
+   Função: organiza avisos, formulários, hashes e blocos de código da demonstração.
+   Uso: carregado por includes/head.php depois dos componentes compartilhados.
+   Data: 2026-12-03.
+*/
+
+/* ===== AVISO E FORMULÁRIO ===== */
+/* Agrupa o aviso fixo em uma faixa legível acima da demonstração. */
+.secao-aviso-senha {
+    position: sticky;
+    z-index: 900;
+    top: 72px;
+    padding-block: 10px;
+    background: var(--cor-superficie);
+}
+
+/* Alinha o ícone com o aviso sem alterar o fluxo do texto. */
+.aviso-ficticio {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    border-color: #f1d68b;
+    color: #4b3b16;
+}
+
+/* Cria uma superfície consistente para cada envio de formulário. */
+.painel-formulario {
+    padding: clamp(20px, 4vw, 32px);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: 16px;
+    background: var(--cor-superficie);
+    box-shadow: 0 10px 30px rgb(24 35 54 / 6%);
+}
+
+/* ===== HASHES E EXPLICAÇÕES ===== */
+/* Diferencia o hash do restante do texto e permite sua quebra em telas estreitas. */
+.cartao-hash {
+    padding: 24px;
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: 16px;
+    background: #171719;
+    color: #f8fafc;
+}
+
+/* Mantém o rótulo junto ao hash sem sugerir que a senha está visível. */
+.rotulo-senha-ficticia {
+    margin-bottom: 12px;
+    color: #cbd5e1;
+    font-size: 14px;
+}
+
+/* Suaviza a nota que diferencia a máscara ilustrativa da entrada digitada. */
+.texto-hash-apoio {
+    color: #475569;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+/* Permite ler hashes longos sem ampliar a página horizontalmente. */
+.valor-hash {
+    display: block;
+    overflow-wrap: anywhere;
+    color: #a7f3d0;
+    font-family: var(--fonte-mono);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* Usa a cor semântica apenas para destacar o painel explicativo. */
+.painel-explicacao {
+    padding: clamp(20px, 4vw, 28px);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: 16px;
+    background: var(--cor-superficie);
+}
+
+/* Mantém exemplos técnicos legíveis e roláveis sem vazar da tela. */
+.bloco-codigo {
+    overflow-x: auto;
+    margin: 18px 0 0;
+    padding: 18px;
+    border-radius: 12px;
+    background: #171719;
+    color: #e5e7eb;
+    font-family: var(--fonte-mono);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+/* Reaplica o fundo escuro também ao elemento code para neutralizar Bootstrap. */
+.bloco-codigo code {
+    color: inherit;
+    white-space: pre;
+}
+
+/* Mantém os links das referências visíveis no fundo claro e com foco evidente. */
+.referencias-php a {
+    color: var(--cor-primaria);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
