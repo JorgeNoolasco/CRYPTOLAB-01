@@ -59,7 +59,7 @@ html {
 /* ===== LAYOUT ===== */
 /* Limita a leitura a 1200px e preserva a margem mínima nas telas estreitas. */
 .site-container {
-    width: min(100% - (2 * var(--margem-pagina)), var(--largura-conteudo));
+    width: min(var(--largura-conteudo), calc(100% - var(--margem-pagina) - var(--margem-pagina)));
     margin-inline: auto;
 }
 

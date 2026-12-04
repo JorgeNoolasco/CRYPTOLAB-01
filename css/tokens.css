@@ -56,6 +56,10 @@
     --raio-botao: 8px;
     --raio-card: 12px;
     --raio-pilula: 9999px;
+    /* Aliases explícitos mantêm os componentes novos ligados à escala de cantos existente. */
+    --raio-padrao: var(--raio-botao);
+    --raio-md: var(--raio-card);
+    --raio-total: var(--raio-pilula);
     --duracao-interacao: 120ms;
     --duracao-painel: 220ms;
     --curva-painel: cubic-bezier(0.2, 0, 0, 1);

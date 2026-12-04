@@ -33,13 +33,13 @@ require __DIR__ . '/includes/cabecalho.php';
     require __DIR__ . '/includes/secoes/laboratorio.php';
     // Reproduz a prévia com quatro marcos e o link para a página de História.
     require __DIR__ . '/includes/secoes/previa-linha-do-tempo.php';
-    // Reserva a âncora Aprenda para o conteúdo teórico da próxima etapa.
+    // Inclui fundamentos, Cifra de César e glossário na âncora Aprenda.
     require __DIR__ . '/includes/secoes/aprenda.php';
-    // Reserva a âncora Técnicas para os exemplos e comparações da próxima etapa.
+    // Inclui comparações entre cifras, hash, codificação e TLS na âncora Técnicas.
     require __DIR__ . '/includes/secoes/tecnicas.php';
-    // Reserva a âncora Segurança para o conteúdo educativo da próxima etapa.
+    // Inclui princípios de segurança web e boas práticas na âncora Segurança.
     require __DIR__ . '/includes/secoes/seguranca.php';
-    // Reserva a âncora Quiz para cinco questões que serão incluídas na etapa de conteúdo.
+    // Inclui as cinco perguntas com feedback imediato na âncora Quiz.
     require __DIR__ . '/includes/secoes/quiz.php';
     // Fecha o conteúdo com a seção de alerta do protótipo.
     require __DIR__ . '/includes/secoes/encerramento.php';

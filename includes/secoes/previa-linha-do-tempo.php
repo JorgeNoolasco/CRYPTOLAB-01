@@ -33,7 +33,7 @@
                 <div class="timeline-preview-card">
                     <span class="timeline-preview-data">Século I a.C.</span>
                     <h3 class="card-titulo mb-2">Cifra de César</h3>
-                    <p class="card-texto">Deslocamento fixo de letras no alfabeto para mensagens militares.</p>
+                    <p class="card-texto">Deslocamento fixo de letras no alfabeto para proteger cartas reservadas.</p>
                 </div>
             </article>
 

@@ -38,6 +38,8 @@
     <link href="css/base.css" rel="stylesheet">
     <!-- Carrega os componentes visuais compartilhados pelas páginas. -->
     <link href="css/componentes.css" rel="stylesheet">
+    <!-- Carrega os estilos dos componentes interativos e dos conteúdos didáticos completos. -->
+    <link href="css/interacoes.css" rel="stylesheet">
     <!-- Carrega estilos dos formulários usados nas páginas de demonstração. -->
     <link href="css/formulario.css" rel="stylesheet">
 </head>
