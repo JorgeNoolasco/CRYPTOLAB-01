@@ -1,0 +1,109 @@
+/* Arquivo: base.css
+   Função: define a base tipográfica, o foco, o contêiner e as regras globais.
+   Uso: carregado depois de tokens.css por includes/head.php.
+   Data: 2026-12-03.
+*/
+
+/* ===== RESET ===== */
+/* Usa o mesmo cálculo de dimensões em todos os elementos. */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+/* Remove a margem padrão para que o espaçamento venha do sistema visual. */
+body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    background-color: var(--cor-fundo-claro);
+    color: var(--cor-sobre-superficie);
+    font-family: "Instrument Sans", sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+}
+
+/* ===== TIPOGRAFIA ===== */
+/* Reserva Red Hat Text para títulos e elementos de navegação. */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    color: var(--cor-sobre-superficie);
+    font-family: "Red Hat Text", sans-serif;
+}
+
+/* Mantém códigos e cifras monoespaçados para facilitar a comparação. */
+code,
+pre,
+.texto-mono {
+    font-family: "Red Hat Mono", monospace;
+}
+
+/* Evita que imagens ultrapassem a largura disponível no celular. */
+img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+}
+
+/* Permite rolagem suave, respeitando a preferência do sistema operacional abaixo. */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 96px;
+}
+
+/* ===== LAYOUT ===== */
+/* Limita a leitura a 1200px e preserva a margem mínima nas telas estreitas. */
+.site-container {
+    width: min(100% - (2 * var(--margem-pagina)), var(--largura-conteudo));
+    margin-inline: auto;
+}
+
+/* Garante que o conteúdo principal ocupe a largura da página. */
+main {
+    width: 100%;
+}
+
+/* ===== ACESSIBILIDADE ===== */
+/* Mostra um contorno claro e visível quando o usuário navega pelo teclado. */
+:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 3px;
+}
+
+/* Mantém o link de salto fora da tela até receber foco. */
+.skip-link {
+    position: absolute;
+    z-index: 2000;
+    top: var(--espaco-2);
+    left: var(--espaco-2);
+    padding: var(--espaco-2) var(--espaco-3);
+    transform: translateY(-180%);
+    border-radius: var(--raio-botao);
+    background: var(--cor-painel-escuro);
+    color: var(--cor-sobre-painel-escuro);
+}
+
+/* Traz o link de salto para a área visível quando recebe foco. */
+.skip-link:focus {
+    transform: translateY(0);
+}
+
+/* Desliga animações e rolagem suave quando o usuário pede movimento reduzido. */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
