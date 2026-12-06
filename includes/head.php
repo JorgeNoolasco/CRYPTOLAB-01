@@ -42,5 +42,7 @@
     <link href="css/interacoes.css" rel="stylesheet">
     <!-- Carrega estilos dos formulários usados nas páginas de demonstração. -->
     <link href="css/formulario.css" rel="stylesheet">
+    <!-- Os scripts diferidos são executados após a leitura do documento HTML. -->
+    <?php require __DIR__ . '/scripts.php'; ?>
 </head>
 <body>

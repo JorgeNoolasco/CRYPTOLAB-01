@@ -34,12 +34,16 @@ Não use uma senha real nesta página. O formulário não grava dados; a demonst
 
 | Caminho | Finalidade |
 | --- | --- |
-| `index.php` | Página inicial com conteúdo, laboratório e equipe |
+| `index.php` | Entrada principal com as seções da página inicial |
 | `historia.php` | Linha do tempo interativa e fontes dos oito marcos |
 | `demo-senha.php` | Demonstração PHP de `password_hash()` e `password_verify()` |
-| `includes/` | Cabeçalho, rodapé, seções e dados históricos |
+| `api/` | Adaptadores PHP das rotas da Vercel; `api/index.php` encaminha `/` e `/index.php` para a página principal |
+| `includes/` | Cabeçalho, navegação, seções, scripts, rodapé e dados históricos |
+| `assets/img/` | Imagens compartilhadas do site |
 | `css/` | Tokens visuais, estilos base, componentes e interações |
 | `js/` | Navegação, abas e demonstrações didáticas |
+| `app/` e `resources/data/` | Classes de aplicação e dados JSON mantidos no projeto |
+| `scripts/` | Preparação dos arquivos estáticos para o build da Vercel |
 | `docs/` | SQL de referência, requisitos, estrutura, documentação técnica e plano de testes |
 | `evidencias/` | Instruções para guardar capturas de tela da revisão |
 

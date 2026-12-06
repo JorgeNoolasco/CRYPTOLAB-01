@@ -1,7 +1,7 @@
 /*
  * Arquivo: js/linha-do-tempo.js
  * Função: controla seleção, teclado, hash da URL e exemplos dos oito marcos.
- * Uso: carregado por includes/rodape.php; só inicializa se existir a linha do tempo.
+ * Uso: carregado por includes/scripts.php; só inicializa se existir a linha do tempo.
  * Data: 2026-12-03.
  */
 

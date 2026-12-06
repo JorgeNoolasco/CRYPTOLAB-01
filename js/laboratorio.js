@@ -1,7 +1,7 @@
 /*
  * Arquivo: js/laboratorio.js
  * Função: controla a navegação por abas do painel de demonstrações do laboratório.
- * Uso: carregado por includes/rodape.php e ativado somente na página inicial.
+ * Uso: carregado por includes/scripts.php e ativado somente na página inicial.
  * Data: 2026-12-03.
  */
 

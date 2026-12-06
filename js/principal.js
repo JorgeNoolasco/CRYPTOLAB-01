@@ -1,6 +1,6 @@
 /* Arquivo: js/principal.js
    Função: controla a abertura e o fechamento da navegação em telas pequenas.
-   Uso: carregado no rodapé compartilhado por includes/rodape.php.
+   Uso: carregado com defer por includes/scripts.php.
    Data: 2026-12-03.
 */
 

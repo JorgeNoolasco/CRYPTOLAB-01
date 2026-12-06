@@ -112,6 +112,6 @@ require __DIR__ . '/includes/cabecalho.php';
 <!-- fim: conteúdo principal -->
 
 <?php
-// Inclui rodapé e scripts compartilhados, inclusive o controlador da linha do tempo.
+// Inclui o rodapé institucional como último elemento do body.
 require __DIR__ . '/includes/rodape.php';
 ?>

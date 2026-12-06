@@ -298,6 +298,6 @@ $consulta-&gt;execute([
 <!-- fim: conteúdo principal -->
 
 <?php
-// Inclui a identificação institucional e fecha body e html.
+// Inclui o rodapé institucional como último elemento do body.
 require __DIR__ . '/includes/rodape.php';
 ?>

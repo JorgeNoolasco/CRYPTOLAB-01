@@ -46,6 +46,6 @@ require __DIR__ . '/includes/cabecalho.php';
 <!-- fim: conteúdo principal -->
 
 <?php
-// Inclui a identificação institucional e fecha body e html.
+// Inclui o rodapé institucional como último elemento do body.
 require __DIR__ . '/includes/rodape.php';
 ?>
