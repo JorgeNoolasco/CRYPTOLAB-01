@@ -18,15 +18,10 @@
                 experimente na prática os mecanismos utilizados para proteger dados e senhas.
             </p>
             <div class="hero-acoes">
-                <a class="botao-destaque" href="#por-que-aprender">
+                <a class="botao-destaque" href="#aprenda">
                     Conhecer a criptografia
                     <!-- aria-hidden evita anunciar o ícone que apenas reforça o destino do link. -->
                     <span class="material-symbols-outlined" aria-hidden="true">arrow_downward</span>
-                </a>
-                <a class="botao-secundario" href="#quiz">
-                    <!-- aria-hidden remove o ícone decorativo da leitura do link. -->
-                    <span class="material-symbols-outlined" aria-hidden="true">quiz</span>
-                    Quiz
                 </a>
             </div>
         </div>

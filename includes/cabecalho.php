@@ -20,7 +20,7 @@ $paginaAtual = $paginaAtual ?? 'inicio';
                 <img src="assets/img/logo.png" width="426" height="136" alt="CRIPTO Laboratório">
             </a>
 
-            <!-- Links do desktop aparecem quando há largura para os sete itens do menu. -->
+            <!-- Links do desktop aparecem quando há largura para os seis itens do menu. -->
             <div class="desktop-navigation align-items-center gap-2">
                 <ul class="navbar-nav site-nav flex-row align-items-center">
                     <li class="nav-item">
@@ -43,9 +43,6 @@ $paginaAtual = $paginaAtual ?? 'inicio';
                     <li class="nav-item">
                         <a class="nav-link" href="index.php#seguranca">Segurança</a>
                     </li>
-                    <li class="nav-item">
-                        <a class="nav-link" href="index.php#quiz">Quiz</a>
-                    </li>
                 </ul>
 
                 <!-- O botão principal leva à área prática sem criar um novo item de menu. -->
@@ -60,8 +57,7 @@ $paginaAtual = $paginaAtual ?? 'inicio';
                 type="button"
                 aria-label="Abrir menu de navegação"
                 aria-expanded="false"
-                aria-controls="menu-movel"
-            >
+                aria-controls="menu-movel">
                 <span class="material-symbols-outlined" aria-hidden="true">menu</span>
             </button>
         </div>
@@ -78,7 +74,6 @@ $paginaAtual = $paginaAtual ?? 'inicio';
                 <a class="nav-link" href="index.php#tecnicas">Técnicas</a>
                 <a class="nav-link" href="index.php#laboratorio">Laboratório</a>
                 <a class="nav-link" href="index.php#seguranca">Segurança</a>
-                <a class="nav-link" href="index.php#quiz">Quiz</a>
             </nav>
             <!-- Repete a ação de destaque fora da lista fixa de sete itens do menu. -->
             <div class="site-container pt-2">

@@ -25,7 +25,7 @@ require __DIR__ . '/includes/cabecalho.php';
 <!-- ===== CONTEÚDO PRINCIPAL ===== -->
 <main id="conteudo-principal">
     <?php
-    // Mantém a introdução visual aprovada como a primeira seção da página.
+    // Mantém a introdução visual como a primeira seção da página.
     require __DIR__ . '/includes/secoes/hero.php';
     // Apresenta os três motivos do protótipo para estudar criptografia.
     require __DIR__ . '/includes/secoes/porque-aprender.php';
@@ -39,8 +39,6 @@ require __DIR__ . '/includes/cabecalho.php';
     require __DIR__ . '/includes/secoes/tecnicas.php';
     // Inclui princípios de segurança web e boas práticas na âncora Segurança.
     require __DIR__ . '/includes/secoes/seguranca.php';
-    // Inclui as cinco perguntas com feedback imediato na âncora Quiz.
-    require __DIR__ . '/includes/secoes/quiz.php';
     // Fecha o conteúdo com a seção de alerta do protótipo.
     require __DIR__ . '/includes/secoes/encerramento.php';
     // Coloca a identificação da equipe antes do rodapé, sem adicioná-la ao menu.

@@ -50,7 +50,7 @@
 <script src="js/cripto/sha256.js" defer></script>
 <!-- Os controladores só se conectam quando seus contêineres existem nesta página. -->
 <script src="js/laboratorio.js" defer></script>
-<script src="js/quiz.js" defer></script>
 <script src="js/linha-do-tempo.js" defer></script>
 </body>
+
 </html>

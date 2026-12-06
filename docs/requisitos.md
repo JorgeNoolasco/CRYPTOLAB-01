@@ -2,9 +2,9 @@
 
 ## Navegação e conteúdo
 
-- [x] Página Início com menu de sete itens, âncoras, cabeçalho e rodapé institucional.
+- [x] Página Início com menu de seis itens, âncoras, cabeçalho e rodapé institucional.
 - [x] Página História com oito marcos, navegação por teclado, mini exemplos e fontes.
-- [x] Âncoras Aprenda, Técnicas, Laboratório, Segurança e Quiz dentro de Início.
+- [x] Âncoras Aprenda, Técnicas, Segurança e Laboratório dentro de Início.
 - [x] Seção final de equipe fora da lista do menu.
 
 ## Demonstrações educativas
@@ -16,7 +16,6 @@
 - [x] AES-GCM, PBKDF2, salt aleatório e Base64 com Web Crypto.
 - [x] SHA-256, comparação de entrada e demonstração de salt.
 - [x] Hash de senha em PHP com `password_hash()` e verificação com `password_verify()`.
-- [x] Quiz com cinco perguntas, retorno imediato, pontuação e gabarito.
 
 ## Segurança, acessibilidade e documentação
 

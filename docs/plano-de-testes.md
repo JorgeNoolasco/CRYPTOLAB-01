@@ -10,7 +10,6 @@ Roteiro manual para a revisão da plataforma. Preencha **Resultado observado** d
 | Campo vazio | Envie o formulário sem preencher a senha. | A validação do navegador ou do servidor apresenta uma orientação compreensível. | |
 | Salt independente | Gere dois hashes da mesma senha em uma única execução. | Os textos dos hashes são diferentes e os dois verificam a mesma tentativa. | |
 | Teclado na linha do tempo | Abra `historia.php`; use Tab, setas, Home e End nos marcos. | Foco visível, um seletor ativo, painel correto e estado “Marco N de 8”. | |
-| Quiz completo | Responda às cinco questões e altere uma resposta já selecionada. | Feedback é atualizado; pontuação reflete as escolhas; gabarito aparece após todas. | |
 | Layout em 360 px | Abra Início e História em viewport de 360 px e percorra as seções. | Não há rolagem horizontal da página; menus, tabela e linha do tempo continuam acessíveis. | |
 | Laboratório por teclado | Abra as abas e navegue com setas, Home e End. | Uma aba selecionada por vez, painel correspondente visível e foco perceptível. | |
 | AES-GCM local | Em `localhost`, cifre texto fictício, decifre e altere um caractere do pacote. | Mensagem original retorna; pacote alterado ou frase errada falha na autenticação. | |

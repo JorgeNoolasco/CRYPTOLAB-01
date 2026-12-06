@@ -7,4 +7,4 @@ Guarde as capturas de tela produzidas durante a revisão manual nesta pasta. Use
 - `senha-correta.png`: confirmação de uma tentativa correta.
 - `senha-incorreta.png`: rejeição de uma tentativa incorreta.
 
-Inclua também imagens de História, quiz ou laboratório quando forem úteis para registrar a validação visual. Não é necessário guardar capturas com senhas reais.
+Inclua também imagens de História ou laboratório quando forem úteis para registrar a validação visual. Não é necessário guardar capturas com senhas reais.

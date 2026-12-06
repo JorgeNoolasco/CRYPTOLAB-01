@@ -18,7 +18,7 @@ Plataforma educativa em português brasileiro para estudar criptografia, histór
    ```
 
 3. Acesse `http://localhost:8000` no navegador.
-4. Use o menu para abrir História, Aprenda, Técnicas, Laboratório, Segurança e Quiz.
+4. Use o menu para abrir História, Aprenda, Técnicas, Laboratório e Segurança.
 
 ## Demonstração de senha
 
@@ -34,12 +34,12 @@ Não use uma senha real nesta página. O formulário não grava dados; a demonst
 
 | Caminho | Finalidade |
 | --- | --- |
-| `index.php` | Página inicial com conteúdo, laboratório, quiz e equipe |
+| `index.php` | Página inicial com conteúdo, laboratório e equipe |
 | `historia.php` | Linha do tempo interativa e fontes dos oito marcos |
 | `demo-senha.php` | Demonstração PHP de `password_hash()` e `password_verify()` |
-| `includes/` | Cabeçalho, rodapé, seções, dados históricos e perguntas |
+| `includes/` | Cabeçalho, rodapé, seções e dados históricos |
 | `css/` | Tokens visuais, estilos base, componentes e interações |
-| `js/` | Navegação, abas, quiz e demonstrações didáticas |
+| `js/` | Navegação, abas e demonstrações didáticas |
 | `docs/` | SQL de referência, requisitos, estrutura, documentação técnica e plano de testes |
 | `evidencias/` | Instruções para guardar capturas de tela da revisão |
 

@@ -1,6 +1,6 @@
 /*
  * Arquivo: interacoes.css
- * Função: estiliza linha do tempo, laboratório, tabelas, quiz e blocos didáticos.
+ * Função: estiliza linha do tempo, laboratório, tabelas e blocos didáticos.
  * Uso: carregado depois dos componentes compartilhados por includes/head.php.
  * Data: 2026-12-03.
  */
@@ -201,9 +201,7 @@
 
 /* Esconde painéis inativos mesmo quando uma regra de layout define display. */
 .painel-marco[hidden],
-.laboratorio-painel[hidden],
-.quiz-gabarito[hidden],
-.quiz-explicacao[hidden] {
+.laboratorio-painel[hidden] {
     display: none !important;
 }
 
@@ -421,92 +419,6 @@
 .diagrama-tls-nota {
     fill: var(--cor-texto-variante);
     font: 500 14px "Instrument Sans", sans-serif;
-}
-
-/* ===== QUIZ E IDENTIFICAÇÃO DA EQUIPE ===== */
-/* Divide as perguntas em blocos com borda visível e espaçamento constante. */
-.quiz-pergunta {
-    min-width: 0;
-    margin: 0 0 16px;
-    padding: clamp(16px, 3vw, 24px);
-    border: 1px solid var(--cor-borda-suave);
-    border-radius: var(--raio-md);
-    background: var(--cor-superficie);
-}
-
-/* Deixa o enunciado principal visualmente distinto das alternativas. */
-.quiz-pergunta legend {
-    float: none;
-    width: 100%;
-    margin-bottom: 14px;
-    font-family: "Red Hat Text", sans-serif;
-    font-size: 18px;
-    font-weight: 700;
-}
-
-/* Mostra a numeração acima da pergunta para orientar a progressão. */
-.quiz-numero {
-    display: block;
-    margin-bottom: 5px;
-    color: var(--cor-primaria);
-    font-size: 13px;
-    text-transform: uppercase;
-}
-
-/* Empilha opções com área de toque maior que 44px. */
-.quiz-opcao {
-    display: flex;
-    min-height: 44px;
-    align-items: center;
-    gap: 10px;
-    padding: 8px 10px;
-    border-radius: var(--raio-padrao);
-}
-
-/* Mantém o botão de opção visível e clicável. */
-.quiz-opcao input {
-    width: 18px;
-    height: 18px;
-    flex: 0 0 auto;
-    accent-color: var(--cor-primaria);
-}
-
-/* Faz o rótulo ocupar a área disponível da opção. */
-.quiz-opcao label {
-    flex: 1;
-    cursor: pointer;
-}
-
-/* Reserva altura para o retorno imediato e mantém leitura de acerto textual. */
-.quiz-feedback {
-    min-height: 24px;
-    margin: 8px 0 0;
-    font-weight: 700;
-}
-
-/* Identifica resposta correta por cor e texto. */
-.quiz-correto {
-    color: #176b38;
-}
-
-/* Identifica resposta incorreta por cor e texto. */
-.quiz-incorreto {
-    color: #a32132;
-}
-
-/* Separa a explicação da mensagem de estado da alternativa. */
-.quiz-explicacao {
-    margin: 8px 0 0;
-    color: var(--cor-texto-variante);
-}
-
-/* Destaca o total e o gabarito quando as cinco perguntas estiverem respondidas. */
-.quiz-pontuacao,
-.quiz-gabarito {
-    padding: var(--espaco-4);
-    border: 1px solid var(--cor-borda-suave);
-    border-radius: var(--raio-md);
-    background: var(--cor-fundo-claro);
 }
 
 /* Mantém a identificação institucional com separação das listas associadas. */

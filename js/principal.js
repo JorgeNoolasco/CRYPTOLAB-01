@@ -90,6 +90,6 @@ function inicializarMenuMovel() {
 inicializarMenuMovel(); // Prepara a navegação após o carregamento diferido deste arquivo.
 
 // ===== COMO TESTAR =====
-// 1. Com a janela abaixo de 1200px, clique no botão de menu: os sete links devem aparecer.
+// 1. Com a janela abaixo de 1200px, clique no botão de menu: os seis links devem aparecer.
 // 2. Com o menu aberto, escolha “História”: o painel deve fechar e o navegador deve abrir historia.php.
 // 3. Abra o menu e pressione Escape: o painel deve fechar e o foco deve voltar ao botão.
