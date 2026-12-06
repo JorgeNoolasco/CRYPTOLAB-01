@@ -18,7 +18,7 @@ Plataforma educativa em português brasileiro para estudar criptografia, histór
    ```
 
 3. Acesse `http://localhost:8000` no navegador.
-4. Use o menu para abrir História, Aprenda, Técnicas, Laboratório e Segurança.
+4. Use o menu para abrir História, Aprenda, Técnicas, Segurança e Laboratório.
 
 ## Demonstração de senha
 

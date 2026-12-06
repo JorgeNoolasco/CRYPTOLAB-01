@@ -16,19 +16,18 @@
             <p class="texto-apoio">As atividades desta página rodam no seu navegador. Os exemplos clássicos e de números pequenos servem para aprender conceitos, não para proteger dados.</p>
         </header>
 
-        <!-- O card PHP fica destacado porque demonstra a API de hash de senhas indicada para aplicações PHP. -->
-        <article class="card-elevated laboratorio-senha-destaque mb-4">
+        <!-- O hash SHA-256 abre o laboratório e recebe destaque visual. -->
+        <article class="card-elevated laboratorio-hash-destaque mb-4">
             <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
                 <div class="d-flex align-items-start gap-3">
-                    <span class="icone-caixa" aria-hidden="true"><span class="material-symbols-outlined">password</span></span>
+                    <span class="icone-caixa" aria-hidden="true"><span class="material-symbols-outlined">tag</span></span>
                     <div>
-                        <h3 class="h5 mb-1">Hash de senha com PHP</h3>
-                        <p class="card-texto mb-0">Gere dois hashes com salt aleatório e confira uma tentativa usando <code>password_verify()</code>.</p>
+                        <h3 class="h5 mb-1">Hash SHA-256 no navegador</h3>
+                        <p class="card-texto mb-0">Altere um caractere e compare os resumos. Um salt aleatório muda a saída de cada demonstração.</p>
                     </div>
                 </div>
-                <a class="botao-destaque flex-shrink-0" href="demo-senha.php">Abrir demonstração PHP</a>
+                <a class="botao-destaque flex-shrink-0" href="#painel-lab-sha256">Abrir demonstração SHA-256</a>
             </div>
-            <p class="aviso-provisorio mt-3 mb-0">Use apenas uma senha fictícia. Esta atividade não guarda dados, e a senha digitada não é devolvida na página.</p>
         </article>
 
         <!-- role tablist agrupa os botões que alternam os oito painéis independentes do laboratório. -->
@@ -37,6 +36,7 @@
                 <?php
                 // Mantém rótulos e identificadores simples para a navegação acessível dos painéis.
                 $abasLaboratorio = [
+                    ['id' => 'sha256', 'rotulo' => 'SHA-256'],
                     ['id' => 'escitala', 'rotulo' => 'Escítala'],
                     ['id' => 'cesar', 'rotulo' => 'César'],
                     ['id' => 'frequencia', 'rotulo' => 'Frequência'],
@@ -44,7 +44,6 @@
                     ['id' => 'diffie-hellman', 'rotulo' => 'Diffie–Hellman'],
                     ['id' => 'rsa', 'rotulo' => 'RSA'],
                     ['id' => 'aes', 'rotulo' => 'AES-GCM'],
-                    ['id' => 'sha256', 'rotulo' => 'SHA-256'],
                 ];
                 foreach ($abasLaboratorio as $indiceAba => $abaLaboratorio):
                 ?>
@@ -58,7 +57,7 @@
 
             <!-- ===== DEMONSTRAÇÃO: escítala ===== -->
             <!-- role tabpanel associa os controles da cifra ao seletor Escítala. -->
-            <section class="laboratorio-painel is-ativo" id="painel-lab-escitala" role="tabpanel" aria-labelledby="aba-lab-escitala" tabindex="0" data-painel-lab>
+            <section class="laboratorio-painel" id="painel-lab-escitala" role="tabpanel" aria-labelledby="aba-lab-escitala" tabindex="0" data-painel-lab hidden>
                 <h3 class="h4">Escítala: reordene as letras</h3>
                 <p class="texto-apoio mb-4">A transposição move a posição das letras. Este modelo de grade é uma simplificação, e a atribuição histórica da escítala como cifra é debatida.</p>
                 <div class="row g-3 align-items-end">
@@ -173,7 +172,7 @@
 
             <!-- ===== DEMONSTRAÇÃO: SHA-256 ===== -->
             <!-- role tabpanel associa hashes e comparação ao seletor SHA-256. -->
-            <section class="laboratorio-painel" id="painel-lab-sha256" role="tabpanel" aria-labelledby="aba-lab-sha256" tabindex="0" data-painel-lab hidden>
+            <section class="laboratorio-painel laboratorio-painel-hash is-ativo" id="painel-lab-sha256" role="tabpanel" aria-labelledby="aba-lab-sha256" tabindex="0" data-painel-lab>
                 <h3 class="h4">SHA-256, efeito avalanche e salt</h3>
                 <p class="texto-apoio mb-3">Altere um caractere e compare os resumos. Um salt aleatório muda a saída de cada demonstração. SHA-256 simples não substitui o hash lento de senhas.</p>
                 <div class="row g-3">
@@ -191,6 +190,20 @@
             </section>
             <!-- fim: demonstração SHA-256 -->
         </div>
+        <!-- A demonstração PHP de senhas continua disponível como atividade complementar. -->
+        <article class="card-elevated mt-4">
+            <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
+                <div class="d-flex align-items-start gap-3">
+                    <span class="icone-caixa" aria-hidden="true"><span class="material-symbols-outlined">password</span></span>
+                    <div>
+                        <h3 class="h5 mb-1">Hash de senha com PHP</h3>
+                        <p class="card-texto mb-0">Gere dois hashes com salt aleatório e confira uma tentativa usando <code>password_verify()</code>.</p>
+                    </div>
+                </div>
+                <a class="botao-destaque flex-shrink-0" href="demo-senha.php">Abrir demonstração PHP</a>
+            </div>
+            <p class="aviso-provisorio mt-3 mb-0">Use apenas uma senha fictícia. Esta atividade não guarda dados, e a senha digitada não é devolvida na página.</p>
+        </article>
     </div>
 </section>
 <!-- fim: explorar o laboratório -->

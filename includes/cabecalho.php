@@ -38,10 +38,10 @@ $paginaAtual = $paginaAtual ?? 'inicio';
                         <a class="nav-link" href="index.php#tecnicas">Técnicas</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php#laboratorio">Laboratório</a>
+                        <a class="nav-link" href="index.php#seguranca">Segurança</a>
                     </li>
                     <li class="nav-item">
-                        <a class="nav-link" href="index.php#seguranca">Segurança</a>
+                        <a class="nav-link" href="index.php#laboratorio">Laboratório</a>
                     </li>
                 </ul>
 
@@ -72,10 +72,10 @@ $paginaAtual = $paginaAtual ?? 'inicio';
                 <a class="nav-link" href="historia.php" <?= $paginaAtual === 'historia' ? 'aria-current="page"' : '' ?>>História</a>
                 <a class="nav-link" href="index.php#aprenda">Aprenda</a>
                 <a class="nav-link" href="index.php#tecnicas">Técnicas</a>
-                <a class="nav-link" href="index.php#laboratorio">Laboratório</a>
                 <a class="nav-link" href="index.php#seguranca">Segurança</a>
+                <a class="nav-link" href="index.php#laboratorio">Laboratório</a>
             </nav>
-            <!-- Repete a ação de destaque fora da lista fixa de sete itens do menu. -->
+            <!-- Repete a ação de destaque fora da lista principal de navegação. -->
             <div class="site-container pt-2">
                 <a class="botao-destaque" href="index.php#laboratorio">Explorar laboratório</a>
             </div>

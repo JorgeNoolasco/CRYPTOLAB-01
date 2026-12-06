@@ -2,7 +2,7 @@
 /*
  * Arquivo: includes/secoes/previa-linha-do-tempo.php
  * Função: mostra quatro marcos históricos como prévia da página História.
- * Uso: incluído por index.php depois do bloco do laboratório.
+ * Uso: incluído por index.php depois da introdução visual.
  * Data: 2026-12-03.
  */
 ?>

@@ -27,8 +27,6 @@ require __DIR__ . '/includes/cabecalho.php';
     <?php
     // Mantém a introdução visual como a primeira seção da página.
     require __DIR__ . '/includes/secoes/hero.php';
-    // Mantém o bloco do laboratório antes da prévia histórica.
-    require __DIR__ . '/includes/secoes/laboratorio.php';
     // Reproduz a prévia com quatro marcos e o link para a página de História.
     require __DIR__ . '/includes/secoes/previa-linha-do-tempo.php';
     // Inclui fundamentos, Cifra de César e glossário na âncora Aprenda.
@@ -41,6 +39,8 @@ require __DIR__ . '/includes/cabecalho.php';
     require __DIR__ . '/includes/secoes/encerramento.php';
     // Coloca a identificação da equipe antes do rodapé, sem adicioná-la ao menu.
     require __DIR__ . '/includes/secoes/equipe.php';
+    // Deixa o laboratório como a última seção antes do rodapé.
+    require __DIR__ . '/includes/secoes/laboratorio.php';
     ?>
 </main>
 <!-- fim: conteúdo principal -->

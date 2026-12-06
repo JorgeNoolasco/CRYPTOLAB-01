@@ -245,8 +245,8 @@
 }
 
 /* ===== PAINÉIS DO LABORATÓRIO ===== */
-/* Realça o card PHP como caminho de execução prática no servidor. */
-.laboratorio-senha-destaque {
+/* Realça o hash SHA-256 como primeira atividade da seção. */
+.laboratorio-hash-destaque {
     border-top: 4px solid var(--cor-primaria);
 }
 
@@ -287,6 +287,12 @@
     border-top: 0;
     border-radius: 0 0 var(--raio-md) var(--raio-md);
     background: var(--cor-superficie);
+}
+
+/* Dá mais ênfase ao painel SHA-256, que inicia o laboratório. */
+.laboratorio-painel-hash {
+    border: 2px solid var(--cor-primaria);
+    border-radius: var(--raio-md);
 }
 
 /* Mantém mensagens de saída em bloco com quebra segura em telas estreitas. */

@@ -31,8 +31,10 @@ function inicializarAbasLaboratorio() {
     const raiz = document.querySelector('[data-laboratorio]'); // Localiza o componente na página inicial.
     if (!raiz) return; // Não cria ouvintes nas páginas História e demonstração PHP.
     const abas = Array.from(raiz.querySelectorAll('[data-aba-lab]')); // Lê os controles em sua ordem documental.
-    const paineis = Array.from(raiz.querySelectorAll('[data-painel-lab]')); // Lê os painéis correspondentes aos controles.
-    if (abas.length !== paineis.length || !abas.length) return; // Evita estados incompletos caso o HTML seja alterado.
+    // Segue o vínculo aria-controls para preservar a correspondência entre aba e painel.
+    const paineis = abas.map((aba) => document.getElementById(aba.getAttribute('aria-controls')));
+    const paineisDaRaiz = raiz.querySelectorAll('[data-painel-lab]'); // Confere todos os painéis antes de ligar os controles.
+    if (!abas.length || paineisDaRaiz.length !== abas.length || paineis.some((painel) => !painel || !raiz.contains(painel))) return; // Evita estados incompletos caso o HTML seja alterado.
     abas.forEach((aba, indice) => { // Liga interação direta e navegação acessível.
         aba.addEventListener('click', () => selecionarDemoLaboratorio(abas, paineis, indice)); // Seleciona o painel após clique ou ativação padrão do botão.
         aba.addEventListener('keydown', (evento) => { // Implementa o padrão de setas de um conjunto de abas.
