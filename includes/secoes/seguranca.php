@@ -1,7 +1,7 @@
 <?php
 /*
  * Arquivo: includes/secoes/seguranca.php
- * Função: relaciona criptografia à tríade CIA e a práticas seguras na web.
+ * Função: relaciona criptografia à tríade CID e a práticas seguras na web.
  * Uso: incluído por index.php na âncora #seguranca.
  * Data: 2026-12-03.
  */
@@ -16,17 +16,17 @@
             <p class="texto-apoio">Criptografia ajuda a proteger informações, mas precisa trabalhar junto com desenvolvimento seguro, controles de acesso e cuidado com dados.</p>
         </header>
 
-        <!-- ===== SUBSEÇÃO: tríade CIA ===== -->
+        <!-- ===== SUBSEÇÃO: tríade CID ===== -->
         <!-- aria-labelledby nomeia os três princípios de segurança da informação. -->
-        <section class="bloco-seguranca mb-5" aria-labelledby="titulo-cia">
-            <h3 class="h4 mb-3" id="titulo-cia">3.8 e 4.1 Confidencialidade, integridade e disponibilidade</h3>
+        <section class="bloco-seguranca mb-5" aria-labelledby="titulo-cid">
+            <h3 class="h4 mb-3" id="titulo-cid">3.8 e 4.1 Confidencialidade, integridade e disponibilidade (CID)</h3>
             <div class="row row-cols-1 row-cols-md-3 g-3">
                 <div class="col"><article class="card-elevated h-100"><span class="material-symbols-outlined icone-destaque" aria-hidden="true">visibility_off</span><h4 class="h5">Confidencialidade</h4><p class="mb-0">A informação só deve ser acessada por pessoas e sistemas autorizados. Criptografia pode ajudar a protegê-la.</p></article></div>
                 <div class="col"><article class="card-elevated h-100"><span class="material-symbols-outlined icone-destaque" aria-hidden="true">verified_user</span><h4 class="h5">Integridade</h4><p class="mb-0">Alterações precisam ser detectadas ou controladas. Códigos de autenticação e assinaturas podem contribuir.</p></article></div>
                 <div class="col"><article class="card-elevated h-100"><span class="material-symbols-outlined icone-destaque" aria-hidden="true">schedule</span><h4 class="h5">Disponibilidade</h4><p class="mb-0">Pessoas autorizadas precisam conseguir usar os serviços e dados quando necessário.</p></article></div>
             </div>
         </section>
-        <!-- fim: subseção tríade CIA -->
+        <!-- fim: subseção tríade CID -->
 
         <!-- ===== SUBSEÇÃO: riscos comuns ===== -->
         <!-- aria-labelledby identifica o conjunto de riscos citados na situação de aprendizagem. -->
@@ -55,11 +55,11 @@
         </section>
         <!-- fim: subseção riscos web -->
 
-        <!-- ===== SUBSEÇÃO: hábitos e ética ===== -->
+        <!-- ===== SUBSEÇÃO: práticas para iniciantes ===== -->
         <!-- aria-labelledby associa as recomendações ao subtítulo de boas práticas. -->
         <section class="bloco-seguranca" aria-labelledby="titulo-praticas">
             <div class="row g-4">
-                <div class="col-12 col-lg-7">
+                <div class="col-12">
                     <article class="card-elevated h-100">
                         <h3 class="h4" id="titulo-praticas">4.3 Práticas para quem está começando</h3>
                         <ul class="lista-compacta mb-0">
@@ -72,16 +72,9 @@
                         </ul>
                     </article>
                 </div>
-                <div class="col-12 col-lg-5">
-                    <aside class="painel-curiosidade h-100">
-                        <h3 class="h5">Ética profissional</h3>
-                        <p>Teste apenas sistemas para os quais você tem autorização. Registre o que observou, preserve informações pessoais e comunique falhas pelos canais adequados.</p>
-                        <a href="demo-senha.php">Revisar a demonstração de senhas fictícias</a>
-                    </aside>
-                </div>
             </div>
         </section>
-        <!-- fim: subseção hábitos e ética -->
+        <!-- fim: subseção práticas para iniciantes -->
     </div>
 </section>
 <!-- fim: segurança -->
