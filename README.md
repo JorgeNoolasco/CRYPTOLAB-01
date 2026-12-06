@@ -1,3 +1,4 @@
+
 # CRIPTO Laboratório
 
 Plataforma educativa em português brasileiro para estudar criptografia, história dos métodos e segurança da informação. O site apresenta uma página inicial com seções por âncora, uma linha do tempo interativa e uma demonstração PHP de hash de senhas.
@@ -5,10 +6,7 @@ Plataforma educativa em português brasileiro para estudar criptografia, histór
 ## Requisitos
 
 - PHP 8.0 ou superior com a extensão padrão de hash habilitada.
-- Navegador atual. As demonstrações AES-GCM e SHA-256 usam Web Crypto e requerem `localhost` ou HTTPS.
-- Conexão com a internet para carregar Bootstrap 5.3.3 e as fontes externas já previstas no layout.
 
-Não é necessário instalar dependências com Composer, Node ou ferramentas de compilação. O projeto não conecta a banco de dados.
 
 ## Executar localmente
 
