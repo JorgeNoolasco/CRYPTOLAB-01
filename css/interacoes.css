@@ -338,27 +338,7 @@
     }
 }
 
-/* ===== TABELAS, GLOSSÁRIO E DIAGRAMA ===== */
-/* Mantém contorno, cantos e rolagem de tabelas comparativas. */
-.tabela-wrap {
-    border: 1px solid var(--cor-borda-suave);
-    border-radius: var(--raio-md);
-    background: var(--cor-superficie);
-}
-
-/* Realça cabeçalhos sem remover a alternância natural de leitura. */
-.tabela-cripto thead th {
-    background: var(--cor-painel-escuro);
-    color: var(--cor-sobre-painel-escuro);
-    font-family: "Red Hat Text", sans-serif;
-}
-
-/* Destaca a coluna que nomeia cada aspecto da tabela. */
-.tabela-cripto tbody th {
-    min-width: 125px;
-    color: var(--cor-sobre-superficie);
-}
-
+/* ===== GLOSSÁRIO E DIAGRAMA ===== */
 /* Organiza termos em cartões que podem fluir de uma a três colunas. */
 .glossario-grade {
     display: grid;
