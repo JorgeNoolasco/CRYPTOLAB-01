@@ -27,8 +27,6 @@ require __DIR__ . '/includes/cabecalho.php';
     <?php
     // Mantém a introdução visual como a primeira seção da página.
     require __DIR__ . '/includes/secoes/hero.php';
-    // Apresenta os três motivos do protótipo para estudar criptografia.
-    require __DIR__ . '/includes/secoes/porque-aprender.php';
     // Mantém o bloco do laboratório antes da prévia histórica.
     require __DIR__ . '/includes/secoes/laboratorio.php';
     // Reproduz a prévia com quatro marcos e o link para a página de História.
