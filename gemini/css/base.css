@@ -1,0 +1,393 @@
+/**
+ * Arquivo: css/base.css
+ * Descrição: Estilos globais de estrutura, tipografia editorial, acessibilidade,
+ *            container de 1200px, cabeçalho fixo responsivo e rodapé escuro.
+ * Usado por: includes/head.php (carregado após tokens.css em todas as páginas)
+ * Data: 2026-12-03
+ */
+
+/* ==========================================
+   1. RESET E CONFIGURAÇÕES GLOBAIS
+   ========================================== */
+html {
+    scroll-behavior: smooth; /* Rolagem suave ao clicar em âncoras do menu */
+}
+
+body {
+    background-color: var(--cor-superficie);
+    color: var(--cor-sobre-superficie);
+    font-family: var(--fonte-corpo);
+    -webkit-font-smoothing: antialiased;
+    overflow-x: hidden; /* Evita rolagem horizontal em telas estreitas (360px) */
+}
+
+/* Estrutura flexível em coluna para manter o rodapé sempre ao final da tela */
+.estrutura-pagina {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.conteudo-principal {
+    flex: 1 0 auto;
+}
+
+/* Foco visível em vermelho (2px) para navegação por teclado e acessibilidade */
+:focus-visible {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 2px;
+}
+
+/* Link de acessibilidade para pular direto ao conteúdo principal */
+.pular-conteudo {
+    position: absolute;
+    top: -120px;
+    left: var(--espaco-md);
+    z-index: 1080;
+    padding: 10px 16px;
+    border-radius: var(--raio-padrao);
+    background-color: var(--cor-painel-escuro);
+    color: var(--cor-sobre-painel-escuro);
+    font-family: var(--fonte-titulos);
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.pular-conteudo:focus {
+    top: var(--espaco-md);
+}
+
+/* Ajuste para ícones Material Symbols manterem alinhamento uniforme */
+.material-symbols-outlined {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    line-height: 1 !important;
+    overflow: hidden;
+    white-space: nowrap;
+    vertical-align: middle;
+    user-select: none;
+}
+
+/* ==========================================
+   2. CONTAINER E TIPOGRAFIA DO DESIGN SYSTEM
+   ========================================== */
+/* Limita a largura máxima a 1200px com margem lateral de 24px conforme o design system */
+.container-cripto {
+    width: 100%;
+    max-width: var(--largura-container);
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: var(--margem-pagina);
+    padding-right: var(--margem-pagina);
+}
+
+/* Escala tipográfica fiel ao design system (Red Hat Text para títulos) */
+.texto-display-lg {
+    font-family: var(--fonte-titulos);
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.25px;
+    font-weight: 700;
+    color: var(--cor-sobre-superficie);
+}
+
+.texto-headline-lg {
+    font-family: var(--fonte-titulos);
+    font-size: 28px;
+    line-height: 34px;
+    letter-spacing: -0.2px;
+    font-weight: 700;
+    color: var(--cor-sobre-superficie);
+}
+
+.texto-headline-md {
+    font-family: var(--fonte-titulos);
+    font-size: 24px;
+    line-height: 32px;
+    letter-spacing: -0.1px;
+    font-weight: 600;
+}
+
+.texto-headline-sm {
+    font-family: var(--fonte-titulos);
+    font-size: 20px;
+    line-height: 28px;
+    font-weight: 600;
+}
+
+.texto-titulo-md {
+    font-family: var(--fonte-titulos);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 600;
+}
+
+/* Escala tipográfica de leitura (Instrument Sans) */
+.texto-body-lg {
+    font-family: var(--fonte-corpo);
+    font-size: 18px;
+    line-height: 28px;
+    font-weight: 400;
+}
+
+.texto-body-md {
+    font-family: var(--fonte-corpo);
+    font-size: 16px;
+    line-height: 24px;
+    font-weight: 400;
+}
+
+.texto-body-sm {
+    font-family: var(--fonte-corpo);
+    font-size: 14px;
+    line-height: 20px;
+    font-weight: 400;
+}
+
+/* Escala de rótulos (Red Hat Text) */
+.texto-label-lg {
+    font-family: var(--fonte-titulos);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    font-weight: 600;
+}
+
+.texto-label-sm {
+    font-family: var(--fonte-titulos);
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.3px;
+    font-weight: 600;
+}
+
+/* Escala monoespaçada (Red Hat Mono para códigos, datas e hashes) */
+.texto-mono-md {
+    font-family: var(--fonte-mono);
+    font-size: 14px;
+    line-height: 22px;
+    font-weight: 500;
+}
+
+.texto-mono-sm {
+    font-family: var(--fonte-mono);
+    font-size: 12px;
+    line-height: 18px;
+    font-weight: 500;
+}
+
+/* Em telas médias ou maiores, aplica tamanhos de desktop para títulos maiores */
+@media (min-width: 768px) {
+    .texto-display-lg {
+        font-size: 48px;
+        line-height: 56px;
+        letter-spacing: -0.5px;
+    }
+
+    .texto-headline-lg {
+        font-size: 36px;
+        line-height: 44px;
+        letter-spacing: -0.25px;
+    }
+}
+
+/* Largura confortável de leitura para parágrafos corridos */
+.largura-leitura {
+    max-width: 65ch;
+}
+
+.texto-variante {
+    color: var(--cor-texto-variante);
+}
+
+/* ==========================================
+   3. CABEÇALHO FIXO E NAVEGAÇÃO RESPONSIVA
+   ========================================== */
+.cabecalho-site {
+    position: sticky;
+    top: 0;
+    z-index: 1030;
+    background-color: var(--cor-superficie); /* Sem transparência ou backdrop-blur */
+    border-bottom: 1px solid var(--cor-borda-suave);
+}
+
+.cabecalho-barra {
+    min-height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--espaco-md);
+}
+
+.cabecalho-logo {
+    display: inline-flex;
+    align-items: center;
+    flex-shrink: 0;
+    border-radius: var(--raio-sm);
+}
+
+.cabecalho-logo img {
+    height: 32px;
+    width: auto;
+    object-fit: contain;
+}
+
+/* Links da navegação horizontal no desktop */
+.navegacao-desktop {
+    display: none;
+    align-items: center;
+    gap: var(--espaco-lg);
+}
+
+@media (min-width: 992px) {
+    .navegacao-desktop {
+        display: flex;
+    }
+}
+
+.link-menu {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px; /* Alvo de toque mínimo de 44px para acessibilidade */
+    padding: 4px 0;
+    font-family: var(--fonte-titulos);
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.1px;
+    font-weight: 600;
+    color: var(--cor-texto-variante);
+    text-decoration: none;
+    border-bottom: 2px solid transparent;
+    transition: color var(--duracao-estado) var(--curva-estado),
+                border-color var(--duracao-estado) var(--curva-estado);
+}
+
+.link-menu:hover {
+    color: var(--cor-sobre-superficie);
+}
+
+/* Item correspondente à página atual recebe cor primária e sublinhado vermelho */
+.link-menu.ativo,
+.link-menu[aria-current="page"] {
+    color: var(--cor-primaria);
+    border-bottom-color: var(--cor-primaria);
+}
+
+/* Botão do menu móvel (44x44px para acessibilidade tátil) */
+.botao-menu-mobile {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: var(--raio-padrao);
+    background-color: var(--cor-fundo-claro);
+    color: var(--cor-sobre-superficie);
+    border: 1px solid var(--cor-borda-suave);
+    transition: background-color var(--duracao-estado) var(--curva-estado);
+}
+
+.botao-menu-mobile:hover {
+    background-color: var(--cor-superficie-2);
+}
+
+/* Gaveta móvel (drawer) controlada pelo Bootstrap Collapse */
+.gaveta-mobile {
+    border-top: 1px solid var(--cor-borda-suave);
+    background-color: var(--cor-superficie);
+}
+
+.gaveta-mobile-lista {
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-xs);
+    padding-top: var(--espaco-sm);
+    padding-bottom: var(--espaco-md);
+}
+
+.link-menu-mobile {
+    display: flex;
+    align-items: center;
+    min-height: 44px; /* Alvo de toque mínimo de 44px */
+    padding: 8px 4px;
+    font-family: var(--fonte-titulos);
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--cor-texto-variante);
+    text-decoration: none;
+    border-radius: var(--raio-sm);
+    transition: color var(--duracao-estado) var(--curva-estado);
+}
+
+.link-menu-mobile:hover {
+    color: var(--cor-sobre-superficie);
+}
+
+.link-menu-mobile.ativo,
+.link-menu-mobile[aria-current="page"] {
+    color: var(--cor-primaria);
+}
+
+/* ==========================================
+   4. RODAPÉ ESCURO INSTITUCIONAL
+   ========================================== */
+.rodape-site {
+    background-color: var(--cor-painel-escuro);
+    color: var(--cor-sobre-painel-escuro);
+    border-top: 1px solid var(--cor-borda-suave);
+    padding-top: var(--espaco-xl);
+    padding-bottom: var(--espaco-xl);
+}
+
+.rodape-caixa-logo {
+    display: inline-block;
+    background-color: var(--cor-superficie);
+    padding: 6px 12px;
+    border-radius: var(--raio-padrao);
+    align-self: flex-start;
+}
+
+.rodape-caixa-logo img {
+    height: 28px;
+    width: auto;
+    object-fit: contain;
+}
+
+.rodape-texto-suave {
+    color: var(--cor-painel-escuro-suave);
+}
+
+.rodape-link {
+    display: inline-flex;
+    align-items: center;
+    min-height: 36px;
+    color: var(--cor-painel-escuro-suave);
+    text-decoration: none;
+    font-size: 14px;
+    transition: color var(--duracao-estado) var(--curva-estado);
+}
+
+.rodape-link:hover {
+    color: var(--cor-sobre-painel-escuro);
+    text-decoration: underline;
+}
+
+/* ==========================================
+   5. PREFERÊNCIA DE MOVIMENTO REDUZIDO
+   ========================================== */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

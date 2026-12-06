@@ -1,5 +1,4 @@
-<<<<<<< Updated upstream
-=======
+
 # CRIPTO Laboratório
 
 Plataforma educativa em português brasileiro para estudar criptografia, história dos métodos e segurança da informação. O site apresenta uma página inicial com seções por âncora, uma linha do tempo interativa e uma demonstração PHP de hash de senhas.
@@ -7,17 +6,7 @@ Plataforma educativa em português brasileiro para estudar criptografia, histór
 ## Requisitos
 
 - PHP 8.0 ou superior com a extensão padrão de hash habilitada.
-- Node.js 22 para gerar a pasta estática durante o build na Vercel.
-- Navegador atual. As demonstrações AES-GCM e SHA-256 usam Web Crypto e requerem `localhost` ou HTTPS.
-- Conexão com a internet para carregar Bootstrap 5.3.3 e as fontes externas já previstas no layout.
 
-Não há pacotes npm ou Composer para instalar. O projeto não conecta a banco de dados.
-
-## Publicar na Vercel
-
-O arquivo `vercel.json` configura as três páginas PHP como funções serverless pelo runtime comunitário `vercel-php@0.9.0`. O build usa Node.js 22 para copiar `css/`, `js/` e `assets/img/` para `dist/`, a saída estática da implantação. Não há variáveis de ambiente ou banco de dados para configurar.
-
-Para publicar, importe este repositório na Vercel e mantenha o preset **Other** e as configurações de build detectadas pelo `vercel.json`. Depois, clique em **Deploy**. As páginas `/`, `/historia.php` e `/demo-senha.php` são encaminhadas às funções PHP em `api/`.
 
 ## Executar localmente
 
@@ -66,4 +55,3 @@ Não use uma senha real nesta página. O formulário não grava dados; a demonst
 As referências históricas e técnicas aparecem junto aos marcos em `historia.php`; as referências institucionais estão no final da página inicial. O repositório do trabalho é [JorgeNoolasco/CRYPTOLAB-01](https://github.com/JorgeNoolasco/CRYPTOLAB-01).
 
 As cifras clássicas, rotor Enigma simplificado e exemplos de RSA/Diffie–Hellman com números pequenos são exercícios conceituais e não protegem dados. SHA-256 simples não deve ser usado para armazenar senhas. Para esse fim em PHP, use `password_hash()` e `password_verify()` no servidor, com armazenamento e controles adequados. Esta plataforma não é um sistema de autenticação nem deve ser usada em produção.
->>>>>>> Stashed changes

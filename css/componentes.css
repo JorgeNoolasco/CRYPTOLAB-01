@@ -1,0 +1,588 @@
+/* Arquivo: componentes.css
+   Função: estiliza cabeçalho, navegação, cartões, seções e rodapé da página inicial.
+   Uso: carregado por includes/head.php após tokens.css e base.css.
+   Data: 2026-12-03.
+*/
+
+/* ===== LAYOUT E SEÇÕES ===== */
+/* Usa fundo branco nas áreas de leitura e separa seções com bordas discretas. */
+.secao-conteudo {
+    padding-block: var(--espaco-secao);
+    border-bottom: 1px solid var(--cor-borda-suave);
+    background: var(--cor-superficie);
+}
+
+/* Mantém as seções alternadas no cinza claro do protótipo. */
+.secao-alternada {
+    background: var(--cor-fundo-claro);
+}
+
+/* Organiza título e texto auxiliar sem aumentar a largura dos parágrafos. */
+.cabecalho-secao {
+    max-width: 760px;
+    margin-bottom: var(--espaco-5);
+}
+
+/* Usa a escala do design system para títulos de seção em telas grandes. */
+.titulo-secao {
+    margin-bottom: var(--espaco-2);
+    font-size: 36px;
+    font-weight: 700;
+    line-height: 1.22;
+    letter-spacing: -0.25px;
+}
+
+/* Usa cinza secundário para os textos de apoio. */
+.texto-apoio {
+    margin-bottom: 0;
+    color: var(--cor-texto-variante);
+    font-size: 16px;
+    line-height: 24px;
+}
+
+/* ===== CABEÇALHO E NAVEGAÇÃO ===== */
+/* Mantém o cabeçalho visível durante a rolagem, como no protótipo. */
+.site-header {
+    position: sticky;
+    z-index: 1000;
+    top: 0;
+    border-bottom: 1px solid var(--cor-borda-suave);
+    background: var(--cor-superficie);
+}
+
+/* Alinha a marca, os links e os controles do cabeçalho. */
+.site-navbar {
+    min-height: 72px;
+    gap: var(--espaco-3);
+}
+
+/* Preserva a proporção da logo local fornecida com os materiais do projeto. */
+.site-logo {
+    width: 188px;
+    flex: 0 0 auto;
+}
+
+/* Mantém os links de navegação compactos para caberem em telas desktop. */
+.site-nav {
+    gap: 4px;
+}
+
+/* Esconde o menu desktop até a tela ter espaço para os sete itens e o botão. */
+.desktop-navigation {
+    display: none;
+}
+
+/* Torna cada item de navegação fácil de selecionar e destaca a página atual. */
+.site-nav .nav-link {
+    min-height: 44px;
+    padding: 10px 8px;
+    border-bottom: 2px solid transparent;
+    color: var(--cor-texto-variante);
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 20px;
+    white-space: nowrap;
+    transition: color var(--duracao-interacao) ease-out,
+        border-color var(--duracao-interacao) ease-out;
+}
+
+/* Indica foco e passagem do ponteiro sem mudar a paleta do protótipo. */
+.site-nav .nav-link:hover,
+.site-nav .nav-link:focus-visible {
+    color: var(--cor-primaria);
+}
+
+/* Identifica visualmente a página atual e acompanha aria-current no HTML. */
+.site-nav .nav-link[aria-current="page"] {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+/* Usa vermelho apenas no botão principal do cabeçalho. */
+.botao-destaque {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    padding: 10px 16px;
+    border: 1px solid var(--cor-primaria);
+    border-radius: var(--raio-botao);
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color var(--duracao-interacao) ease-out;
+}
+
+/* Dá retorno visual breve no hover e no foco do botão principal. */
+.botao-destaque:hover,
+.botao-destaque:focus-visible {
+    opacity: 0.9;
+    color: var(--cor-sobre-primaria);
+}
+
+/* Mantém o alvo de toque do botão de menu acima do mínimo de 44px. */
+.botao-menu-mobile {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-botao);
+    background: var(--cor-fundo-claro);
+    color: var(--cor-sobre-superficie);
+}
+
+/* Faz o painel móvel ocupar a largura do cabeçalho quando for aberto. */
+.menu-movel:not([hidden]) {
+    display: block;
+    padding: var(--espaco-3) var(--margem-pagina);
+    border-top: 1px solid var(--cor-borda-suave);
+    background: var(--cor-superficie);
+}
+
+/* Remove o painel da ordem visual e de foco enquanto estiver fechado. */
+.menu-movel[hidden] {
+    display: none !important;
+}
+
+/* Empilha os links do menu móvel com área suficiente para toque. */
+.menu-movel .nav-link {
+    min-height: 44px;
+    padding: 10px 0;
+    color: var(--cor-texto-variante);
+    font-family: "Red Hat Text", sans-serif;
+    font-weight: 600;
+}
+
+/* Sublinha em vermelho o item móvel correspondente à página atual. */
+.menu-movel .nav-link[aria-current="page"] {
+    border-bottom: 2px solid var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+/* ===== HERO ===== */
+/* Centraliza o conteúdo do hero e mantém a imagem ilustrativa à direita. */
+.hero-section {
+    padding-block: var(--espaco-secao);
+    border-bottom: 1px solid var(--cor-borda-suave);
+    background: var(--cor-superficie);
+}
+
+/* Limita a linha de leitura do conteúdo introdutório. */
+.hero-copy {
+    max-width: 680px;
+}
+
+/* Apresenta a identificação da plataforma em um selo discreto. */
+.hero-selo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--espaco-2);
+    margin-bottom: var(--espaco-4);
+    padding: 6px 12px;
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-pilula);
+    background: var(--cor-fundo-claro);
+    color: var(--cor-texto-variante);
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* Marca o selo com o ponto vermelho já usado pelo protótipo. */
+.hero-selo::before {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--cor-primaria);
+    content: "";
+}
+
+/* Aplica a escala de display indicada para a primeira dobra. */
+.hero-titulo {
+    max-width: 650px;
+    margin-bottom: var(--espaco-4);
+    font-size: 48px;
+    font-weight: 700;
+    line-height: 56px;
+    letter-spacing: -0.5px;
+}
+
+/* Mantém a descrição introdutória confortável para leitura. */
+.hero-descricao {
+    max-width: 600px;
+    margin-bottom: var(--espaco-4);
+    color: var(--cor-texto-variante);
+    font-size: 18px;
+    line-height: 28px;
+}
+
+/* Alinha os dois caminhos principais de navegação do hero. */
+.hero-acoes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--espaco-3);
+}
+
+/* Mantém um alvo de toque consistente nos botões do conteúdo. */
+.botao-secundario {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    justify-content: center;
+    gap: var(--espaco-2);
+    padding: 10px 18px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-botao);
+    background: var(--cor-superficie);
+    color: var(--cor-sobre-superficie);
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: border-color var(--duracao-interacao) ease-out,
+        color var(--duracao-interacao) ease-out;
+}
+
+/* Destaca o botão secundário sem transformá-lo em uma ação principal. */
+.botao-secundario:hover,
+.botao-secundario:focus-visible {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+/* Cria um visual local para o hero sem publicar a imagem de divulgação de filme. */
+.hero-visual {
+    display: flex;
+    min-height: 340px;
+    flex-direction: column;
+    justify-content: space-between;
+    overflow: hidden;
+    margin: 0;
+    padding: var(--espaco-4);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-card);
+    background: var(--cor-fundo-claro);
+}
+
+/* Identifica o painel ilustrativo sem competir com o título do hero. */
+.hero-visual-legenda {
+    color: var(--cor-texto-variante);
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    text-transform: uppercase;
+}
+
+/* Organiza a ilustração de fluxo em duas colunas de leitura. */
+.fluxo-criptografico {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: var(--espaco-2);
+}
+
+/* Mostra as etapas do fluxo em cartões com borda leve. */
+.fluxo-bloco {
+    padding: var(--espaco-3);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-botao);
+    background: var(--cor-superficie);
+}
+
+/* Usa rótulos pequenos para identificar cada etapa da ilustração. */
+.fluxo-rotulo {
+    display: block;
+    margin-bottom: var(--espaco-1);
+    color: var(--cor-cinza-secundario);
+    font-size: 12px;
+}
+
+/* Mantém os exemplos cifrados monoespaçados e permite quebra em telas estreitas. */
+.fluxo-valor {
+    display: block;
+    overflow-wrap: anywhere;
+    color: var(--cor-sobre-superficie);
+    font-family: "Red Hat Mono", monospace;
+    font-size: 14px;
+}
+
+/* Usa o vermelho apenas para o símbolo que marca a transformação. */
+.fluxo-icone {
+    color: var(--cor-primaria);
+    font-size: 24px;
+}
+
+/* ===== CARTÕES E BOTÕES DE SEÇÃO ===== */
+/* Mantém os cards brancos, com bordas finas e cantos de 12px. */
+.card-elevated {
+    height: 100%;
+    padding: var(--espaco-4);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-card);
+    background: var(--cor-superficie);
+    transition: box-shadow var(--duracao-interacao) ease-out,
+        border-color var(--duracao-interacao) ease-out;
+}
+
+/* Usa uma sombra leve só quando o usuário interage com um card. */
+.card-elevated.is-interactive:hover {
+    border-color: var(--cor-borda);
+    box-shadow: 0 4px 14px rgb(23 23 25 / 8%);
+}
+
+/* Alinha o ícone do card com o seu título. */
+.card-cabecalho {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-3);
+    margin-bottom: var(--espaco-3);
+}
+
+/* Usa os ícones vermelhos como sinalizadores, mantendo áreas grandes neutras. */
+.icone-destaque {
+    color: var(--cor-primaria);
+    font-size: 24px;
+}
+
+/* Mantém títulos de card na escala de 16px do sistema visual. */
+.card-titulo {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 24px;
+}
+
+/* Suaviza os textos dos cards sem reduzir o contraste abaixo do AA. */
+.card-texto {
+    margin: 0;
+    color: var(--cor-texto-variante);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* ===== PRÉVIA DA LINHA DO TEMPO ===== */
+/* Dá espaço para o título, o botão e os quatro marcos da prévia. */
+.timeline-preview {
+    background: var(--cor-superficie);
+}
+
+/* Usa quatro colunas alinhadas ao trilho em telas médias e grandes. */
+.timeline-preview-grid {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--espaco-4);
+}
+
+/* Desenha o trilho atrás dos quatro marcos sem interferir no conteúdo. */
+.timeline-preview-grid::before {
+    position: absolute;
+    z-index: 0;
+    top: 20px;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--cor-borda);
+    content: "";
+}
+
+/* Mantém cada marco acima do trilho e com texto alinhado à esquerda. */
+.timeline-preview-item {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: var(--espaco-3);
+}
+
+/* Destaca o nó de cada marco com um anel claro e borda de um pixel. */
+.timeline-preview-node {
+    display: grid;
+    width: 42px;
+    height: 42px;
+    place-items: center;
+    border: 2px solid var(--cor-borda);
+    border-radius: 50%;
+    background: var(--cor-superficie);
+    color: var(--cor-sobre-superficie);
+}
+
+/* Usa vermelho no marco ativo da prévia. */
+.timeline-preview-node.is-active {
+    border-color: var(--cor-primaria);
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+}
+
+/* Agrupa data, título e resumo de cada marco em um cartão compacto. */
+.timeline-preview-card {
+    min-height: 148px;
+    padding: var(--espaco-3);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-card);
+    background: var(--cor-superficie);
+}
+
+/* Identifica o período do marco em tipografia técnica. */
+.timeline-preview-data {
+    display: block;
+    margin-bottom: var(--espaco-1);
+    color: var(--cor-primaria);
+    font-family: "Red Hat Mono", monospace;
+    font-size: 12px;
+}
+
+/* Mantém os períodos não ativos dentro dos tons cinza da paleta aprovada. */
+.timeline-preview-data-muted {
+    color: var(--cor-texto-variante);
+}
+
+/* ===== SEÇÕES PROVISÓRIAS ===== */
+/* Dá estrutura às âncoras que receberão o conteúdo completo na etapa de conteúdo. */
+.secao-provisoria {
+    background: var(--cor-fundo-claro);
+}
+
+/* Diferencia o aviso de conteúdo em preparação sem criar uma nova paleta. */
+.aviso-provisorio {
+    margin-top: var(--espaco-3);
+    padding: var(--espaco-3);
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-botao);
+    background: var(--cor-superficie);
+    color: var(--cor-texto-variante);
+    font-size: 14px;
+}
+
+/* ===== AVISO FINAL E EQUIPE ===== */
+/* Usa o tom de alerta claro da paleta para a seção final do Início. */
+.secao-final {
+    padding-block: var(--espaco-secao);
+    background: var(--cor-alerta-container);
+}
+
+/* Centraliza o texto final sem acrescentar componentes ao protótipo. */
+.secao-final-conteudo {
+    max-width: 820px;
+    margin-inline: auto;
+    text-align: center;
+}
+
+/* Mantém a identificação da equipe em uma superfície de leitura clara. */
+.equipe-cartao {
+    padding: var(--espaco-4);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-card);
+    background: var(--cor-superficie);
+}
+
+/* ===== RODAPÉ ===== */
+/* Cria o rodapé grafite com texto branco e espaço para a identificação institucional. */
+.site-footer {
+    padding-block: var(--espaco-5);
+    background: var(--cor-painel-escuro);
+    color: var(--cor-sobre-painel-escuro);
+}
+
+/* Limita a largura da logo clara no rodapé. */
+.footer-logo-wrap {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    background: var(--cor-superficie);
+}
+
+/* Mantém o resumo institucional em cinza claro legível sobre o fundo escuro. */
+.footer-texto {
+    max-width: 440px;
+    margin-top: var(--espaco-3);
+    color: var(--cor-painel-escuro-suave);
+    font-size: 14px;
+    line-height: 20px;
+}
+
+/* Mantém o link de equipe visível e sublinhado ao receber foco. */
+.footer-link {
+    color: var(--cor-sobre-painel-escuro);
+    text-decoration-thickness: 1px;
+    text-underline-offset: 3px;
+}
+
+/* ===== RESPONSIVO ===== */
+/* Reduz a tipografia e empilha os marcos em tablets. */
+@media (max-width: 991.98px) {
+    .hero-titulo {
+        font-size: 36px;
+        line-height: 44px;
+    }
+
+    .timeline-preview-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .timeline-preview-grid::before {
+        display: none;
+    }
+}
+
+/* Ajusta margens, cards e ilustração para celulares. */
+@media (max-width: 575.98px) {
+    .site-container {
+        width: min(var(--largura-conteudo), calc(100% - 32px));
+    }
+
+    .secao-conteudo,
+    .hero-section,
+    .secao-final {
+        padding-block: 48px;
+    }
+
+    .titulo-secao {
+        font-size: 28px;
+        line-height: 34px;
+    }
+
+    .hero-titulo {
+        font-size: 32px;
+        line-height: 38px;
+        letter-spacing: -0.25px;
+    }
+
+    .hero-descricao {
+        font-size: 16px;
+        line-height: 24px;
+    }
+
+    .hero-visual {
+        min-height: 280px;
+        padding: var(--espaco-3);
+    }
+
+    .fluxo-criptografico {
+        grid-template-columns: 1fr;
+    }
+
+    .fluxo-icone {
+        justify-self: center;
+        transform: rotate(90deg);
+    }
+
+    .timeline-preview-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Mostra a navegação desktop apenas quando há espaço para todos os itens. */
+@media (min-width: 1200px) {
+    .desktop-navigation {
+        display: flex !important;
+    }
+
+    .mobile-navigation-toggle {
+        display: none !important;
+    }
+}

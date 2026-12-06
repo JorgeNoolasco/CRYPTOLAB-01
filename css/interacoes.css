@@ -1,0 +1,598 @@
+/*
+ * Arquivo: interacoes.css
+ * Função: estiliza linha do tempo, laboratório, tabelas, quiz e blocos didáticos.
+ * Uso: carregado depois dos componentes compartilhados por includes/head.php.
+ * Data: 2026-12-03.
+ */
+
+/* ===== TÍTULOS AUXILIARES E BLOCOS ===== */
+/* Dá contraste e hierarquia aos pequenos rótulos de cada conteúdo. */
+.eyebrow {
+    margin: 0 0 var(--espaco-2);
+    color: var(--cor-primaria);
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* Usa uma largura de leitura confortável na introdução histórica. */
+.historia-introducao .titulo-secao {
+    max-width: 850px;
+    font-size: clamp(2rem, 4vw, 3.25rem);
+}
+
+/* Mantém os parágrafos explicativos em uma medida adequada à leitura. */
+.historia-resumo {
+    max-width: 720px;
+    margin-bottom: var(--espaco-5);
+}
+
+/* Evita que títulos auxiliares criem espaço redundante dentro dos cartões. */
+.bloco-aprenda,
+.bloco-tecnica,
+.bloco-seguranca,
+.bloco-equipe {
+    scroll-margin-top: 100px;
+}
+
+/* Apresenta ícones usados para reforçar a leitura do cartão sem depender deles. */
+.icone-destaque {
+    color: var(--cor-primaria);
+    font-size: 28px;
+}
+
+/* Separa a nota explicativa do conteúdo principal sem competir com alertas. */
+.nota-didatica {
+    color: var(--cor-texto-variante);
+    font-size: 14px;
+}
+
+/* ===== LINHA DO TEMPO ===== */
+/* Mantém a navegação horizontal alcançável por rolagem no desktop. */
+.linha-tempo-rolagem {
+    overflow-x: auto;
+    padding: 10px 2px 18px;
+    scrollbar-color: var(--cor-primaria) var(--cor-fundo-claro);
+    scrollbar-width: thin;
+}
+
+/* Coloca os oito marcadores em uma única sequência histórica no desktop. */
+.linha-marcos {
+    position: relative;
+    display: flex;
+    width: max-content;
+    min-width: 100%;
+    gap: 12px;
+    margin: 0;
+    padding: 0 2px;
+    list-style: none;
+}
+
+/* Desenha o trilho que conecta os marcadores sem depender de uma imagem. */
+.linha-marcos::before {
+    position: absolute;
+    top: 132px;
+    right: 0;
+    left: 0;
+    height: 2px;
+    background: var(--cor-borda);
+    content: "";
+}
+
+/* Reserva espaço uniforme para títulos e exemplos dos marcos alternados. */
+.linha-marco-item {
+    position: relative;
+    z-index: 1;
+    width: 210px;
+    min-height: 270px;
+    flex: 0 0 210px;
+    scroll-snap-align: start;
+}
+
+/* Permite que cada botão organize período, ponto, título e exemplo em torno do trilho. */
+.linha-marco-botao {
+    position: relative;
+    width: 100%;
+    min-height: 270px;
+    padding: 0 8px;
+    border: 0;
+    border-radius: var(--raio-md);
+    background: transparent;
+    color: var(--cor-sobre-superficie);
+    text-align: center;
+}
+
+/* Destaca foco e seleção sem depender somente da cor do marcador. */
+.linha-marco-botao:focus-visible,
+.linha-marco-botao[aria-selected="true"] {
+    outline: 2px solid var(--cor-primaria);
+    outline-offset: 3px;
+}
+
+/* Posiciona o período acima do trilho no primeiro padrão alternado. */
+.linha-marco-periodo {
+    position: absolute;
+    top: 0;
+    right: 0;
+    left: 0;
+    color: var(--cor-texto-variante);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+/* Cria um círculo táctil que permanece centrado na linha cronológica. */
+.linha-marco-no {
+    position: absolute;
+    top: 108px;
+    left: calc(50% - 23px);
+    display: inline-flex;
+    width: 46px;
+    height: 46px;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid var(--cor-borda);
+    border-radius: 50%;
+    background: var(--cor-superficie);
+    color: var(--cor-primaria);
+}
+
+/* Preenche o marcador selecionado para mostrar a posição atual da navegação. */
+.linha-marco-botao[aria-selected="true"] .linha-marco-no {
+    border-color: var(--cor-primaria);
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+}
+
+/* Mantém o título e o resumo abaixo do trilho nos itens de posição ímpar. */
+.linha-marco-titulo {
+    position: absolute;
+    top: 164px;
+    right: 3px;
+    left: 3px;
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1.25;
+}
+
+/* Mostra a pequena transformação calculada por cada demonstração. */
+.linha-marco-exemplo {
+    position: absolute;
+    top: 210px;
+    right: 0;
+    left: 0;
+    overflow-wrap: anywhere;
+    color: var(--cor-texto-variante);
+    font-size: 12px;
+}
+
+/* Coloca período, título e exemplo antes do trilho nos itens de posição par. */
+.linha-marco-invertido .linha-marco-periodo {
+    top: 220px;
+}
+
+/* Move o título do item alternado para a área superior. */
+.linha-marco-invertido .linha-marco-titulo {
+    top: 28px;
+}
+
+/* Deixa o resultado legível na área que fica acima do ponto do marco. */
+.linha-marco-invertido .linha-marco-exemplo {
+    top: 76px;
+}
+
+/* Exibe o progresso numérico entre a linha e o painel detalhado. */
+.linha-tempo-progresso {
+    margin: 0 0 var(--espaco-3);
+    color: var(--cor-texto-variante);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Dá ao painel selecionado uma transição curta e discreta. */
+.painel-marco {
+    padding: clamp(18px, 3vw, 32px);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+}
+
+/* Esconde painéis inativos mesmo quando uma regra de layout define display. */
+.painel-marco[hidden],
+.laboratorio-painel[hidden],
+.quiz-gabarito[hidden],
+.quiz-explicacao[hidden] {
+    display: none !important;
+}
+
+/* Anima a entrada do conteúdo em 220ms conforme a especificação didática. */
+.painel-marco.is-ativo {
+    animation: mostrar-painel-marco 220ms ease-out;
+}
+
+/* Define o deslocamento e a opacidade iniciais do painel histórico. */
+@keyframes mostrar-painel-marco {
+    from { opacity: 0.35; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Mantém fontes e curiosidade visualmente separadas do painel de texto principal. */
+.painel-marco-cabecalho {
+    margin-bottom: var(--espaco-4);
+}
+
+/* Destaca curiosidades e limites históricos com a mesma paleta já aprovada. */
+.painel-curiosidade {
+    padding: var(--espaco-4);
+    border: 1px solid var(--cor-borda-suave);
+    border-left: 4px solid var(--cor-primaria);
+    border-radius: var(--raio-md);
+    background: var(--cor-fundo-claro);
+}
+
+/* Organiza as referências de cada painel em linhas compactas. */
+.referencias-marco ul,
+.lista-referencias {
+    padding-left: 1.25rem;
+}
+
+/* Alinha botões de navegação anterior e seguinte aos dois extremos do painel. */
+.linha-tempo-controles {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--espaco-3);
+    margin-top: var(--espaco-4);
+}
+
+/* ===== PAINÉIS DO LABORATÓRIO ===== */
+/* Realça o card PHP como caminho de execução prática no servidor. */
+.laboratorio-senha-destaque {
+    border-top: 4px solid var(--cor-primaria);
+}
+
+/* Permite rolagem horizontal das oito abas sem reduzir seus alvos de toque. */
+.laboratorio-abas {
+    display: flex;
+    overflow-x: auto;
+    gap: 6px;
+    padding: 4px 2px 10px;
+    border-bottom: 1px solid var(--cor-borda-suave);
+}
+
+/* Define alvos de toque grandes para a seleção das atividades. */
+.laboratorio-aba {
+    min-height: 44px;
+    flex: 0 0 auto;
+    padding: 9px 14px;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-total);
+    background: var(--cor-superficie);
+    color: var(--cor-texto-variante);
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+/* Mostra a aba selecionada com preenchimento da cor primária. */
+.laboratorio-aba[aria-selected="true"] {
+    border-color: var(--cor-primaria);
+    background: var(--cor-primaria);
+    color: var(--cor-sobre-primaria);
+}
+
+/* Delimita visualmente a área de trabalho ativa. */
+.laboratorio-painel {
+    padding: clamp(18px, 3vw, 30px);
+    border: 1px solid var(--cor-borda-suave);
+    border-top: 0;
+    border-radius: 0 0 var(--raio-md) var(--raio-md);
+    background: var(--cor-superficie);
+}
+
+/* Mantém mensagens de saída em bloco com quebra segura em telas estreitas. */
+.resultado-demo {
+    padding: var(--espaco-3);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-padrao);
+    background: var(--cor-fundo-claro);
+    overflow-wrap: anywhere;
+}
+
+/* Dá largura suficiente aos exemplos numéricos sem ocupar a tela toda. */
+.campo-numero-curto {
+    max-width: 180px;
+}
+
+/* Desenha o gráfico de frequência com barras alinhadas à linha de base. */
+.grafico-frequencia {
+    display: grid;
+    height: 128px;
+    grid-template-columns: repeat(26, minmax(4px, 1fr));
+    align-items: end;
+    gap: 3px;
+    padding: 8px;
+    border-bottom: 1px solid var(--cor-borda);
+    background: linear-gradient(to top, var(--cor-fundo-claro), var(--cor-superficie));
+}
+
+/* Ajusta cada barra usando o valor calculado em JavaScript. */
+.barra-frequencia {
+    display: block;
+    min-height: 3px;
+    height: var(--altura-barra);
+    border-radius: 3px 3px 0 0;
+    background: var(--cor-primaria);
+}
+
+/* Esconde visualmente o gráfico abaixo de 420px sem ocultar sua descrição acessível. */
+@media (max-width: 419.98px) {
+    .grafico-frequencia {
+        gap: 1px;
+        padding-inline: 3px;
+    }
+}
+
+/* ===== TABELAS, GLOSSÁRIO E DIAGRAMA ===== */
+/* Mantém contorno, cantos e rolagem de tabelas comparativas. */
+.tabela-wrap {
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+}
+
+/* Realça cabeçalhos sem remover a alternância natural de leitura. */
+.tabela-cripto thead th {
+    background: var(--cor-painel-escuro);
+    color: var(--cor-sobre-painel-escuro);
+    font-family: "Red Hat Text", sans-serif;
+}
+
+/* Destaca a coluna que nomeia cada aspecto da tabela. */
+.tabela-cripto tbody th {
+    min-width: 125px;
+    color: var(--cor-sobre-superficie);
+}
+
+/* Organiza termos em cartões que podem fluir de uma a três colunas. */
+.glossario-grade {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+    gap: 12px;
+    margin: 0;
+}
+
+/* Dá separação visual a cada definição curta. */
+.glossario-grade div {
+    padding: 16px;
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-padrao);
+    background: var(--cor-superficie);
+}
+
+/* Destaca o termo sem depender de cor para identificar sua função. */
+.glossario-grade dt {
+    margin-bottom: 6px;
+    font-weight: 700;
+}
+
+/* Remove a margem padrão para manter a leitura compacta. */
+.glossario-grade dd {
+    margin: 0;
+    color: var(--cor-texto-variante);
+}
+
+/* Cria um diagrama fluido que mantém o fluxo TLS legível em celular. */
+.diagrama-tls {
+    display: block;
+    width: 100%;
+    min-height: 150px;
+    padding: 12px;
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+}
+
+/* Aplica o estilo dos nós do diagrama SVG em desktop e telas pequenas. */
+.diagrama-tls-caixa {
+    fill: var(--cor-fundo-claro);
+    stroke: var(--cor-primaria);
+    stroke-width: 2;
+}
+
+/* Mantém os nomes das duas extremidades com contraste alto. */
+.diagrama-tls-rotulo {
+    fill: var(--cor-sobre-superficie);
+    font: 700 20px "Red Hat Text", sans-serif;
+}
+
+/* Desenha as setas que representam mensagens nos dois sentidos. */
+.diagrama-tls-linha,
+.diagrama-tls-seta {
+    fill: none;
+    stroke: var(--cor-primaria);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 3;
+}
+
+/* Identifica cada fase do fluxo sem conflitar com as linhas. */
+.diagrama-tls-nota {
+    fill: var(--cor-texto-variante);
+    font: 500 14px "Instrument Sans", sans-serif;
+}
+
+/* ===== QUIZ E IDENTIFICAÇÃO DA EQUIPE ===== */
+/* Divide as perguntas em blocos com borda visível e espaçamento constante. */
+.quiz-pergunta {
+    min-width: 0;
+    margin: 0 0 16px;
+    padding: clamp(16px, 3vw, 24px);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+}
+
+/* Deixa o enunciado principal visualmente distinto das alternativas. */
+.quiz-pergunta legend {
+    float: none;
+    width: 100%;
+    margin-bottom: 14px;
+    font-family: "Red Hat Text", sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+/* Mostra a numeração acima da pergunta para orientar a progressão. */
+.quiz-numero {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--cor-primaria);
+    font-size: 13px;
+    text-transform: uppercase;
+}
+
+/* Empilha opções com área de toque maior que 44px. */
+.quiz-opcao {
+    display: flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 10px;
+    border-radius: var(--raio-padrao);
+}
+
+/* Mantém o botão de opção visível e clicável. */
+.quiz-opcao input {
+    width: 18px;
+    height: 18px;
+    flex: 0 0 auto;
+    accent-color: var(--cor-primaria);
+}
+
+/* Faz o rótulo ocupar a área disponível da opção. */
+.quiz-opcao label {
+    flex: 1;
+    cursor: pointer;
+}
+
+/* Reserva altura para o retorno imediato e mantém leitura de acerto textual. */
+.quiz-feedback {
+    min-height: 24px;
+    margin: 8px 0 0;
+    font-weight: 700;
+}
+
+/* Identifica resposta correta por cor e texto. */
+.quiz-correto {
+    color: #176b38;
+}
+
+/* Identifica resposta incorreta por cor e texto. */
+.quiz-incorreto {
+    color: #a32132;
+}
+
+/* Separa a explicação da mensagem de estado da alternativa. */
+.quiz-explicacao {
+    margin: 8px 0 0;
+    color: var(--cor-texto-variante);
+}
+
+/* Destaca o total e o gabarito quando as cinco perguntas estiverem respondidas. */
+.quiz-pontuacao,
+.quiz-gabarito {
+    padding: var(--espaco-4);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-md);
+    background: var(--cor-fundo-claro);
+}
+
+/* Mantém a identificação institucional com separação das listas associadas. */
+.equipe-cartao {
+    padding: clamp(18px, 3vw, 28px);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
+}
+
+/* ===== RESPONSIVIDADE E MOVIMENTO REDUZIDO ===== */
+/* Empilha os marcadores no tablet e celular para dispensar rolagem horizontal. */
+@media (max-width: 991.98px) {
+    .linha-tempo-rolagem {
+        overflow: visible;
+        padding: 0 0 0 2px;
+    }
+
+    .linha-marcos {
+        width: 100%;
+        min-width: 0;
+        flex-direction: column;
+        gap: 0;
+        padding-left: 10px;
+    }
+
+    .linha-marcos::before {
+        top: 0;
+        bottom: 0;
+        left: 31px;
+        width: 2px;
+        height: auto;
+    }
+
+    .linha-marco-item {
+        width: 100%;
+        min-height: 100px;
+        flex: 0 0 auto;
+    }
+
+    .linha-marco-botao {
+        display: grid;
+        min-height: 100px;
+        grid-template-columns: 44px minmax(0, 1fr);
+        grid-template-rows: auto auto auto;
+        align-content: center;
+        column-gap: 16px;
+        padding: 10px 8px;
+        text-align: left;
+    }
+
+    .linha-marco-periodo,
+    .linha-marco-invertido .linha-marco-periodo {
+        position: static;
+        grid-column: 2;
+        grid-row: 1;
+    }
+
+    .linha-marco-no {
+        position: static;
+        width: 44px;
+        height: 44px;
+        grid-column: 1;
+        grid-row: 1 / span 3;
+    }
+
+    .linha-marco-titulo,
+    .linha-marco-invertido .linha-marco-titulo {
+        position: static;
+        grid-column: 2;
+        grid-row: 2;
+        padding-top: 3px;
+    }
+
+    .linha-marco-exemplo,
+    .linha-marco-invertido .linha-marco-exemplo {
+        position: static;
+        grid-column: 2;
+        grid-row: 3;
+        padding-top: 2px;
+    }
+}
+
+/* Respeita a preferência do sistema para reduzir animação no painel histórico. */
+@media (prefers-reduced-motion: reduce) {
+    .painel-marco.is-ativo {
+        animation: none;
+    }
+}
