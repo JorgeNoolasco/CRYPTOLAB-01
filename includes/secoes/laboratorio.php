@@ -12,7 +12,7 @@
     <div class="site-container">
         <header class="cabecalho-secao">
             <p class="eyebrow">Experimente com dados fictícios</p>
-            <h2 class="titulo-secao" id="titulo-laboratorio">Laboratório de criptografia</h2>
+            <h2 class="titulo-secao" id="titulo-laboratorio">Laboratório</h2>
             <p class="texto-apoio">As atividades desta página rodam no seu navegador. Os exemplos clássicos e de números pequenos servem para aprender conceitos, não para proteger dados.</p>
         </header>
 
@@ -58,7 +58,7 @@
             <!-- ===== DEMONSTRAÇÃO: escítala ===== -->
             <!-- role tabpanel associa os controles da cifra ao seletor Escítala. -->
             <section class="laboratorio-painel" id="painel-lab-escitala" role="tabpanel" aria-labelledby="aba-lab-escitala" tabindex="0" data-painel-lab hidden>
-                <h3 class="h4">Escítala: reordene as letras</h3>
+                <h3 class="h4"><a href="index.php#tecnica-escitala">Escítala</a>: reordene as letras</h3>
                 <p class="texto-apoio mb-4">A transposição move a posição das letras. Este modelo de grade é uma simplificação, e a atribuição histórica da escítala como cifra é debatida.</p>
                 <div class="row g-3 align-items-end">
                     <div class="col-12 col-lg-7">
@@ -77,7 +77,7 @@
             <!-- ===== DEMONSTRAÇÃO: cifra de César ===== -->
             <!-- role tabpanel associa os controles da cifra ao seletor César. -->
             <section class="laboratorio-painel" id="painel-lab-cesar" role="tabpanel" aria-labelledby="aba-lab-cesar" tabindex="0" data-painel-lab hidden>
-                <h3 class="h4">Cifra de César</h3>
+                <h3 class="h4"><a href="index.php#tecnica-cesar">Cifra de César</a></h3>
                 <p class="texto-apoio mb-4">Escolha um deslocamento entre 0 e 25. A forma clássica trabalha com A–Z; acentos são normalizados e pontuação permanece.</p>
                 <label class="form-label" for="entrada-cesar">Texto para cifrar ou decifrar</label>
                 <textarea class="form-control" id="entrada-cesar" rows="2" maxlength="500">SEGURANCA</textarea>
@@ -92,7 +92,7 @@
             <!-- ===== DEMONSTRAÇÃO: análise de frequência ===== -->
             <!-- role tabpanel associa o gráfico e a estimativa ao seletor Frequência. -->
             <section class="laboratorio-painel" id="painel-lab-frequencia" role="tabpanel" aria-labelledby="aba-lab-frequencia" tabindex="0" data-painel-lab hidden>
-                <h3 class="h4">Análise de frequência</h3>
+                <h3 class="h4"><a href="index.php#tecnica-frequencia">Análise de frequência</a></h3>
                 <p class="texto-apoio mb-3">A ferramenta tenta todos os deslocamentos e compara letras com frequências aproximadas do português. O texto sugerido é uma pista, não uma prova.</p>
                 <label class="form-label" for="entrada-frequencia">Texto cifrado</label>
                 <textarea class="form-control" id="entrada-frequencia" rows="2" maxlength="500">HVWDPRV DSUHQGHQGR FULSWRJUDILD</textarea>
@@ -108,7 +108,7 @@
             <!-- ===== DEMONSTRAÇÃO: rotor Enigma ===== -->
             <!-- role tabpanel associa os controles do rotor ao seletor Enigma. -->
             <section class="laboratorio-painel" id="painel-lab-enigma" role="tabpanel" aria-labelledby="aba-lab-enigma" tabindex="0" data-painel-lab hidden>
-                <h3 class="h4">Rotor e refletor inspirados na Enigma</h3>
+                <h3 class="h4"><a href="index.php#tecnica-enigma">Rotor e refletor inspirados na Enigma</a></h3>
                 <p class="texto-apoio mb-3">Modelo de um rotor e refletor fixos com avanço por letra. A máquina histórica tinha mais componentes, configurações e procedimentos; esta simulação não é uma reprodução completa.</p>
                 <label class="form-label" for="entrada-enigma">Mensagem fictícia</label>
                 <textarea class="form-control" id="entrada-enigma" rows="2" maxlength="500">HELLO WORLD</textarea>
@@ -122,7 +122,7 @@
             <!-- ===== DEMONSTRAÇÃO: Diffie–Hellman ===== -->
             <!-- role tabpanel associa os campos de acordo de chave ao seletor Diffie–Hellman. -->
             <section class="laboratorio-painel" id="painel-lab-diffie-hellman" role="tabpanel" aria-labelledby="aba-lab-diffie-hellman" tabindex="0" data-painel-lab hidden>
-                <h3 class="h4">Acordo Diffie–Hellman</h3>
+                <h3 class="h4"><a href="index.php#tecnica-diffie-hellman">Acordo Diffie–Hellman</a></h3>
                 <p class="texto-apoio mb-3">Alice e Bob publicam valores derivados; cada um combina o valor recebido com seu segredo. Todos os números abaixo são pequenos e podem ser descobertos por busca.</p>
                 <div class="row g-3">
                     <div class="col-6 col-lg-3"><label class="form-label" for="dh-p">Módulo p</label><input class="form-control" id="dh-p" type="number" min="5" max="997" value="23"></div>
@@ -138,7 +138,7 @@
             <!-- ===== DEMONSTRAÇÃO: RSA ===== -->
             <!-- role tabpanel associa os cálculos de chave pública ao seletor RSA. -->
             <section class="laboratorio-painel" id="painel-lab-rsa" role="tabpanel" aria-labelledby="aba-lab-rsa" tabindex="0" data-painel-lab hidden>
-                <h3 class="h4">RSA com valores pequenos</h3>
+                <h3 class="h4"><a href="index.php#tecnica-rsa">RSA com valores pequenos</a></h3>
                 <p class="texto-apoio mb-3">A página calcula n, φ(n), expoente privado e a cifra de um número. Os primos pequenos deixam a aritmética visível, mas não oferecem segurança.</p>
                 <div class="row g-3">
                     <div class="col-6 col-lg-3"><label class="form-label" for="rsa-mensagem">Mensagem m</label><input class="form-control" id="rsa-mensagem" type="number" min="0" value="65"></div>
@@ -154,7 +154,7 @@
             <!-- ===== DEMONSTRAÇÃO: AES-GCM ===== -->
             <!-- role tabpanel associa a ferramenta criptográfica nativa ao seletor AES-GCM. -->
             <section class="laboratorio-painel" id="painel-lab-aes" role="tabpanel" aria-labelledby="aba-lab-aes" tabindex="0" data-painel-lab hidden>
-                <h3 class="h4">AES-GCM com chave derivada</h3>
+                <h3 class="h4"><a href="index.php#tecnica-aes">AES-GCM com chave derivada</a></h3>
                 <p class="texto-apoio mb-3">Este exemplo usa Web Crypto, salt aleatório e PBKDF2. A mensagem e a frase são processadas neste navegador; use somente dados fictícios.</p>
                 <label class="form-label" for="entrada-aes">Mensagem fictícia</label>
                 <textarea class="form-control" id="entrada-aes" rows="2" maxlength="4096">Mensagem de teste do laboratório</textarea>
@@ -173,7 +173,7 @@
             <!-- ===== DEMONSTRAÇÃO: SHA-256 ===== -->
             <!-- role tabpanel associa hashes e comparação ao seletor SHA-256. -->
             <section class="laboratorio-painel laboratorio-painel-hash is-ativo" id="painel-lab-sha256" role="tabpanel" aria-labelledby="aba-lab-sha256" tabindex="0" data-painel-lab>
-                <h3 class="h4">SHA-256, efeito avalanche e salt</h3>
+                <h3 class="h4"><a href="index.php#tecnica-sha256">SHA-256, efeito avalanche e salt</a></h3>
                 <p class="texto-apoio mb-3">Altere um caractere e compare os resumos. Um salt aleatório muda a saída de cada demonstração. SHA-256 simples não substitui o hash lento de senhas.</p>
                 <div class="row g-3">
                     <div class="col-12 col-lg-6"><label class="form-label" for="entrada-sha256">Mensagem original</label><input class="form-control" id="entrada-sha256" type="text" value="Criptografia" maxlength="500"></div>
@@ -196,7 +196,7 @@
                 <div class="d-flex align-items-start gap-3">
                     <span class="icone-caixa" aria-hidden="true"><span class="material-symbols-outlined">password</span></span>
                     <div>
-                        <h3 class="h5 mb-1">Hash de senha com PHP</h3>
+                        <h3 class="h5 mb-1"><a href="index.php#tecnica-hash-senha">Hash de senha com PHP</a></h3>
                         <p class="card-texto mb-0">Gere dois hashes com salt aleatório e confira uma tentativa usando <code>password_verify()</code>.</p>
                     </div>
                 </div>

@@ -30,7 +30,7 @@ require __DIR__ . '/includes/cabecalho.php';
         <div class="site-container">
             <p class="eyebrow">História da criptografia</p>
             <h1 class="titulo-secao" id="titulo-historia">Ideias que transformaram a comunicação</h1>
-            <p class="texto-apoio historia-resumo">Escolha um marco para conhecer o contexto, a ideia técnica, uma curiosidade e as fontes consultadas.</p>
+            <p class="texto-apoio historia-resumo">Escolha um marco para conhecer o contexto histórico, consulte a referência da técnica e veja as fontes consultadas.</p>
 
             <!-- role tablist agrupa controles que selecionam painéis de conteúdo relacionados. -->
             <div class="linha-tempo" data-linha-do-tempo>
@@ -73,15 +73,22 @@ require __DIR__ . '/includes/cabecalho.php';
                         <div class="row g-4">
                             <div class="col-12 col-lg-7">
                                 <div class="painel-explicacao h-100">
-                                    <h3 class="h5">Contexto</h3><p><?= $escaparHtml($marco['contexto']) ?></p>
-                                    <h3 class="h5">Como funcionava</h3><p><?= $escaparHtml($marco['comoFuncionava']) ?></p>
-                                    <h3 class="h5">Por que importa</h3><p class="mb-0"><?= $escaparHtml($marco['importancia']) ?></p>
+                                    <h3 class="h5">Contexto histórico</h3>
+                                    <p class="<?= isset($marco['impactoHistorico']) ? 'mb-3' : 'mb-0' ?>"><?= $escaparHtml($marco['contexto']) ?></p>
+                                    <?php if (isset($marco['impactoHistorico'])): ?>
+                                        <h3 class="h5">Impacto histórico</h3>
+                                        <p class="mb-0"><?= $escaparHtml($marco['impactoHistorico']) ?></p>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-5">
                                 <aside class="painel-curiosidade h-100">
-                                    <h3 class="h5">Para guardar</h3>
-                                    <p class="mb-0"><?= $escaparHtml($marco['curiosidade']) ?></p>
+                                    <h3 class="h5">Técnicas relacionadas</h3>
+                                    <ul class="mb-0">
+                                        <?php foreach ($marco['tecnicasRelacionadas'] as $tecnicaRelacionada): ?>
+                                            <li><a href="index.php#<?= $escaparHtml($tecnicaRelacionada['id']) ?>"><?= $escaparHtml($tecnicaRelacionada['rotulo']) ?></a></li>
+                                        <?php endforeach; ?>
+                                    </ul>
                                 </aside>
                             </div>
                         </div>

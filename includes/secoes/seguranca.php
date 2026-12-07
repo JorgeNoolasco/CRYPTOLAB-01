@@ -12,7 +12,7 @@
     <div class="site-container">
         <header class="cabecalho-secao">
             <p class="eyebrow">Proteção da informação</p>
-            <h2 class="titulo-secao" id="titulo-seguranca">Segurança é um conjunto de práticas</h2>
+            <h2 class="titulo-secao" id="titulo-seguranca">Segurança</h2>
             <p class="texto-apoio">Criptografia ajuda a proteger informações, mas precisa trabalhar junto com desenvolvimento seguro, controles de acesso e cuidado com dados.</p>
         </header>
 

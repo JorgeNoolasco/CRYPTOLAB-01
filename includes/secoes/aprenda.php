@@ -12,7 +12,7 @@
     <div class="site-container">
         <header class="cabecalho-secao">
             <p class="eyebrow">Fundamentos</p>
-            <h2 class="titulo-secao" id="titulo-aprenda">Aprenda os conceitos essenciais</h2>
+            <h2 class="titulo-secao" id="titulo-aprenda">Aprenda</h2>
             <p class="texto-apoio">Criptografia transforma informações para que só as partes autorizadas possam entendê-las ou verificá-las, conforme a técnica usada.</p>
         </header>
 
@@ -44,14 +44,15 @@
             <article class="card-elevated">
                 <div class="d-flex flex-column flex-md-row align-items-md-start justify-content-between gap-3">
                     <div>
-                        <p class="eyebrow">Substituição clássica</p>
+                        <p class="eyebrow">Exemplo histórico</p>
                         <h3 class="h4" id="titulo-cesar-aprenda">3.2 Cifra de César</h3>
-                        <p class="mb-0">Cada letra se desloca o mesmo número de posições. Com chave 3, A vira D, B vira E e a sequência volta ao início depois de Z.</p>
+                        <p class="mb-0">A cifra de César é um exemplo histórico de substituição. Consulte a técnica e teste uma mensagem no laboratório.</p>
                     </div>
-                    <a class="botao-secundario flex-shrink-0" href="historia.php#cesar">Ver o marco histórico</a>
+                    <div class="d-flex flex-wrap gap-2">
+                        <a class="botao-secundario flex-shrink-0" href="index.php#tecnica-cesar">Ver a técnica</a>
+                        <a class="botao-destaque flex-shrink-0" href="index.php#painel-lab-cesar">Abrir experimento</a>
+                    </div>
                 </div>
-                <p class="resultado-demo mt-3 mb-0">Com chave 3: <code>SEGURANCA</code> → <code data-exemplo-cesar="SEGURANCA" data-deslocamento="3">calculando…</code></p>
-                <p class="nota-didatica mt-3 mb-0">Essa cifra tem poucas chaves e não deve proteger informações reais. No laboratório, experimente todos os deslocamentos e observe a análise de frequência.</p>
             </article>
         </section>
         <!-- fim: subseção Cifra de César -->

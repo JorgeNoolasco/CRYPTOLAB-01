@@ -34,6 +34,7 @@
                     <span class="timeline-preview-data">Século I a.C.</span>
                     <h3 class="card-titulo mb-2">Cifra de César</h3>
                     <p class="card-texto">Deslocamento fixo de letras no alfabeto para proteger cartas reservadas.</p>
+                    <a href="index.php#tecnica-cesar">Ver a técnica</a>
                 </div>
             </article>
 
@@ -46,6 +47,7 @@
                     <span class="timeline-preview-data timeline-preview-data-muted">Década de 1920</span>
                     <h3 class="card-titulo mb-2">Máquina Enigma</h3>
                     <p class="card-texto">Rotores eletromecânicos e o papel decisivo da criptoanálise.</p>
+                    <a href="index.php#tecnica-enigma">Ver a técnica</a>
                 </div>
             </article>
 
@@ -58,6 +60,7 @@
                     <span class="timeline-preview-data timeline-preview-data-muted">1977</span>
                     <h3 class="card-titulo mb-2">RSA e DES</h3>
                     <p class="card-texto">Consolidação da criptografia assimétrica e do padrão simétrico.</p>
+                    <a href="index.php#tecnica-rsa">Ver RSA</a> · <a href="index.php#tecnica-des">Ver DES</a>
                 </div>
             </article>
 
@@ -69,7 +72,8 @@
                 <div class="timeline-preview-card">
                     <span class="timeline-preview-data">Atualidade</span>
                     <h3 class="card-titulo mb-2">Web &amp; HTTPS</h3>
-                    <p class="card-texto">AES, TLS, mensagens ponta a ponta e proteção de senhas.</p>
+                    <p class="card-texto">TLS protege conexões HTTPS na web atual.</p>
+                    <a href="index.php#tecnica-tls">Ver HTTPS e TLS</a>
                 </div>
             </article>
         </div>
