@@ -71,7 +71,7 @@ main {
 /* ===== ACESSIBILIDADE ===== */
 /* Mostra um contorno claro e visível quando o usuário navega pelo teclado. */
 :focus-visible {
-    outline: 2px solid var(--cor-primaria);
+    outline: 2px solid var(--cor-foco);
     outline-offset: 3px;
 }
 

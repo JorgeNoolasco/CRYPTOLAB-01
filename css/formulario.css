@@ -19,8 +19,9 @@
     display: flex;
     align-items: flex-start;
     gap: 12px;
-    border-color: #f1d68b;
-    color: #4b3b16;
+    border-color: var(--cor-alerta-borda);
+    background: var(--cor-alerta-container);
+    color: var(--cor-alerta-texto);
 }
 
 /* Cria uma superfície consistente para cada envio de formulário. */
@@ -29,7 +30,7 @@
     border: 1px solid var(--cor-borda-suave);
     border-radius: 16px;
     background: var(--cor-superficie);
-    box-shadow: 0 10px 30px rgb(24 35 54 / 6%);
+    box-shadow: var(--sombra-formulario);
 }
 
 /* ===== HASHES E EXPLICAÇÕES ===== */
@@ -38,20 +39,20 @@
     padding: 24px;
     border: 1px solid var(--cor-borda-suave);
     border-radius: 16px;
-    background: #171719;
-    color: #f8fafc;
+    background: var(--cor-hash-fundo);
+    color: var(--cor-sobre-painel-escuro);
 }
 
 /* Mantém o rótulo junto ao hash sem sugerir que a senha está visível. */
 .rotulo-senha-ficticia {
     margin-bottom: 12px;
-    color: #cbd5e1;
+    color: var(--cor-hash-rotulo);
     font-size: 14px;
 }
 
 /* Suaviza a nota que diferencia a máscara ilustrativa da entrada digitada. */
 .texto-hash-apoio {
-    color: #475569;
+    color: var(--cor-texto-variante);
     font-size: 14px;
     line-height: 1.5;
 }
@@ -60,7 +61,7 @@
 .valor-hash {
     display: block;
     overflow-wrap: anywhere;
-    color: #a7f3d0;
+    color: var(--cor-hash);
     font-family: var(--fonte-mono);
     font-size: 14px;
     line-height: 1.7;
@@ -72,4 +73,74 @@
     border: 1px solid var(--cor-borda-suave);
     border-radius: 16px;
     background: var(--cor-superficie);
+}
+
+/* Faz campos, placeholders e opções acompanhar a paleta ativa. */
+.form-control,
+.form-select {
+    border-color: var(--cor-borda-controle);
+    background-color: var(--cor-superficie);
+    color: var(--cor-sobre-superficie);
+}
+
+.form-control:focus,
+.form-select:focus {
+    border-color: var(--cor-foco);
+    background-color: var(--cor-superficie);
+    color: var(--cor-sobre-superficie);
+    box-shadow: 0 0 0 0.25rem var(--bs-focus-ring-color);
+}
+
+.form-control::placeholder {
+    color: var(--cor-placeholder);
+    opacity: 1;
+}
+
+.form-control:disabled,
+.form-select:disabled {
+    background-color: var(--cor-superficie-2);
+    color: var(--cor-texto-variante);
+}
+
+option {
+    background: var(--cor-superficie);
+    color: var(--cor-sobre-superficie);
+}
+
+code {
+    color: var(--cor-codigo);
+}
+
+/* Sobrescreve as cores fixas dos estados Bootstrap com pares de alto contraste. */
+.alert-success {
+    border-color: var(--cor-sucesso);
+    background: var(--cor-sucesso-container);
+    color: var(--cor-sobre-sucesso-container);
+}
+
+.alert-danger {
+    border-color: var(--cor-erro);
+    background: var(--cor-erro-container);
+    color: var(--cor-sobre-erro-container);
+}
+
+.alert-warning {
+    border-color: var(--cor-alerta-borda);
+    background: var(--cor-alerta-container);
+    color: var(--cor-sobre-alerta-container);
+}
+
+/* Suaviza a troca de cores sem animar quando o sistema pede movimento reduzido. */
+*,
+*::before,
+*::after {
+    transition-duration: var(--duracao-tema) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+    }
 }

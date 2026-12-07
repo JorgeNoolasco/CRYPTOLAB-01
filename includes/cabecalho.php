@@ -65,6 +65,14 @@ $atributoScrollSpy = static fn (string $id): string => $paginaAtual === 'inicio'
 
                 <!-- O botão principal leva à área prática sem criar um novo item de menu. -->
                 <a class="botao-destaque ms-1" href="index.php#laboratorio">Explorar laboratório</a>
+                <button class="botao-tema" type="button" data-theme-toggle aria-label="Ativar modo escuro" aria-pressed="false">
+                    <svg class="icone-tema-sol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                    </svg>
+                    <svg class="icone-tema-lua" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.6 15.5A8.6 8.6 0 0 1 8.5 3.4 8.6 8.6 0 1 0 20.6 15.5Z"></path>
+                    </svg>
+                </button>
             </div>
 
             <!-- O botão só aparece em telas pequenas e abre o menu vertical. -->
@@ -91,9 +99,17 @@ $atributoScrollSpy = static fn (string $id): string => $paginaAtual === 'inicio'
                         <?= $atributoScrollSpy($itemNavegacao['id']) ?>><?= htmlspecialchars($itemNavegacao['rotulo'], ENT_QUOTES, 'UTF-8') ?></a>
                 <?php endforeach; ?>
             </nav>
-            <!-- Repete a ação de destaque fora da lista principal de navegação. -->
-            <div class="site-container pt-2">
+            <!-- Repete a ação principal e oferece o mesmo controle de tema no menu móvel. -->
+            <div class="site-container pt-2 menu-movel-acoes">
                 <a class="botao-destaque" href="index.php#laboratorio">Explorar laboratório</a>
+                <button class="botao-tema" type="button" data-theme-toggle aria-label="Ativar modo escuro" aria-pressed="false">
+                    <svg class="icone-tema-sol" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round">
+                        <circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path>
+                    </svg>
+                    <svg class="icone-tema-lua" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M20.6 15.5A8.6 8.6 0 0 1 8.5 3.4 8.6 8.6 0 1 0 20.6 15.5Z"></path>
+                    </svg>
+                </button>
             </div>
         </div>
     </nav>
