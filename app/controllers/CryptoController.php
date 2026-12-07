@@ -73,9 +73,10 @@ final class CryptoController
     {
         $texto = self::texto($dados, 'cesar_texto', 500);
         $deslocamento = self::inteiro($dados, 'cesar_deslocamento', 0, 25);
+        $cifrado = CaesarService::cifrar($texto, $deslocamento);
         return self::resultado('Cifra de César', [
-            ['Cifra com deslocamento ' . $deslocamento, CaesarService::cifrar($texto, $deslocamento)],
-            ['Decifra com deslocamento ' . $deslocamento, CaesarService::cifrar($texto, -$deslocamento)],
+            ['Cifra com deslocamento ' . $deslocamento, $cifrado],
+            ['Decifra com deslocamento ' . $deslocamento, CaesarService::decifrar($cifrado, $deslocamento)],
         ]);
     }
 

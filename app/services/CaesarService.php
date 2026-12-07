@@ -14,19 +14,29 @@ final class CaesarService
 
     public static function cifrar(string $texto, int $deslocamento): string
     {
-        $normalizado = self::normalizarTexto($texto);
         $passo = (($deslocamento % 26) + 26) % 26;
         $resultado = '';
 
-        foreach (str_split($normalizado) as $caractere) {
-            if ($caractere < 'A' || $caractere > 'Z') {
+        foreach (str_split($texto) as $caractere) {
+            $codigo = ord($caractere);
+            if ($codigo >= 65 && $codigo <= 90) {
+                $base = 65;
+            } elseif ($codigo >= 97 && $codigo <= 122) {
+                $base = 97;
+            } else {
                 $resultado .= $caractere;
                 continue;
             }
-            $resultado .= chr(65 + ((ord($caractere) - 65 + $passo) % 26));
+
+            $resultado .= chr($base + (($codigo - $base + $passo) % 26));
         }
 
         return $resultado;
+    }
+
+    public static function decifrar(string $textoCifrado, int $deslocamento): string
+    {
+        return self::cifrar($textoCifrado, -$deslocamento);
     }
 
     public static function contarFrequencias(string $texto): array
