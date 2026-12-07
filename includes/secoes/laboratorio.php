@@ -82,12 +82,13 @@ if ($laboratorioAtivo === 'aes' && $operacaoEnviada === 'aes' && $sentidoAes ===
 <!-- ===== SEÇÃO: laboratório ===== -->
 <section class="secao-conteudo secao-alternada" id="laboratorio" aria-labelledby="titulo-laboratorio">
     <div class="site-container">
-        <header class="cabecalho-secao">
+        <header class="cabecalho-secao laboratorio-cabecalho">
             <p class="eyebrow">Experimente com dados fictícios</p>
             <h2 class="titulo-secao" id="titulo-laboratorio">Laboratório</h2>
             <p class="texto-apoio">Escolha uma experiência por grupo. O PHP processa cada formulário; os exemplos servem para aprender, não para proteger dados.</p>
         </header>
 
+        <div class="laboratorio-layout">
         <nav class="laboratorio-grupos" aria-label="Grupos de experimentos">
             <?php foreach ($gruposLaboratorio as $nomeGrupo => $itensGrupo): ?>
                 <section class="laboratorio-grupo <?= $nomeGrupo === 'Hash' ? 'laboratorio-grupo-hash' : '' ?>" aria-label="<?= $escaparLaboratorio($nomeGrupo) ?>">
@@ -95,7 +96,7 @@ if ($laboratorioAtivo === 'aes' && $operacaoEnviada === 'aes' && $sentidoAes ===
                     <div class="laboratorio-opcoes">
                         <?php foreach ($itensGrupo as $itemLaboratorio): ?>
                             <?php $abaAtiva = $laboratorioAtivo === $itemLaboratorio['id']; ?>
-                            <a class="laboratorio-aba <?= $itemLaboratorio['id'] === 'sha256' ? 'laboratorio-aba-hash' : '' ?>"
+                            <a class="laboratorio-aba"
                                 href="index.php?lab=<?= $escaparLaboratorio($itemLaboratorio['id']) ?>#laboratorio"
                                 <?= $abaAtiva ? 'aria-current="page"' : '' ?>><?= $escaparLaboratorio($itemLaboratorio['rotulo']) ?></a>
                         <?php endforeach; ?>
@@ -104,11 +105,12 @@ if ($laboratorioAtivo === 'aes' && $operacaoEnviada === 'aes' && $sentidoAes ===
             <?php endforeach; ?>
         </nav>
 
+        <div class="laboratorio-conteudo">
         <section class="laboratorio-painel <?= $laboratorioAtivo === 'sha256' ? 'laboratorio-painel-hash' : '' ?>"
             id="painel-lab-<?= $escaparLaboratorio($laboratorioAtivo) ?>" aria-labelledby="titulo-experimento" tabindex="-1">
             <header class="laboratorio-cabecalho-painel">
-                <h3 class="h4 mb-2" id="titulo-experimento"><?= $escaparLaboratorio($experimentoAtual['titulo']) ?></h3>
-                <p class="texto-apoio mb-0"><strong>O que você vai ver aqui:</strong> <?= $escaparLaboratorio($experimentoAtual['oQueVaiVer']) ?></p>
+                <h3 class="laboratorio-titulo-experimento" id="titulo-experimento"><?= $escaparLaboratorio($experimentoAtual['titulo']) ?></h3>
+                <p class="laboratorio-resumo-painel"><strong>O que você vai ver aqui:</strong> <?= $escaparLaboratorio($experimentoAtual['oQueVaiVer']) ?></p>
             </header>
 
             <form class="laboratorio-formulario" method="post" action="index.php?lab=<?= $escaparLaboratorio($laboratorioAtivo) ?>#laboratorio">
@@ -127,7 +129,7 @@ if ($laboratorioAtivo === 'aes' && $operacaoEnviada === 'aes' && $sentidoAes ===
                         </div>
                     </div>
                 <?php elseif ($laboratorioAtivo === 'escitala'): ?>
-                    <div class="row g-3 align-items-end">
+                    <div class="row g-3 align-items-end laboratorio-grid-entrada-chave">
                         <div class="col-12 col-lg-7">
                             <label class="form-label" for="entrada-escitala">Mensagem fictícia</label>
                             <input class="form-control" id="entrada-escitala" name="escitala_texto" type="text" value="<?= $escaparLaboratorio($valorFormulario('escitala_texto', 'DEFENDER A CIDADE')) ?>" maxlength="120">
@@ -138,7 +140,7 @@ if ($laboratorioAtivo === 'aes' && $operacaoEnviada === 'aes' && $sentidoAes ===
                         </div>
                     </div>
                 <?php elseif ($laboratorioAtivo === 'cesar'): ?>
-                    <div class="row g-3 align-items-end">
+                    <div class="row g-3 align-items-end laboratorio-grid-entrada-chave">
                         <div class="col-12 col-lg-8">
                             <label class="form-label" for="entrada-cesar">Texto para cifrar ou decifrar</label>
                             <textarea class="form-control" id="entrada-cesar" name="cesar_texto" rows="3" maxlength="500"><?= $escaparLaboratorio($valorFormulario('cesar_texto', 'SEGURANCA')) ?></textarea>
@@ -152,7 +154,7 @@ if ($laboratorioAtivo === 'aes' && $operacaoEnviada === 'aes' && $sentidoAes ===
                     <label class="form-label" for="entrada-frequencia">Texto cifrado</label>
                     <textarea class="form-control" id="entrada-frequencia" name="frequencia_texto" rows="3" maxlength="500"><?= $escaparLaboratorio($valorFormulario('frequencia_texto', 'HVWDPRV DSUHQGHQGR FULSWRJUDILD')) ?></textarea>
                 <?php elseif ($laboratorioAtivo === 'enigma'): ?>
-                    <div class="row g-3 align-items-end">
+                    <div class="row g-3 align-items-end laboratorio-grid-entrada-chave">
                         <div class="col-12 col-lg-8">
                             <label class="form-label" for="entrada-enigma">Mensagem fictícia</label>
                             <textarea class="form-control" id="entrada-enigma" name="enigma_texto" rows="3" maxlength="500"><?= $escaparLaboratorio($valorFormulario('enigma_texto', 'HELLO WORLD')) ?></textarea>
@@ -196,14 +198,14 @@ if ($laboratorioAtivo === 'aes' && $operacaoEnviada === 'aes' && $sentidoAes ===
                                 </select>
                             </div>
                         </div>
-                        <div class="col-12">
+                        <div class="col-12 laboratorio-campo-largo">
                             <label class="form-label" for="pacote-aes">Pacote Base64: salt . IV . conteúdo cifrado</label>
                             <textarea class="form-control texto-mono" id="pacote-aes" name="aes_pacote" rows="3" spellcheck="false" maxlength="7000" placeholder="O pacote gerado aparecerá aqui"><?= $escaparLaboratorio($pacoteAesAtual) ?></textarea>
                         </div>
                     </div>
                 <?php endif; ?>
 
-                <button class="botao-destaque mt-3" type="submit"><?= $escaparLaboratorio($experimentoAtual['acao']) ?></button>
+                <button class="botao-destaque" type="submit"><?= $escaparLaboratorio($experimentoAtual['acao']) ?></button>
             </form>
 
             <section class="laboratorio-resultado" id="resultado-laboratorio" aria-labelledby="titulo-resultado" aria-live="polite">
@@ -244,27 +246,30 @@ if ($laboratorioAtivo === 'aes' && $operacaoEnviada === 'aes' && $sentidoAes ===
                         <?php endif; ?>
                     </div>
                 <?php else: ?>
-                    <div class="resultado-demo"><p class="mb-0">O resultado aparecerá aqui após enviar os dados.</p></div>
+                    <div class="resultado-demo"><p class="resultado-vazio">O resultado aparecerá aqui após enviar os dados.</p></div>
                 <?php endif; ?>
             </section>
 
-            <p class="nota-didatica mt-3 mb-0"><strong>O que aconteceu?</strong> <?= $escaparLaboratorio($experimentoAtual['oQueAconteceu']) ?></p>
-            <p class="laboratorio-link-tecnica mb-0"><a href="index.php#<?= $escaparLaboratorio($experimentoAtual['tecnica']) ?>">Ler a explicação de <?= $escaparLaboratorio($experimentoAtual['nomeTecnica']) ?></a></p>
+            <p class="laboratorio-explicacao"><strong>O que aconteceu?</strong> <?= $escaparLaboratorio($experimentoAtual['oQueAconteceu']) ?></p>
+            <p class="laboratorio-link-tecnica"><a href="index.php#<?= $escaparLaboratorio($experimentoAtual['tecnica']) ?>">Ler a explicação de <?= $escaparLaboratorio($experimentoAtual['nomeTecnica']) ?></a></p>
         </section>
 
-        <article class="card-elevated mt-4">
-            <div class="d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3">
-                <div class="d-flex align-items-start gap-3">
-                    <span class="icone-caixa" aria-hidden="true"><span class="material-symbols-outlined">password</span></span>
-                    <div>
-                        <h3 class="h5 mb-1"><a href="index.php#tecnica-hash-senha">Hash de senha com PHP</a></h3>
-                        <p class="card-texto mb-0">Gere hashes de exemplo e confira uma tentativa com <code>password_verify()</code>.</p>
+        <article class="laboratorio-senha-card" aria-labelledby="titulo-hash-senha-php">
+            <div class="laboratorio-senha-cabecalho">
+                <div class="laboratorio-senha-identidade">
+                    <span class="laboratorio-senha-icone-wrap" aria-hidden="true"><span class="material-symbols-outlined laboratorio-senha-icone">key</span></span>
+                    <div class="laboratorio-senha-texto">
+                        <p class="laboratorio-senha-grupo">Hash</p>
+                        <h3 class="laboratorio-senha-titulo" id="titulo-hash-senha-php"><a class="laboratorio-senha-link" href="index.php#tecnica-hash-senha">Hash de senha com PHP</a></h3>
+                        <p class="laboratorio-senha-descricao">Gere hashes de exemplo e confira uma tentativa com <code class="laboratorio-codigo-inline">password_verify()</code>.</p>
                     </div>
                 </div>
-                <a class="botao-destaque flex-shrink-0" href="demo-senha.php">Abrir demonstração PHP</a>
+                <a class="botao-destaque laboratorio-senha-botao" href="demo-senha.php">Abrir demonstração PHP</a>
             </div>
-            <p class="aviso-provisorio mt-3 mb-0">Use apenas uma senha fictícia. A senha digitada não será armazenada nem devolvida.</p>
+            <p class="laboratorio-senha-aviso"><span class="material-symbols-outlined" aria-hidden="true">warning</span><span>Use apenas uma senha fictícia. A senha digitada não será armazenada nem devolvida.</span></p>
         </article>
+        </div>
+        </div>
     </div>
 </section>
 <!-- fim: laboratório -->

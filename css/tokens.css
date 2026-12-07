@@ -9,6 +9,7 @@
     color-scheme: light;
 
     --cor-primaria: #C92335;
+    --cor-primaria-rgb: 201, 35, 53;
     --cor-sobre-primaria: #FFFFFF;
     --cor-primaria-container: #FFEDEB;
     --cor-sobre-primaria-container: #680011;
@@ -69,6 +70,39 @@
     --margem-pagina: 24px;
     --largura-conteudo: 1200px;
 
+    /* Escala tipográfica e medidas específicas da seção de laboratório. */
+    --lab-tipo-rotulo: 12px;
+    --lab-tipo-campo: 14px;
+    --lab-tipo-base: 16px;
+    --lab-tipo-botao: 15px;
+    --lab-tipo-callout: 15px;
+    --lab-tipo-card: 20px;
+    --lab-tipo-painel: 28px;
+    --lab-tipo-secao: 40px;
+    --lab-linha-corpo: 1.6;
+    --lab-linha-titulo: 1.25;
+    --lab-duracao-interacao: 160ms;
+    --lab-espaco-introducao: 12px;
+    --lab-espaco-cabecalho: 40px;
+    --lab-espaco-mobile-grupos: 12px;
+    --lab-espaco-mobile-painel: 20px;
+    --lab-espaco-resultado: 20px;
+    --lab-espaco-linha-resultado: 12px;
+    --lab-espaco-valor-y: 10px;
+    --lab-espaco-valor-x: 12px;
+    --lab-espaco-aba-y: 10px;
+    --lab-espaco-aba-x: 14px;
+    --lab-espaco-campo-x: 14px;
+    --lab-espaco-botao-x: 20px;
+    --lab-largura-navegacao: 260px;
+    --lab-largura-campo: 160px;
+    --lab-largura-leitura: 65ch;
+    --lab-altura-controle: 44px;
+    --lab-altura-textarea: 96px;
+    --lab-tamanho-icone: 48px;
+    --lab-topo-sticky: 96px;
+    --lab-raio-aba: 10px;
+
     /* Cantos e tempos seguem o sistema visual aprovado. */
     --raio-botao: 8px;
     --raio-card: 12px;
@@ -99,6 +133,8 @@
     --bs-border-radius-lg: var(--raio-card);
     --bs-link-color: var(--cor-primaria);
     --bs-link-hover-color: var(--cor-primaria);
+    --bs-link-color-rgb: var(--cor-primaria-rgb);
+    --bs-link-hover-color-rgb: var(--cor-primaria-rgb);
     --bs-focus-ring-color: rgb(var(--cor-foco-rgb) / 25%);
     --bs-danger-rgb: 166, 27, 27;
 }
@@ -108,6 +144,7 @@
     color-scheme: dark;
 
     --cor-primaria: #FF7885;
+    --cor-primaria-rgb: 255, 120, 133;
     --cor-sobre-primaria: #251215;
     --cor-primaria-container: #3E1C21;
     --cor-sobre-primaria-container: #FFDADF;
@@ -157,6 +194,8 @@
     --sombra-formulario: 0 10px 30px rgb(0 0 0 / 24%);
 
     --bs-primary-rgb: 255, 120, 133;
+    --bs-link-color-rgb: var(--cor-primaria-rgb);
+    --bs-link-hover-color-rgb: var(--cor-primaria-rgb);
     --bs-secondary-rgb: 199, 200, 204;
     --bs-secondary-color-rgb: 199, 200, 204;
     --bs-emphasis-color-rgb: 245, 245, 243;
