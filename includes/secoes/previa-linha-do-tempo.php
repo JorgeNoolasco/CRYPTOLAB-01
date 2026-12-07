@@ -8,11 +8,11 @@
 ?>
 <!-- ===== SEÇÃO: prévia da linha do tempo ===== -->
 <!-- aria-labelledby associa a região ao título visível para leitores de tela. -->
-<section class="secao-conteudo timeline-preview" aria-labelledby="titulo-previa-historia">
+<section class="secao-conteudo timeline-preview" id="historia" aria-labelledby="titulo-previa-historia">
     <div class="site-container">
         <div class="d-flex flex-column flex-md-row align-items-md-end justify-content-between gap-3 cabecalho-secao">
             <div>
-                <h2 class="titulo-secao" id="titulo-previa-historia">Uma história de evolução</h2>
+                <h2 class="titulo-secao" id="titulo-previa-historia">História</h2>
                 <p class="texto-apoio">
                     Da substituição manual de letras na Antiguidade aos algoritmos matemáticos que protegem a web atual.
                 </p>

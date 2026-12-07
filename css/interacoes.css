@@ -490,6 +490,11 @@
 
 /* Respeita a preferência do sistema para reduzir animação no painel histórico. */
 @media (prefers-reduced-motion: reduce) {
+    .site-nav .nav-link,
+    .menu-movel .nav-link {
+        transition: none;
+    }
+
     .painel-marco.is-ativo {
         animation: none;
     }

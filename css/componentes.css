@@ -94,7 +94,7 @@
 }
 
 /* Identifica visualmente a página atual e acompanha aria-current no HTML. */
-.site-nav .nav-link[aria-current="page"] {
+.site-nav .nav-link[aria-current] {
     border-color: var(--cor-primaria);
     color: var(--cor-primaria);
 }
@@ -151,13 +151,16 @@
 .menu-movel .nav-link {
     min-height: 44px;
     padding: 10px 0;
+    border-bottom: 2px solid transparent;
     color: var(--cor-texto-variante);
     font-family: "Red Hat Text", sans-serif;
     font-weight: 600;
+    transition: color var(--duracao-interacao) ease-out,
+        border-color var(--duracao-interacao) ease-out;
 }
 
 /* Sublinha em vermelho o item móvel correspondente à página atual. */
-.menu-movel .nav-link[aria-current="page"] {
+.menu-movel .nav-link[aria-current] {
     border-bottom: 2px solid var(--cor-primaria);
     color: var(--cor-primaria);
 }

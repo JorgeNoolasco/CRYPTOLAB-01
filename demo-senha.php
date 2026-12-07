@@ -11,7 +11,7 @@ $tituloPagina = 'Laboratório de senhas | CRIPTO Laboratório';
 // Define a descrição apresentada nos metadados compartilhados.
 $descricaoPagina = 'Demonstração educativa de password_hash e password_verify com senhas fictícias.';
 // Identifica Laboratório como a área ativa na navegação compartilhada.
-$paginaAtual = 'demo-senha';
+$paginaAtual = 'laboratorio';
 
 // Inicializa mensagens sem reter dados entre requisições.
 $erroGeracao = '';
