@@ -21,22 +21,22 @@
                 <div class="col"><article class="card-elevated h-100" id="tecnica-escitala">
                     <h4 class="h5">Escítala</h4>
                     <p>Uma transposição atribuída à Grécia antiga: as letras mudam de posição, mas não de identidade. A atribuição histórica é debatida; a grade do experimento é uma simplificação.</p>
-                    <a href="index.php#painel-lab-escitala">Experimentar a transposição</a>
+                    <a href="index.php?lab=escitala#laboratorio">Experimentar a transposição</a>
                 </article></div>
                 <div class="col"><article class="card-elevated h-100" id="tecnica-cesar">
                     <h4 class="h5">Cifra de César</h4>
                     <p>Substitui cada letra por outra com deslocamento fixo. Com chave 3, A vira D. Há apenas 25 deslocamentos não nulos no alfabeto A–Z, por isso testar todos é simples.</p>
-                    <a href="index.php#painel-lab-cesar">Experimentar a cifra</a>
+                    <a href="index.php?lab=cesar#laboratorio">Experimentar a cifra</a>
                 </article></div>
                 <div class="col"><article class="card-elevated h-100" id="tecnica-frequencia">
                     <h4 class="h5">Análise de frequência</h4>
                     <p>Compara a frequência dos símbolos cifrados com a frequência de letras de um idioma. Textos curtos e nomes próprios podem confundir a estimativa; o resultado é uma pista, não uma prova.</p>
-                    <a href="index.php#painel-lab-frequencia">Experimentar a análise</a>
+                    <a href="index.php?lab=frequencia#laboratorio">Experimentar a análise</a>
                 </article></div>
                 <div class="col"><article class="card-elevated h-100" id="tecnica-enigma">
                     <h4 class="h5">Máquina Enigma</h4>
                     <p>A máquina eletromecânica usava rotores. O modelo do laboratório usa um rotor e um refletor fixos; não reproduz a máquina histórica completa nem seus procedimentos.</p>
-                    <a href="index.php#painel-lab-enigma">Experimentar o modelo</a>
+                    <a href="index.php?lab=enigma#laboratorio">Experimentar o modelo</a>
                 </article></div>
             </div>
         </section>
@@ -51,7 +51,7 @@
                 <div class="col"><article class="card-elevated h-100" id="tecnica-aes">
                     <h4 class="h5">AES</h4>
                     <p>Publicado pelo NIST em 2001, cifra blocos de 128 bits com chaves de 128, 192 ou 256 bits. O exemplo do laboratório usa AES-GCM, salt e PBKDF2 para derivar a chave de uma frase fictícia.</p>
-                    <a href="index.php#painel-lab-aes">Experimentar AES-GCM</a>
+                    <a href="index.php?lab=aes#laboratorio">Experimentar AES-GCM</a>
                 </article></div>
             </div>
         </section>
@@ -62,12 +62,12 @@
                 <div class="col"><article class="card-elevated h-100" id="tecnica-diffie-hellman">
                     <h4 class="h5">Diffie–Hellman</h4>
                     <p>Permite estabelecer um segredo compartilhado por um canal público. Sozinho, o acordo não autentica quem está do outro lado. Os números usados no experimento são pequenos e podem ser descobertos por busca.</p>
-                    <a href="index.php#painel-lab-diffie-hellman">Experimentar o acordo</a>
+                    <a href="index.php?lab=diffie-hellman#laboratorio">Experimentar o acordo</a>
                 </article></div>
                 <div class="col"><article class="card-elevated h-100" id="tecnica-rsa">
                     <h4 class="h5">RSA</h4>
                     <p>Usa um par de chaves relacionado a números primos. O exemplo didático calcula com valores pequenos; chaves reais têm 2048 bits ou mais.</p>
-                    <a href="index.php#painel-lab-rsa">Experimentar as contas</a>
+                    <a href="index.php?lab=rsa#laboratorio">Experimentar as contas</a>
                 </article></div>
             </div>
         </section>

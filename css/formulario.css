@@ -43,6 +43,10 @@
     color: var(--cor-sobre-painel-escuro);
 }
 
+.cartao-hash :is(h1, h2, h3, h4, h5, h6) {
+    color: var(--cor-sobre-painel-escuro);
+}
+
 /* Mantém o rótulo junto ao hash sem sugerir que a senha está visível. */
 .rotulo-senha-ficticia {
     margin-bottom: 12px;
@@ -52,7 +56,7 @@
 
 /* Suaviza a nota que diferencia a máscara ilustrativa da entrada digitada. */
 .texto-hash-apoio {
-    color: var(--cor-texto-variante);
+    color: var(--cor-hash-rotulo);
     font-size: 14px;
     line-height: 1.5;
 }
@@ -61,10 +65,15 @@
 .valor-hash {
     display: block;
     overflow-wrap: anywhere;
+    margin-top: var(--espaco-1);
+    padding: var(--espaco-2);
+    border-radius: 6px;
+    background: var(--cor-hash-fundo);
     color: var(--cor-hash);
     font-family: var(--fonte-mono);
-    font-size: 14px;
+    font-size: 0.9rem;
     line-height: 1.7;
+    letter-spacing: 0.015em;
 }
 
 /* Usa a cor semântica apenas para destacar o painel explicativo. */

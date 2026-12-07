@@ -200,8 +200,7 @@
 }
 
 /* Esconde painéis inativos mesmo quando uma regra de layout define display. */
-.painel-marco[hidden],
-.laboratorio-painel[hidden] {
+.painel-marco[hidden] {
     display: none !important;
 }
 
@@ -350,7 +349,7 @@
     padding: var(--espaco-3);
     border: 1px solid var(--cor-borda-suave);
     border-radius: var(--raio-padrao);
-    background: var(--cor-fundo-claro);
+    background: var(--cor-fundo-resultado);
     color: var(--cor-sobre-superficie);
     overflow-wrap: anywhere;
 }
@@ -382,7 +381,11 @@
 }
 
 .valor-salt-inline {
+    padding-inline: 0.25rem;
+    border-radius: 4px;
+    background: var(--cor-codigo-fundo);
     color: var(--cor-codigo);
+    font-family: var(--fonte-mono);
     font-size: 0.9rem;
     font-weight: 600;
 }

@@ -57,6 +57,7 @@
     --cor-transparente: transparent;
     --sombra-card: 0 4px 14px rgb(23 23 25 / 8%);
     --sombra-formulario: 0 10px 30px rgb(24 35 54 / 6%);
+    --fonte-mono: "Red Hat Mono", monospace;
 
     /* A escala usa múltiplos de quatro para manter os espaçamentos consistentes. */
     --espaco-1: 4px;

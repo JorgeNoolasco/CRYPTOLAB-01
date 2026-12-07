@@ -50,7 +50,7 @@
                     </div>
                     <div class="d-flex flex-wrap gap-2">
                         <a class="botao-secundario flex-shrink-0" href="index.php#tecnica-cesar">Ver a técnica</a>
-                        <a class="botao-destaque flex-shrink-0" href="index.php#painel-lab-cesar">Abrir experimento</a>
+                        <a class="botao-destaque flex-shrink-0" href="index.php?lab=cesar#laboratorio">Abrir experimento</a>
                     </div>
                 </div>
             </article>
