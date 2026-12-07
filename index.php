@@ -6,6 +6,39 @@
  * Data: 2026-12-03.
  */
 
+// Mantém o token da sessão disponível para os formulários processados no servidor.
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+require_once __DIR__ . '/app/controllers/CryptoController.php';
+
+if (!isset($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrfToken = $_SESSION['csrf_token'];
+$resultadoLaboratorio = null;
+$erroLaboratorio = '';
+$operacaoEnviada = '';
+$abasValidas = ['sha256', 'escitala', 'cesar', 'frequencia', 'enigma', 'diffie-hellman', 'rsa', 'aes'];
+$labSolicitado = is_string($_GET['lab'] ?? null) ? $_GET['lab'] : '';
+$laboratorioAtivo = in_array($labSolicitado, $abasValidas, true) ? $labSolicitado : 'sha256';
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    $operacaoEnviada = is_string($_POST['operacao'] ?? null) ? $_POST['operacao'] : '';
+    $laboratorioAtivo = in_array($operacaoEnviada, $abasValidas, true) ? $operacaoEnviada : 'sha256';
+    $respostaLaboratorio = CryptoController::processar($_POST, $csrfToken);
+    if (isset($respostaLaboratorio['erro'])) {
+        $erroLaboratorio = $respostaLaboratorio['erro'];
+    } else {
+        $resultadoLaboratorio = $respostaLaboratorio;
+    }
+}
+
+$valorFormulario = static function (string $campo, string $padrao = ''): string {
+    $valor = $_POST[$campo] ?? null;
+    return is_string($valor) ? $valor : $padrao;
+};
+
 // Define o título que será exibido na aba do navegador.
 $tituloPagina = 'Início | CRIPTO Laboratório';
 // Define a descrição curta usada pelo cabeçalho compartilhado.
@@ -25,12 +58,8 @@ require __DIR__ . '/includes/cabecalho.php';
 <!-- ===== CONTEÚDO PRINCIPAL ===== -->
 <main id="conteudo-principal">
     <?php
-    // Mantém a introdução visual aprovada como a primeira seção da página.
+    // Mantém a introdução visual como a primeira seção da página.
     require __DIR__ . '/includes/secoes/hero.php';
-    // Apresenta os três motivos do protótipo para estudar criptografia.
-    require __DIR__ . '/includes/secoes/porque-aprender.php';
-    // Mantém o bloco do laboratório antes da prévia histórica.
-    require __DIR__ . '/includes/secoes/laboratorio.php';
     // Reproduz a prévia com quatro marcos e o link para a página de História.
     require __DIR__ . '/includes/secoes/previa-linha-do-tempo.php';
     // Inclui fundamentos, Cifra de César e glossário na âncora Aprenda.
@@ -39,17 +68,17 @@ require __DIR__ . '/includes/cabecalho.php';
     require __DIR__ . '/includes/secoes/tecnicas.php';
     // Inclui princípios de segurança web e boas práticas na âncora Segurança.
     require __DIR__ . '/includes/secoes/seguranca.php';
-    // Inclui as cinco perguntas com feedback imediato na âncora Quiz.
-    require __DIR__ . '/includes/secoes/quiz.php';
     // Fecha o conteúdo com a seção de alerta do protótipo.
     require __DIR__ . '/includes/secoes/encerramento.php';
     // Coloca a identificação da equipe antes do rodapé, sem adicioná-la ao menu.
     require __DIR__ . '/includes/secoes/equipe.php';
+    // Deixa o laboratório como a última seção antes do rodapé.
+    require __DIR__ . '/includes/secoes/laboratorio.php';
     ?>
 </main>
 <!-- fim: conteúdo principal -->
 
 <?php
-// Inclui a identificação institucional e fecha body e html.
+// Inclui o rodapé institucional como último elemento do body.
 require __DIR__ . '/includes/rodape.php';
 ?>

@@ -58,8 +58,12 @@
 
 /* Preserva a proporção da logo local fornecida com os materiais do projeto. */
 .site-logo {
+    display: inline-block;
     width: 188px;
     flex: 0 0 auto;
+    padding: 4px 6px;
+    border-radius: var(--raio-botao);
+    background: var(--cor-logo-fundo);
 }
 
 /* Mantém os links de navegação compactos para caberem em telas desktop. */
@@ -76,7 +80,7 @@
 .site-nav .nav-link {
     min-height: 44px;
     padding: 10px 8px;
-    border-bottom: 2px solid transparent;
+    border-bottom: 2px solid var(--cor-transparente);
     color: var(--cor-texto-variante);
     font-family: "Red Hat Text", sans-serif;
     font-size: 13px;
@@ -94,7 +98,7 @@
 }
 
 /* Identifica visualmente a página atual e acompanha aria-current no HTML. */
-.site-nav .nav-link[aria-current="page"] {
+.site-nav .nav-link[aria-current] {
     border-color: var(--cor-primaria);
     color: var(--cor-primaria);
 }
@@ -124,11 +128,41 @@
     color: var(--cor-sobre-primaria);
 }
 
+/* Mantém o alternador de tema próximo ao controle principal e acessível ao toque. */
+.botao-tema {
+    display: inline-flex;
+    width: 44px;
+    min-width: 44px;
+    height: 44px;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--cor-borda-controle);
+    border-radius: var(--raio-botao);
+    background: var(--cor-superficie);
+    color: var(--cor-sobre-superficie);
+}
+
+.botao-tema:hover,
+.botao-tema:focus-visible {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+.botao-tema svg {
+    width: 21px;
+    height: 21px;
+}
+
+[data-theme="dark"] .botao-tema .icone-tema-sol,
+:root:not([data-theme="dark"]) .botao-tema .icone-tema-lua {
+    display: none;
+}
+
 /* Mantém o alvo de toque do botão de menu acima do mínimo de 44px. */
 .botao-menu-mobile {
     width: 44px;
     height: 44px;
-    border: 1px solid var(--cor-borda);
+    border: 1px solid var(--cor-borda-controle);
     border-radius: var(--raio-botao);
     background: var(--cor-fundo-claro);
     color: var(--cor-sobre-superficie);
@@ -142,6 +176,12 @@
     background: var(--cor-superficie);
 }
 
+.menu-movel-acoes {
+    display: flex;
+    align-items: center;
+    gap: var(--espaco-2);
+}
+
 /* Remove o painel da ordem visual e de foco enquanto estiver fechado. */
 .menu-movel[hidden] {
     display: none !important;
@@ -151,13 +191,16 @@
 .menu-movel .nav-link {
     min-height: 44px;
     padding: 10px 0;
+    border-bottom: 2px solid var(--cor-transparente);
     color: var(--cor-texto-variante);
     font-family: "Red Hat Text", sans-serif;
     font-weight: 600;
+    transition: color var(--duracao-interacao) ease-out,
+        border-color var(--duracao-interacao) ease-out;
 }
 
 /* Sublinha em vermelho o item móvel correspondente à página atual. */
-.menu-movel .nav-link[aria-current="page"] {
+.menu-movel .nav-link[aria-current] {
     border-bottom: 2px solid var(--cor-primaria);
     color: var(--cor-primaria);
 }
@@ -234,7 +277,7 @@
     justify-content: center;
     gap: var(--espaco-2);
     padding: 10px 18px;
-    border: 1px solid var(--cor-borda);
+    border: 1px solid var(--cor-borda-controle);
     border-radius: var(--raio-botao);
     background: var(--cor-superficie);
     color: var(--cor-sobre-superficie);
@@ -275,6 +318,19 @@
     font-weight: 600;
     letter-spacing: 0.3px;
     text-transform: uppercase;
+}
+
+/* Integra a imagem fornecida ao card nos temas claro e escuro. */
+.hero-protecao-imagem {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    max-height: 180px;
+    height: auto;
+    margin-inline: auto;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-botao);
+    object-fit: contain;
 }
 
 /* Organiza a ilustração de fluxo em duas colunas de leitura. */
@@ -331,7 +387,7 @@
 /* Usa uma sombra leve só quando o usuário interage com um card. */
 .card-elevated.is-interactive:hover {
     border-color: var(--cor-borda);
-    box-shadow: 0 4px 14px rgb(23 23 25 / 8%);
+    box-shadow: var(--sombra-card);
 }
 
 /* Alinha o ícone do card com o seu título. */
@@ -493,7 +549,7 @@
     display: inline-block;
     padding: 6px 12px;
     border-radius: 4px;
-    background: var(--cor-superficie);
+    background: var(--cor-logo-fundo);
 }
 
 /* Mantém o resumo institucional em cinza claro legível sobre o fundo escuro. */
@@ -503,6 +559,10 @@
     color: var(--cor-painel-escuro-suave);
     font-size: 14px;
     line-height: 20px;
+}
+
+.site-footer .text-white {
+    color: var(--cor-sobre-painel-escuro) !important;
 }
 
 /* Mantém o link de equipe visível e sublinhado ao receber foco. */
@@ -560,6 +620,11 @@
     .hero-visual {
         min-height: 280px;
         padding: var(--espaco-3);
+    }
+
+    .hero-protecao-imagem {
+        width: 140px;
+        max-height: 140px;
     }
 
     .fluxo-criptografico {

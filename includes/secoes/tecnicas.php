@@ -1,93 +1,96 @@
 <?php
 /*
  * Arquivo: includes/secoes/tecnicas.php
- * Função: compara criptografia simétrica, assimétrica, hash, codificação e TLS.
+ * Função: mantém a referência principal das técnicas usadas no site.
  * Uso: incluído por index.php na âncora #tecnicas.
- * Data: 2026-12-03.
+ * Data: 2026-12-06.
  */
 ?>
 <!-- ===== SEÇÃO: técnicas ===== -->
-<!-- aria-labelledby identifica esta seção com seu cabeçalho visível. -->
 <section class="secao-conteudo secao-alternada" id="tecnicas" aria-labelledby="titulo-tecnicas">
     <div class="site-container">
         <header class="cabecalho-secao">
-            <p class="eyebrow">Métodos e aplicações</p>
-            <h2 class="titulo-secao" id="titulo-tecnicas">Técnicas criptográficas</h2>
-            <p class="texto-apoio">Escolher a ferramenta correta depende do que precisa ser protegido e de como as chaves são administradas.</p>
+            <p class="eyebrow">Referência das técnicas</p>
+            <h2 class="titulo-secao" id="titulo-tecnicas">Técnicas</h2>
+            <p class="texto-apoio">As explicações completas ficam aqui. A história apresenta o contexto, e o laboratório permite experimentar com dados fictícios.</p>
         </header>
 
-        <!-- ===== SUBSEÇÃO: simétrica e assimétrica ===== -->
-        <!-- aria-labelledby identifica a primeira comparação técnica. -->
-        <section class="bloco-tecnica mb-5" aria-labelledby="titulo-tipos-cripto">
-            <h3 class="h4 mb-3" id="titulo-tipos-cripto">3.4 Criptografia simétrica e assimétrica</h3>
-            <div class="table-responsive tabela-wrap">
-                <table class="table tabela-cripto align-middle mb-0">
-                    <caption class="visually-hidden">Comparação entre criptografia simétrica e assimétrica.</caption>
-                    <thead><tr><th scope="col">Aspecto</th><th scope="col">Simétrica</th><th scope="col">Assimétrica</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Chaves</th><td>Uma chave compartilhada cifra e decifra.</td><td>Um par de chaves pública e privada executa operações relacionadas.</td></tr>
-                        <tr><th scope="row">Desempenho</th><td>Em geral é eficiente para grandes volumes de dados.</td><td>Em geral exige mais operações; é usada para tarefas de chave e assinatura.</td></tr>
-                        <tr><th scope="row">Exemplos</th><td>AES-GCM para confidencialidade e integridade.</td><td>RSA e esquemas de curva elíptica, conforme protocolo e finalidade.</td></tr>
-                        <tr><th scope="row">Desafio</th><td>Entregar a chave compartilhada de forma segura.</td><td>Validar a associação entre a chave pública e a identidade esperada.</td></tr>
-                    </tbody>
-                </table>
-            </div>
-            <p class="nota-didatica mt-3 mb-0">Protocolos modernos combinam técnicas: uma negociação autenticada estabelece chaves e uma cifra simétrica protege os dados da sessão.</p>
-        </section>
-        <!-- fim: subseção simétrica e assimétrica -->
-
-        <!-- ===== SUBSEÇÃO: função hash ===== -->
-        <!-- aria-labelledby nomeia a explicação sobre resumo criptográfico. -->
-        <section class="bloco-tecnica mb-5" aria-labelledby="titulo-hash">
-            <div class="row g-4 align-items-stretch">
-                <div class="col-12 col-lg-7">
-                    <article class="card-elevated h-100">
-                        <h3 class="h4" id="titulo-hash">3.5 Funções hash</h3>
-                        <p>Uma função hash calcula um resumo de tamanho definido. Uma boa função criptográfica torna difícil encontrar uma mensagem que produza um resumo escolhido ou duas mensagens diferentes com o mesmo resumo.</p>
-                        <ul class="lista-compacta mb-0">
-                            <li>Uma pequena mudança na entrada deve alterar bastante o resumo.</li>
-                            <li>O resumo tem tamanho fixo para um mesmo algoritmo.</li>
-                            <li>Hash não é cifra: não existe uma chave de decifragem para recuperar a entrada.</li>
-                            <li>SHA-256 serve para integridade e outras tarefas, mas sozinho é rápido demais para guardar senhas.</li>
-                        </ul>
-                    </article>
-                </div>
-                <div class="col-12 col-lg-5">
-                    <aside class="painel-curiosidade h-100">
-                        <h3 class="h5">Senhas precisam de outra abordagem</h3>
-                        <p>Uma função específica como <code>password_hash()</code> aplica salt e um custo configurável para tornar cada tentativa mais cara.</p>
-                        <a href="demo-senha.php">Veja password_hash() e password_verify() em PHP</a>
-                    </aside>
-                </div>
+        <section class="bloco-tecnica mb-4" aria-labelledby="titulo-tecnicas-classicas">
+            <h3 class="h4 mb-3" id="titulo-tecnicas-classicas">Clássicas e análise</h3>
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                <div class="col"><article class="card-elevated h-100" id="tecnica-escitala">
+                    <h4 class="h5">Escítala</h4>
+                    <p>Uma transposição atribuída à Grécia antiga: as letras mudam de posição, mas não de identidade. A atribuição histórica é debatida; a grade do experimento é uma simplificação.</p>
+                    <a href="index.php?lab=escitala#laboratorio">Experimentar a transposição</a>
+                </article></div>
+                <div class="col"><article class="card-elevated h-100" id="tecnica-cesar">
+                    <h4 class="h5">Cifra de César</h4>
+                    <p>Substitui cada letra por outra com deslocamento fixo. Com chave 3, A vira D. Há apenas 25 deslocamentos não nulos no alfabeto A–Z, por isso testar todos é simples.</p>
+                    <a href="index.php?lab=cesar#laboratorio">Experimentar a cifra</a>
+                </article></div>
+                <div class="col"><article class="card-elevated h-100" id="tecnica-frequencia">
+                    <h4 class="h5">Análise de frequência</h4>
+                    <p>Compara a frequência dos símbolos cifrados com a frequência de letras de um idioma. Textos curtos e nomes próprios podem confundir a estimativa; o resultado é uma pista, não uma prova.</p>
+                    <a href="index.php?lab=frequencia#laboratorio">Experimentar a análise</a>
+                </article></div>
+                <div class="col"><article class="card-elevated h-100" id="tecnica-enigma">
+                    <h4 class="h5">Máquina Enigma</h4>
+                    <p>A máquina eletromecânica usava rotores. O modelo do laboratório usa um rotor e um refletor fixos; não reproduz a máquina histórica completa nem seus procedimentos.</p>
+                    <a href="index.php?lab=enigma#laboratorio">Experimentar o modelo</a>
+                </article></div>
             </div>
         </section>
-        <!-- fim: subseção função hash -->
 
-        <!-- ===== SUBSEÇÃO: codificação, cifra e hash ===== -->
-        <!-- aria-labelledby nomeia a tabela que esclarece três conceitos parecidos. -->
-        <section class="bloco-tecnica mb-5" aria-labelledby="titulo-diferencas">
-            <h3 class="h4 mb-3" id="titulo-diferencas">3.6 Codificação, criptografia e hash</h3>
-            <div class="table-responsive tabela-wrap">
-                <table class="table tabela-cripto align-middle mb-0">
-                    <caption class="visually-hidden">Diferença de objetivo entre codificação, criptografia e hash.</caption>
-                    <thead><tr><th scope="col">Operação</th><th scope="col">Objetivo</th><th scope="col">Usa segredo?</th><th scope="col">Exemplo</th></tr></thead>
-                    <tbody>
-                        <tr><th scope="row">Codificação</th><td>Representar dados em outro formato compatível.</td><td>Não</td><td>Base64 pode transportar bytes como texto.</td></tr>
-                        <tr><th scope="row">Criptografia</th><td>Ocultar conteúdo de quem não tem a chave autorizada.</td><td>Sim</td><td>AES-GCM com chave mantida em segurança.</td></tr>
-                        <tr><th scope="row">Hash</th><td>Gerar um resumo para comparação ou integridade.</td><td>Não</td><td>SHA-256; para senhas, use uma função específica.</td></tr>
-                    </tbody>
-                </table>
+        <section class="bloco-tecnica mb-4" aria-labelledby="titulo-tecnicas-simetricas">
+            <h3 class="h4 mb-3" id="titulo-tecnicas-simetricas">Simétricas</h3>
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                <div class="col"><article class="card-elevated h-100" id="tecnica-des">
+                    <h4 class="h5">DES</h4>
+                    <p>Padronizado em 1977, cifra blocos com uma chave compartilhada de 56 bits efetivos. Esse tamanho de chave tornou o DES inseguro para proteção atual.</p>
+                </article></div>
+                <div class="col"><article class="card-elevated h-100" id="tecnica-aes">
+                    <h4 class="h5">AES</h4>
+                    <p>Publicado pelo NIST em 2001, cifra blocos de 128 bits com chaves de 128, 192 ou 256 bits. O exemplo do laboratório usa AES-GCM, salt e PBKDF2 para derivar a chave de uma frase fictícia.</p>
+                    <a href="index.php?lab=aes#laboratorio">Experimentar AES-GCM</a>
+                </article></div>
             </div>
-            <p class="aviso-provisorio mt-3 mb-0"><strong>Base64 não é segurança:</strong> qualquer pessoa pode reverter essa codificação sem uma chave secreta.</p>
         </section>
-        <!-- fim: subseção codificação, cifra e hash -->
 
-        <!-- ===== SUBSEÇÃO: HTTPS e TLS ===== -->
-        <!-- aria-labelledby associa o diagrama ao título visível. -->
-        <section class="bloco-tecnica" aria-labelledby="titulo-tls">
+        <section class="bloco-tecnica mb-4" aria-labelledby="titulo-tecnicas-assimetricas">
+            <h3 class="h4 mb-3" id="titulo-tecnicas-assimetricas">Assimétricas e acordo de chaves</h3>
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                <div class="col"><article class="card-elevated h-100" id="tecnica-diffie-hellman">
+                    <h4 class="h5">Diffie–Hellman</h4>
+                    <p>Permite estabelecer um segredo compartilhado por um canal público. Sozinho, o acordo não autentica quem está do outro lado. Os números usados no experimento são pequenos e podem ser descobertos por busca.</p>
+                    <a href="index.php?lab=diffie-hellman#laboratorio">Experimentar o acordo</a>
+                </article></div>
+                <div class="col"><article class="card-elevated h-100" id="tecnica-rsa">
+                    <h4 class="h5">RSA</h4>
+                    <p>Usa um par de chaves relacionado a números primos. O exemplo didático calcula com valores pequenos; chaves reais têm 2048 bits ou mais.</p>
+                    <a href="index.php?lab=rsa#laboratorio">Experimentar as contas</a>
+                </article></div>
+            </div>
+        </section>
+
+        <section class="bloco-tecnica mb-4" aria-labelledby="titulo-tecnicas-hash">
+            <h3 class="h4 mb-3" id="titulo-tecnicas-hash">Hashes</h3>
+            <div class="row row-cols-1 row-cols-md-2 g-3">
+                <div class="col"><article class="card-elevated h-100" id="tecnica-sha256">
+                    <h4 class="h5">SHA-256</h4>
+                    <p>Calcula um resumo de tamanho fixo; não foi projetado para ser revertido. SHA-256 simples é rápido e não substitui uma função lenta para armazenar senhas.</p>
+                    <a href="index.php?lab=sha256#laboratorio">Experimentar SHA-256</a>
+                </article></div>
+                <div class="col"><article class="card-elevated h-100" id="tecnica-hash-senha">
+                    <h4 class="h5">Hashes de senhas no PHP</h4>
+                    <p><code>password_hash()</code> cria hashes com salt; <code>password_verify()</code> compara uma tentativa sem descriptografar o hash. Em sistemas reais, o hash é guardado no servidor, não exibido.</p>
+                    <a href="demo-senha.php">Abrir demonstração PHP</a>
+                </article></div>
+            </div>
+        </section>
+
+        <section class="bloco-tecnica" id="tecnica-tls" aria-labelledby="titulo-tls">
             <h3 class="h4 mb-2" id="titulo-tls">3.7 HTTPS e TLS</h3>
             <p class="texto-apoio mb-4">TLS autentica o servidor e protege os dados em trânsito entre navegador e site, conforme a configuração. O cadeado não comprova que o conteúdo do site é confiável.</p>
-            <!-- SVG com título, descrição e rótulos torna o fluxo legível visualmente e por tecnologia assistiva. -->
             <svg class="diagrama-tls" viewBox="0 0 920 240" role="img" aria-labelledby="titulo-diagrama-tls descricao-diagrama-tls">
                 <title id="titulo-diagrama-tls">Fluxo simplificado de conexão HTTPS</title>
                 <desc id="descricao-diagrama-tls">Navegador e servidor autenticam parâmetros TLS, estabelecem chaves e enviam dados protegidos pelo canal.</desc>
@@ -104,7 +107,6 @@
             </svg>
             <p class="nota-didatica mt-3 mb-0">A criptografia de transporte reduz escuta e alteração no caminho, mas não corrige senhas fracas, falhas de autorização ou código vulnerável no próprio site.</p>
         </section>
-        <!-- fim: subseção HTTPS e TLS -->
     </div>
 </section>
 <!-- fim: técnicas -->

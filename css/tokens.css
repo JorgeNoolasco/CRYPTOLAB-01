@@ -1,46 +1,64 @@
 /* Arquivo: tokens.css
-   Função: centraliza a paleta e os valores visuais do CRIPTO Laboratório.
+   Função: centraliza as cores e medidas visuais do CRIPTO Laboratório.
    Uso: carregado por includes/head.php antes dos estilos próprios.
-   Data: 2026-12-03.
+   Data: 2026-12-06.
 */
 
-/* ===== TOKENS DA MARCA E SOBREPOSIÇÃO DO BOOTSTRAP ===== */
+/* Paleta padrão clara e cores semânticas compartilhadas. */
 :root {
-    /* Vermelho institucional usado em ações principais e estados ativos. */
+    color-scheme: light;
+
     --cor-primaria: #C92335;
+    --cor-primaria-rgb: 201, 35, 53;
     --cor-sobre-primaria: #FFFFFF;
     --cor-primaria-container: #FFEDEB;
     --cor-sobre-primaria-container: #680011;
 
-    /* Cores de superfície mantêm o conteúdo claro e legível. */
     --cor-superficie: #FFFFFF;
     --cor-sobre-superficie: #171719;
     --cor-fundo-claro: #F5F5F3;
     --cor-superficie-2: #ECECE9;
     --cor-superficie-3: #E2E2DE;
     --cor-texto-variante: #5C5C60;
-    --cor-cinza-secundario: #777777;
+    --cor-cinza-secundario: #6F7073;
     --cor-borda: #D4D4D0;
     --cor-borda-suave: #E6E6E2;
+    --cor-borda-controle: #76767A;
+    --cor-placeholder: #68696D;
+    --cor-foco: #8B1D2B;
+    --cor-foco-rgb: 139 29 43;
 
-    /* Tons escuros são reservados para painéis técnicos e rodapé. */
     --cor-painel-escuro: #171719;
     --cor-sobre-painel-escuro: #FFFFFF;
-    --cor-painel-escuro-suave: #A1A1A6;
+    --cor-painel-escuro-suave: #B8B8BE;
+    --cor-logo-fundo: #FFFFFF;
 
-    /* Estados semânticos distinguem acerto, erro e aviso. */
-    --cor-sucesso: #15803D;
+    --cor-fundo-resultado: #F5F5F3;
+    --cor-codigo-fundo: #ECECE9;
+    --cor-codigo: #303035;
+    --cor-hash-fundo: #171719;
+    --cor-hash: #A7F3D0;
+    --cor-hash-rotulo: #CBD5E1;
+
+    --cor-sucesso: #166534;
     --cor-sobre-sucesso: #FFFFFF;
     --cor-sucesso-container: #DCFCE7;
     --cor-sobre-sucesso-container: #14532D;
-    --cor-erro: #BA1A1A;
+    --cor-erro: #A61B1B;
     --cor-sobre-erro: #FFFFFF;
     --cor-erro-container: #FFDAD6;
     --cor-sobre-erro-container: #410002;
-    --cor-alerta: #B45309;
+    --cor-alerta: #8A4B08;
     --cor-sobre-alerta: #FFFFFF;
     --cor-alerta-container: #FEF3C7;
     --cor-sobre-alerta-container: #78350F;
+    --cor-alerta-borda: #D6B34E;
+    --cor-alerta-texto: #4B3B16;
+
+    --cor-transparente: transparent;
+    --sombra-card: 0 4px 14px rgb(23 23 25 / 8%);
+    --sombra-formulario: 0 10px 30px rgb(24 35 54 / 6%);
+    --fonte-mono: "Red Hat Mono", monospace;
 
     /* A escala usa múltiplos de quatro para manter os espaçamentos consistentes. */
     --espaco-1: 4px;
@@ -52,23 +70,60 @@
     --margem-pagina: 24px;
     --largura-conteudo: 1200px;
 
+    /* Escala tipográfica e medidas específicas da seção de laboratório. */
+    --lab-tipo-rotulo: 12px;
+    --lab-tipo-campo: 14px;
+    --lab-tipo-base: 16px;
+    --lab-tipo-botao: 15px;
+    --lab-tipo-callout: 15px;
+    --lab-tipo-card: 20px;
+    --lab-tipo-painel: 28px;
+    --lab-tipo-secao: 40px;
+    --lab-linha-corpo: 1.6;
+    --lab-linha-titulo: 1.25;
+    --lab-duracao-interacao: 160ms;
+    --lab-espaco-introducao: 12px;
+    --lab-espaco-cabecalho: 40px;
+    --lab-espaco-mobile-grupos: 12px;
+    --lab-espaco-mobile-painel: 20px;
+    --lab-espaco-resultado: 20px;
+    --lab-espaco-linha-resultado: 12px;
+    --lab-espaco-valor-y: 10px;
+    --lab-espaco-valor-x: 12px;
+    --lab-espaco-aba-y: 10px;
+    --lab-espaco-aba-x: 14px;
+    --lab-espaco-campo-x: 14px;
+    --lab-espaco-botao-x: 20px;
+    --lab-largura-navegacao: 260px;
+    --lab-largura-campo: 160px;
+    --lab-largura-leitura: 65ch;
+    --lab-altura-controle: 44px;
+    --lab-altura-textarea: 96px;
+    --lab-tamanho-icone: 48px;
+    --lab-topo-sticky: 96px;
+    --lab-raio-aba: 10px;
+
     /* Cantos e tempos seguem o sistema visual aprovado. */
     --raio-botao: 8px;
     --raio-card: 12px;
     --raio-pilula: 9999px;
-    /* Aliases explícitos mantêm os componentes novos ligados à escala de cantos existente. */
     --raio-padrao: var(--raio-botao);
     --raio-md: var(--raio-card);
     --raio-total: var(--raio-pilula);
     --duracao-interacao: 120ms;
+    --duracao-tema: 200ms;
     --duracao-painel: 220ms;
     --curva-painel: cubic-bezier(0.2, 0, 0, 1);
 
-    /* O Bootstrap usa estas variáveis para herdar as cores da marca. */
+    /* Bootstrap herda tokens de marca, texto, superfície, borda e foco. */
     --bs-primary: var(--cor-primaria);
     --bs-primary-rgb: 201, 35, 53;
     --bs-secondary: var(--cor-texto-variante);
     --bs-secondary-rgb: 92, 92, 96;
+    --bs-secondary-color: var(--cor-texto-variante);
+    --bs-secondary-color-rgb: 92, 92, 96;
+    --bs-emphasis-color: var(--cor-sobre-superficie);
+    --bs-emphasis-color-rgb: 23, 23, 25;
     --bs-body-bg: var(--cor-fundo-claro);
     --bs-body-color: var(--cor-sobre-superficie);
     --bs-body-font-family: "Instrument Sans", sans-serif;
@@ -78,5 +133,72 @@
     --bs-border-radius-lg: var(--raio-card);
     --bs-link-color: var(--cor-primaria);
     --bs-link-hover-color: var(--cor-primaria);
-    --bs-focus-ring-color: rgb(201 35 53 / 25%);
+    --bs-link-color-rgb: var(--cor-primaria-rgb);
+    --bs-link-hover-color-rgb: var(--cor-primaria-rgb);
+    --bs-focus-ring-color: rgb(var(--cor-foco-rgb) / 25%);
+    --bs-danger-rgb: 166, 27, 27;
+}
+
+/* A paleta escura troca superfícies, texto, estados, foco e destaque da marca. */
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --cor-primaria: #FF7885;
+    --cor-primaria-rgb: 255, 120, 133;
+    --cor-sobre-primaria: #251215;
+    --cor-primaria-container: #3E1C21;
+    --cor-sobre-primaria-container: #FFDADF;
+
+    --cor-superficie: #222326;
+    --cor-sobre-superficie: #F5F5F3;
+    --cor-fundo-claro: #17181A;
+    --cor-superficie-2: #292A2D;
+    --cor-superficie-3: #36373B;
+    --cor-texto-variante: #C7C8CC;
+    --cor-cinza-secundario: #C3C4C8;
+    --cor-borda: #64656B;
+    --cor-borda-suave: #414247;
+    --cor-borda-controle: #85868D;
+    --cor-placeholder: #C3C4C8;
+    --cor-foco: #FF8995;
+    --cor-foco-rgb: 255 137 149;
+
+    --cor-painel-escuro: #101113;
+    --cor-sobre-painel-escuro: #F5F5F3;
+    --cor-painel-escuro-suave: #C2C3C8;
+    --cor-logo-fundo: #FFFFFF;
+
+    --cor-fundo-resultado: #202124;
+    --cor-codigo-fundo: #35363A;
+    --cor-codigo: #F0F0ED;
+    --cor-hash-fundo: #171719;
+    --cor-hash: #A7F3D0;
+    --cor-hash-rotulo: #CBD5E1;
+
+    --cor-sucesso: #86EFAC;
+    --cor-sobre-sucesso: #102416;
+    --cor-sucesso-container: #173321;
+    --cor-sobre-sucesso-container: #C7F9D7;
+    --cor-erro: #FF8A80;
+    --cor-sobre-erro: #2B1010;
+    --cor-erro-container: #3A1718;
+    --cor-sobre-erro-container: #FFDAD6;
+    --cor-alerta: #FFD180;
+    --cor-sobre-alerta: #30200A;
+    --cor-alerta-container: #382A12;
+    --cor-sobre-alerta-container: #FFE6AE;
+    --cor-alerta-borda: #A8843A;
+    --cor-alerta-texto: #F5DEAA;
+
+    --sombra-card: 0 4px 14px rgb(0 0 0 / 24%);
+    --sombra-formulario: 0 10px 30px rgb(0 0 0 / 24%);
+
+    --bs-primary-rgb: 255, 120, 133;
+    --bs-link-color-rgb: var(--cor-primaria-rgb);
+    --bs-link-hover-color-rgb: var(--cor-primaria-rgb);
+    --bs-secondary-rgb: 199, 200, 204;
+    --bs-secondary-color-rgb: 199, 200, 204;
+    --bs-emphasis-color-rgb: 245, 245, 243;
+    --bs-focus-ring-color: rgb(var(--cor-foco-rgb) / 25%);
+    --bs-danger-rgb: 255, 138, 128;
 }

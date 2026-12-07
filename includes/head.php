@@ -9,9 +9,25 @@
 <!doctype html>
 <!-- lang informa aos recursos assistivos o idioma principal desta página. -->
 <html lang="pt-BR">
+
 <head>
     <!-- Define a codificação para exibir corretamente o português brasileiro. -->
     <meta charset="utf-8">
+    <!-- Aplica a preferência salva ou a do sistema antes de carregar os estilos e pintar a página. -->
+    <script>
+        (function() {
+            var tema = 'light';
+            try {
+                var salvo = localStorage.getItem('cripto-laboratorio-tema');
+                tema = salvo === 'light' || salvo === 'dark' ?
+                    salvo :
+                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+            } catch (erro) {
+                tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            document.documentElement.setAttribute('data-theme', tema);
+        }());
+    </script>
     <!-- Ajusta a largura e a escala da página para celulares e tablets. -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <!-- Resume a finalidade educativa da página nos resultados de busca. -->
@@ -42,5 +58,8 @@
     <link href="css/interacoes.css" rel="stylesheet">
     <!-- Carrega estilos dos formulários usados nas páginas de demonstração. -->
     <link href="css/formulario.css" rel="stylesheet">
+    <!-- Os scripts diferidos são executados após a leitura do documento HTML. -->
+    <?php require __DIR__ . '/scripts.php'; ?>
 </head>
+
 <body>

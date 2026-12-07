@@ -8,8 +8,23 @@
 
 // Define os dados editoriais que alimentam tanto os marcadores quanto os painéis.
 require __DIR__ . '/includes/marcos.php';
+require_once __DIR__ . '/app/controllers/CryptoController.php';
+foreach ($marcosHistoricos as &$marcoHistorico) {
+    if ($marcoHistorico['tipoDemo'] === '') {
+        continue;
+    }
+    try {
+        $marcoHistorico['exemploSaida'] = CryptoController::exemploHistorico(
+            $marcoHistorico['tipoDemo'],
+            $marcoHistorico['exemploEntrada']
+        );
+    } catch (Throwable) {
+        $marcoHistorico['exemploSaida'] = 'consulte a referência';
+    }
+}
+unset($marcoHistorico);
 // Usa uma função local para escapar qualquer texto dinâmico no contexto HTML.
-$escaparHtml = static fn (string $texto): string => htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
+$escaparHtml = static fn(string $texto): string => htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
 // Informa ao cabeçalho compartilhado qual página está ativa.
 $tituloPagina = 'História da criptografia | CRIPTO Laboratório';
 $descricaoPagina = 'Linha do tempo interativa com oito marcos da criptografia e demonstrações didáticas.';
@@ -30,7 +45,7 @@ require __DIR__ . '/includes/cabecalho.php';
         <div class="site-container">
             <p class="eyebrow">História da criptografia</p>
             <h1 class="titulo-secao" id="titulo-historia">Ideias que transformaram a comunicação</h1>
-            <p class="texto-apoio historia-resumo">Escolha um marco para conhecer o contexto, a ideia técnica, uma curiosidade e as fontes consultadas.</p>
+            <p class="texto-apoio historia-resumo">Escolha um marco para conhecer o contexto histórico, consulte a referência da técnica e veja as fontes consultadas.</p>
 
             <!-- role tablist agrupa controles que selecionam painéis de conteúdo relacionados. -->
             <div class="linha-tempo" data-linha-do-tempo>
@@ -44,12 +59,15 @@ require __DIR__ . '/includes/cabecalho.php';
                                     aria-controls="painel-<?= $escaparHtml($marco['id']) ?>"
                                     aria-selected="<?= $indiceMarco === 0 ? 'true' : 'false' ?>"
                                     tabindex="<?= $indiceMarco === 0 ? '0' : '-1' ?>"
-                                    data-marco-id="<?= $escaparHtml($marco['id']) ?>"
-                                    data-tipo-demo="<?= $escaparHtml($marco['tipoDemo']) ?>">
+                                    data-marco-id="<?= $escaparHtml($marco['id']) ?>">
                                     <span class="linha-marco-periodo"><?= $escaparHtml($marco['periodo']) ?></span>
                                     <span class="linha-marco-no" aria-hidden="true"><span class="material-symbols-outlined"><?= $escaparHtml($marco['icone']) ?></span></span>
                                     <span class="linha-marco-titulo"><?= $escaparHtml($marco['titulo']) ?></span>
-                                    <span class="linha-marco-exemplo"><span data-exemplo-entrada><?= $escaparHtml($marco['exemploEntrada']) ?></span><span aria-hidden="true"> → </span><code data-exemplo-saida>calculando…</code></span>
+                                    <?php if ($marco['exemploEntrada'] !== ''): ?>
+                                        <span class="linha-marco-exemplo"><span><?= $escaparHtml($marco['exemploEntrada']) ?></span><span aria-hidden="true"> → </span><code><?= $escaparHtml($marco['exemploSaida']) ?></code></span>
+                                    <?php else: ?>
+                                        <span class="linha-marco-exemplo">Ver referência em Técnicas</span>
+                                    <?php endif; ?>
                                 </button>
                             </li>
                         <?php endforeach; ?>
@@ -73,15 +91,22 @@ require __DIR__ . '/includes/cabecalho.php';
                         <div class="row g-4">
                             <div class="col-12 col-lg-7">
                                 <div class="painel-explicacao h-100">
-                                    <h3 class="h5">Contexto</h3><p><?= $escaparHtml($marco['contexto']) ?></p>
-                                    <h3 class="h5">Como funcionava</h3><p><?= $escaparHtml($marco['comoFuncionava']) ?></p>
-                                    <h3 class="h5">Por que importa</h3><p class="mb-0"><?= $escaparHtml($marco['importancia']) ?></p>
+                                    <h3 class="h5">Contexto histórico</h3>
+                                    <p class="<?= isset($marco['impactoHistorico']) ? 'mb-3' : 'mb-0' ?>"><?= $escaparHtml($marco['contexto']) ?></p>
+                                    <?php if (isset($marco['impactoHistorico'])): ?>
+                                        <h3 class="h5">Impacto histórico</h3>
+                                        <p class="mb-0"><?= $escaparHtml($marco['impactoHistorico']) ?></p>
+                                    <?php endif; ?>
                                 </div>
                             </div>
                             <div class="col-12 col-lg-5">
                                 <aside class="painel-curiosidade h-100">
-                                    <h3 class="h5">Para guardar</h3>
-                                    <p class="mb-0"><?= $escaparHtml($marco['curiosidade']) ?></p>
+                                    <h3 class="h5">Técnicas relacionadas</h3>
+                                    <ul class="mb-0">
+                                        <?php foreach ($marco['tecnicasRelacionadas'] as $tecnicaRelacionada): ?>
+                                            <li><a href="index.php#<?= $escaparHtml($tecnicaRelacionada['id']) ?>"><?= $escaparHtml($tecnicaRelacionada['rotulo']) ?></a></li>
+                                        <?php endforeach; ?>
+                                    </ul>
                                 </aside>
                             </div>
                         </div>
@@ -112,6 +137,6 @@ require __DIR__ . '/includes/cabecalho.php';
 <!-- fim: conteúdo principal -->
 
 <?php
-// Inclui rodapé e scripts compartilhados, inclusive o controlador da linha do tempo.
+// Inclui o rodapé institucional como último elemento do body.
 require __DIR__ . '/includes/rodape.php';
 ?>

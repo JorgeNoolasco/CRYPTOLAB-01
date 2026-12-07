@@ -1,11 +1,11 @@
 
 # CRIPTO Laboratório
 
-Plataforma educativa em português brasileiro para estudar criptografia, história dos métodos e segurança da informação. O site apresenta uma página inicial com seções por âncora, uma linha do tempo interativa e uma demonstração PHP de hash de senhas.
+Plataforma educativa em português brasileiro para estudar criptografia, história dos métodos e segurança da informação. A página inicial organiza os conceitos por âncoras; a linha do tempo e a demonstração de hashes de senhas ficam em páginas PHP.
 
 ## Requisitos
 
-- PHP 8.0 ou superior com a extensão padrão de hash habilitada.
+- PHP 8.0 ou superior com as extensões `hash` e `openssl` habilitadas.
 
 
 ## Executar localmente
@@ -18,7 +18,7 @@ Plataforma educativa em português brasileiro para estudar criptografia, histór
    ```
 
 3. Acesse `http://localhost:8000` no navegador.
-4. Use o menu para abrir História, Aprenda, Técnicas, Laboratório, Segurança e Quiz.
+4. Use o menu para abrir História, Aprenda, Técnicas, Segurança e Laboratório.
 
 ## Demonstração de senha
 
@@ -34,21 +34,26 @@ Não use uma senha real nesta página. O formulário não grava dados; a demonst
 
 | Caminho | Finalidade |
 | --- | --- |
-| `index.php` | Página inicial com conteúdo, laboratório, quiz e equipe |
+| `index.php` | Entrada principal com as seções da página inicial |
 | `historia.php` | Linha do tempo interativa e fontes dos oito marcos |
 | `demo-senha.php` | Demonstração PHP de `password_hash()` e `password_verify()` |
-| `includes/` | Cabeçalho, rodapé, seções, dados históricos e perguntas |
+| `api/` | Adaptadores PHP das rotas da Vercel; `api/index.php` encaminha `/` e `/index.php` para a página principal |
+| `includes/` | Cabeçalho, navegação, seções, scripts, rodapé e dados históricos |
+| `assets/img/` | Imagens compartilhadas do site |
 | `css/` | Tokens visuais, estilos base, componentes e interações |
-| `js/` | Navegação, abas, quiz e demonstrações didáticas |
+| `js/` | Menu móvel, scroll-spy, abas e navegação visual da linha do tempo |
+| `app/` | Controlador e serviços PHP para os experimentos e hashes |
+| `resources/data/` | Dados JSON de conceitos, métodos e referências |
+| `scripts/` | Preparação dos arquivos estáticos para o build da Vercel |
 | `docs/` | SQL de referência, requisitos, estrutura, documentação técnica e plano de testes |
 | `evidencias/` | Instruções para guardar capturas de tela da revisão |
 
 ## Tecnologias
 
-- PHP 8+ para montar páginas e demonstrar a API nativa de hash de senhas.
+- PHP 8+ para montar páginas e processar os experimentos no servidor.
 - HTML semântico, CSS próprio e Bootstrap 5.3.3 via CDN.
-- JavaScript nativo para controles interativos.
-- Web Crypto (`SubtleCrypto`) para AES-GCM, PBKDF2 e SHA-256 no navegador.
+- JavaScript nativo para navegação e estados visuais dos componentes.
+- OpenSSL para AES-GCM e funções nativas do PHP para hashes e operações didáticas.
 
 ## Créditos, referências e limites
 

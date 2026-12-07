@@ -1,6 +1,6 @@
 /* Arquivo: js/principal.js
    Função: controla a abertura e o fechamento da navegação em telas pequenas.
-   Uso: carregado no rodapé compartilhado por includes/rodape.php.
+   Uso: carregado com defer por includes/scripts.php.
    Data: 2026-12-03.
 */
 
@@ -89,7 +89,46 @@ function inicializarMenuMovel() {
 
 inicializarMenuMovel(); // Prepara a navegação após o carregamento diferido deste arquivo.
 
+/** Atualiza o indicador acessível do link que representa a seção atual da página inicial. */
+function inicializarScrollSpy() {
+    const links = Array.from(document.querySelectorAll('[data-nav-section]'));
+    const secoes = links
+        .map((link) => document.getElementById(link.dataset.navSection))
+        .filter((secao) => secao instanceof HTMLElement);
+
+    if (!links.length || !secoes.length || !('IntersectionObserver' in window)) return;
+
+    const aplicarEstado = (id) => {
+        links.forEach((link) => {
+            if (link.dataset.navSection === id) link.setAttribute('aria-current', 'location');
+            else link.removeAttribute('aria-current');
+        });
+    };
+
+    links.forEach((link) => {
+        link.addEventListener('click', () => aplicarEstado(link.dataset.navSection));
+    });
+
+    const idInicial = window.location.href.split('#')[1]?.split('?')[0] ?? '';
+    aplicarEstado(secoes.some((secao) => secao.id === idInicial) ? idInicial : 'inicio');
+
+    const alturaCabecalho = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
+    const observador = new IntersectionObserver((entradas) => {
+        const visiveis = entradas
+            .filter((entrada) => entrada.isIntersecting)
+            .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visiveis.length) aplicarEstado(visiveis[0].target.id);
+    }, {
+        rootMargin: `-${Math.ceil(alturaCabecalho)}px 0px -65% 0px`,
+        threshold: 0,
+    });
+
+    secoes.forEach((secao) => observador.observe(secao));
+}
+
+inicializarScrollSpy();
+
 // ===== COMO TESTAR =====
-// 1. Com a janela abaixo de 1200px, clique no botão de menu: os sete links devem aparecer.
+// 1. Com a janela abaixo de 1200px, clique no botão de menu: os seis links devem aparecer.
 // 2. Com o menu aberto, escolha “História”: o painel deve fechar e o navegador deve abrir historia.php.
 // 3. Abra o menu e pressione Escape: o painel deve fechar e o foco deve voltar ao botão.
