@@ -245,77 +245,162 @@
 }
 
 /* ===== PAINÉIS DO LABORATÓRIO ===== */
-/* Realça o hash SHA-256 como primeira atividade da seção. */
-.laboratorio-hash-destaque {
-    border-top: 4px solid var(--cor-primaria);
+/* Mantém as categorias visíveis e agrupa os experimentos em três níveis. */
+.laboratorio-grupos {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.7fr) minmax(0, 2fr) minmax(0, 1.5fr);
+    align-items: stretch;
+    gap: var(--espaco-3);
+    margin-bottom: var(--espaco-4);
 }
 
-.laboratorio-hash-destaque h3 a,
-.laboratorio-painel h3 a {
-    color: inherit;
-    text-decoration-color: var(--cor-primaria);
-    text-underline-offset: 0.14em;
+.laboratorio-grupo {
+    min-width: 0;
+    padding: var(--espaco-3);
+    border: 1px solid var(--cor-borda-suave);
+    border-radius: var(--raio-md);
+    background: var(--cor-superficie);
 }
 
-.laboratorio-hash-destaque h3 a:hover,
-.laboratorio-painel h3 a:hover,
-.laboratorio-hash-destaque h3 a:focus-visible,
-.laboratorio-painel h3 a:focus-visible {
-    color: var(--cor-primaria);
+.laboratorio-grupo-hash {
+    border: 2px solid var(--cor-primaria);
+    background: var(--cor-primaria-container);
 }
 
-/* Permite rolagem horizontal das oito abas sem reduzir seus alvos de toque. */
-.laboratorio-abas {
+.laboratorio-grupo-titulo {
+    margin: 0 0 var(--espaco-2);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.laboratorio-opcoes {
     display: flex;
-    overflow-x: auto;
-    gap: 6px;
-    padding: 4px 2px 10px;
-    border-bottom: 1px solid var(--cor-borda-suave);
+    flex-wrap: wrap;
+    gap: var(--espaco-2);
 }
 
-/* Define alvos de toque grandes para a seleção das atividades. */
+/* Links de categoria mantêm alvos de toque de 44px e estado selecionado claro. */
 .laboratorio-aba {
+    display: inline-flex;
     min-height: 44px;
-    flex: 0 0 auto;
+    align-items: center;
+    justify-content: center;
     padding: 9px 14px;
     border: 1px solid var(--cor-borda);
     border-radius: var(--raio-total);
     background: var(--cor-superficie);
-    color: var(--cor-texto-variante);
+    color: var(--cor-sobre-superficie);
     font-family: "Red Hat Text", sans-serif;
     font-size: 14px;
     font-weight: 600;
+    text-align: center;
+    text-decoration: none;
 }
 
-/* Mostra a aba selecionada com preenchimento da cor primária. */
-.laboratorio-aba[aria-selected="true"] {
+.laboratorio-aba:hover,
+.laboratorio-aba:focus-visible {
+    border-color: var(--cor-primaria);
+    color: var(--cor-primaria);
+}
+
+.laboratorio-aba[aria-current="page"] {
     border-color: var(--cor-primaria);
     background: var(--cor-primaria);
     color: var(--cor-sobre-primaria);
 }
 
-/* Delimita visualmente a área de trabalho ativa. */
+.laboratorio-aba-hash:not([aria-current="page"]) {
+    border-width: 2px;
+}
+
+/* Delimita o único experimento visível e ancora os retornos dos formulários. */
 .laboratorio-painel {
+    scroll-margin-top: 96px;
     padding: clamp(18px, 3vw, 30px);
     border: 1px solid var(--cor-borda-suave);
-    border-top: 0;
-    border-radius: 0 0 var(--raio-md) var(--raio-md);
+    border-radius: var(--raio-md);
     background: var(--cor-superficie);
 }
 
-/* Dá mais ênfase ao painel SHA-256, que inicia o laboratório. */
 .laboratorio-painel-hash {
     border: 2px solid var(--cor-primaria);
-    border-radius: var(--raio-md);
+    border-top-width: 5px;
 }
 
-/* Mantém mensagens de saída em bloco com quebra segura em telas estreitas. */
+.laboratorio-cabecalho-painel {
+    margin-bottom: var(--espaco-4);
+}
+
+.laboratorio-formulario {
+    padding-bottom: var(--espaco-4);
+    border-bottom: 1px solid var(--cor-borda-suave);
+}
+
+.laboratorio-resultado {
+    margin-top: var(--espaco-4);
+}
+
+.laboratorio-resultado-titulo {
+    margin-bottom: var(--espaco-2);
+    font-size: 16px;
+    font-weight: 700;
+}
+
 .resultado-demo {
     padding: var(--espaco-3);
     border: 1px solid var(--cor-borda-suave);
     border-radius: var(--raio-padrao);
     background: var(--cor-fundo-claro);
+    color: var(--cor-sobre-superficie);
     overflow-wrap: anywhere;
+}
+
+.resultado-demo > :last-child {
+    margin-bottom: 0;
+}
+
+.resultado-linha + .resultado-linha {
+    margin-top: var(--espaco-3);
+}
+
+.resultado-rotulo {
+    display: block;
+    margin-bottom: var(--espaco-1);
+}
+
+.valor-resultado {
+    display: block;
+    overflow-wrap: anywhere;
+    padding: var(--espaco-2);
+    border-radius: 6px;
+    background: var(--cor-codigo-fundo);
+    color: var(--cor-codigo);
+    font-family: var(--fonte-mono);
+    font-size: 0.9rem;
+    line-height: 1.65;
+    letter-spacing: 0.015em;
+}
+
+.valor-salt-inline {
+    color: var(--cor-codigo);
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.laboratorio-link-tecnica {
+    margin-top: var(--espaco-3);
+    font-weight: 600;
+}
+
+/* Empilha categorias em telas estreitas e permite que os rótulos fluam em linhas. */
+@media (max-width: 767.98px) {
+    .laboratorio-grupos {
+        grid-template-columns: 1fr;
+    }
+
+    .laboratorio-grupo-hash .laboratorio-opcoes {
+        align-items: flex-start;
+    }
 }
 
 /* Dá largura suficiente aos exemplos numéricos sem ocupar a tela toda. */

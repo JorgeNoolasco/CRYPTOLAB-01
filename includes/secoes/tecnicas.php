@@ -78,7 +78,7 @@
                 <div class="col"><article class="card-elevated h-100" id="tecnica-sha256">
                     <h4 class="h5">SHA-256</h4>
                     <p>Calcula um resumo de tamanho fixo; não foi projetado para ser revertido. SHA-256 simples é rápido e não substitui uma função lenta para armazenar senhas.</p>
-                    <a href="index.php#painel-lab-sha256">Experimentar SHA-256</a>
+                    <a href="index.php?lab=sha256#laboratorio">Experimentar SHA-256</a>
                 </article></div>
                 <div class="col"><article class="card-elevated h-100" id="tecnica-hash-senha">
                     <h4 class="h5">Hashes de senhas no PHP</h4>

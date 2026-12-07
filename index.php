@@ -19,16 +19,13 @@ $csrfToken = $_SESSION['csrf_token'];
 $resultadoLaboratorio = null;
 $erroLaboratorio = '';
 $operacaoEnviada = '';
-$laboratorioAtivo = 'sha256';
+$abasValidas = ['sha256', 'escitala', 'cesar', 'frequencia', 'enigma', 'diffie-hellman', 'rsa', 'aes'];
+$labSolicitado = is_string($_GET['lab'] ?? null) ? $_GET['lab'] : '';
+$laboratorioAtivo = in_array($labSolicitado, $abasValidas, true) ? $labSolicitado : 'sha256';
 
 if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     $operacaoEnviada = is_string($_POST['operacao'] ?? null) ? $_POST['operacao'] : '';
-    $abasPorOperacao = [
-        'sha256' => 'sha256', 'escitala' => 'escitala', 'cesar' => 'cesar',
-        'frequencia' => 'frequencia', 'enigma' => 'enigma', 'diffie-hellman' => 'diffie-hellman',
-        'rsa' => 'rsa', 'aes' => 'aes',
-    ];
-    $laboratorioAtivo = $abasPorOperacao[$operacaoEnviada] ?? 'sha256';
+    $laboratorioAtivo = in_array($operacaoEnviada, $abasValidas, true) ? $operacaoEnviada : 'sha256';
     $respostaLaboratorio = CryptoController::processar($_POST, $csrfToken);
     if (isset($respostaLaboratorio['erro'])) {
         $erroLaboratorio = $respostaLaboratorio['erro'];
