@@ -48,7 +48,7 @@
                 <div class="col-12 col-lg-6">
                     <aside class="painel-curiosidade h-100">
                         <h3 class="h5">Criptografia não resolve tudo</h3>
-                        <p class="mb-0">HTTPS protege o tráfego durante o transporte, mas não torna confiável um pedido de senha por phishing nem impede uma aplicação de exibir dados a quem não deveria.</p>
+                        <p class="mb-0"><a href="index.php#tecnica-tls">HTTPS protege o tráfego durante o transporte</a>, mas não torna confiável um pedido de senha por phishing nem impede uma aplicação de exibir dados a quem não deveria.</p>
                     </aside>
                 </div>
             </div>
@@ -67,7 +67,7 @@
                             <li>Ative autenticação multifator quando disponível.</li>
                             <li>Confira o domínio antes de inserir credenciais e desconfie de pedidos inesperados.</li>
                             <li>Use consultas parametrizadas e valide entradas no servidor.</li>
-                            <li>Guarde senhas com <code>password_hash()</code>, confira com <code>password_verify()</code> e proteja a base de dados.</li>
+                            <li>Guarde senhas com <a href="index.php#tecnica-hash-senha"><code>password_hash()</code> e <code>password_verify()</code></a> e proteja a base de dados.</li>
                             <li>Atualize dependências e aplique o menor privilégio necessário.</li>
                         </ul>
                     </article>

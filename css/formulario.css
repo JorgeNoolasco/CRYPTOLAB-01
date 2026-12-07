@@ -1,5 +1,5 @@
 /* Arquivo: formulario.css
-   Função: organiza avisos, formulários, hashes e blocos de código da demonstração.
+   Função: organiza avisos, formulários, hashes e painéis da demonstração.
    Uso: carregado por includes/head.php depois dos componentes compartilhados.
    Data: 2026-12-03.
 */
@@ -72,30 +72,4 @@
     border: 1px solid var(--cor-borda-suave);
     border-radius: 16px;
     background: var(--cor-superficie);
-}
-
-/* Mantém exemplos técnicos legíveis e roláveis sem vazar da tela. */
-.bloco-codigo {
-    overflow-x: auto;
-    margin: 18px 0 0;
-    padding: 18px;
-    border-radius: 12px;
-    background: #171719;
-    color: #e5e7eb;
-    font-family: var(--fonte-mono);
-    font-size: 13px;
-    line-height: 1.7;
-}
-
-/* Reaplica o fundo escuro também ao elemento code para neutralizar Bootstrap. */
-.bloco-codigo code {
-    color: inherit;
-    white-space: pre;
-}
-
-/* Mantém os links das referências visíveis no fundo claro e com foco evidente. */
-.referencias-php a {
-    color: var(--cor-primaria);
-    text-decoration-thickness: 1px;
-    text-underline-offset: 3px;
 }

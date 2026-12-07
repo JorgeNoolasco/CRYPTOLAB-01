@@ -12,8 +12,8 @@
 - `includes/` contém o cabeçalho e menu compartilhados, as seções da página inicial, o carregamento de scripts, o rodapé e os dados da linha do tempo.
 - `assets/img/` guarda as imagens usadas pelas páginas.
 - `css/` separa tokens, estilos-base, componentes, interações e formulários.
-- `js/` contém os controles de navegação, linha do tempo e laboratórios; `js/cripto/` reúne as operações didáticas.
-- `app/` conserva classes de configuração, controladores, serviços e funções auxiliares.
+- `js/` contém apenas o menu móvel, o scroll-spy e estados visuais das abas e da linha do tempo.
+- `app/controllers/` recebe os formulários POST; `app/services/` contém as operações de cifras, hash e senha.
 - `resources/data/` conserva os arquivos JSON de conceitos, métodos e referências.
 - `api/` contém somente os adaptadores de rota usados no deploy da Vercel.
 - `scripts/prepare-vercel.mjs` prepara CSS, JavaScript e imagens para a saída estática `dist/`.

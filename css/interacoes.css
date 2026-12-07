@@ -250,6 +250,20 @@
     border-top: 4px solid var(--cor-primaria);
 }
 
+.laboratorio-hash-destaque h3 a,
+.laboratorio-painel h3 a {
+    color: inherit;
+    text-decoration-color: var(--cor-primaria);
+    text-underline-offset: 0.14em;
+}
+
+.laboratorio-hash-destaque h3 a:hover,
+.laboratorio-painel h3 a:hover,
+.laboratorio-hash-destaque h3 a:focus-visible,
+.laboratorio-painel h3 a:focus-visible {
+    color: var(--cor-primaria);
+}
+
 /* Permite rolagem horizontal das oito abas sem reduzir seus alvos de toque. */
 .laboratorio-abas {
     display: flex;

@@ -6,6 +6,42 @@
  * Data: 2026-12-03.
  */
 
+// Mantém o token da sessão disponível para os formulários processados no servidor.
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+require_once __DIR__ . '/app/controllers/CryptoController.php';
+
+if (!isset($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrfToken = $_SESSION['csrf_token'];
+$resultadoLaboratorio = null;
+$erroLaboratorio = '';
+$operacaoEnviada = '';
+$laboratorioAtivo = 'sha256';
+
+if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
+    $operacaoEnviada = is_string($_POST['operacao'] ?? null) ? $_POST['operacao'] : '';
+    $abasPorOperacao = [
+        'sha256' => 'sha256', 'escitala' => 'escitala', 'cesar' => 'cesar',
+        'frequencia' => 'frequencia', 'enigma' => 'enigma', 'diffie-hellman' => 'diffie-hellman',
+        'rsa' => 'rsa', 'aes' => 'aes',
+    ];
+    $laboratorioAtivo = $abasPorOperacao[$operacaoEnviada] ?? 'sha256';
+    $respostaLaboratorio = CryptoController::processar($_POST, $csrfToken);
+    if (isset($respostaLaboratorio['erro'])) {
+        $erroLaboratorio = $respostaLaboratorio['erro'];
+    } else {
+        $resultadoLaboratorio = $respostaLaboratorio;
+    }
+}
+
+$valorFormulario = static function (string $campo, string $padrao = ''): string {
+    $valor = $_POST[$campo] ?? null;
+    return is_string($valor) ? $valor : $padrao;
+};
+
 // Define o título que será exibido na aba do navegador.
 $tituloPagina = 'Início | CRIPTO Laboratório';
 // Define a descrição curta usada pelo cabeçalho compartilhado.

@@ -6,6 +6,16 @@
  * Data: 2026-12-03.
  */
 
+if (session_status() !== PHP_SESSION_ACTIVE) {
+    session_start();
+}
+require_once __DIR__ . '/app/services/PasswordService.php';
+
+if (!isset($_SESSION['csrf_token']) || !is_string($_SESSION['csrf_token'])) {
+    $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
+}
+$csrfToken = $_SESSION['csrf_token'];
+
 // Define o título que será exibido na aba do navegador.
 $tituloPagina = 'Laboratório de senhas | CRIPTO Laboratório';
 // Define a descrição apresentada nos metadados compartilhados.
@@ -17,7 +27,7 @@ $paginaAtual = 'laboratorio';
 $erroGeracao = '';
 $erroVerificacao = '';
 $mensagemGeracao = '';
-$hashGerado = '';
+            $hashGerado = '';
 $segundoHashGerado = '';
 $resultadoPrimeiroHash = null;
 $resultadoSegundoHash = null;
@@ -27,8 +37,15 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
     // Lê a ação enviada por POST sem depender diretamente do array global.
     $acao = filter_input(INPUT_POST, 'acao', FILTER_UNSAFE_RAW);
 
+    $tokenEnviado = $_POST['csrf_token'] ?? null;
+    if (!is_string($tokenEnviado) || !hash_equals($csrfToken, $tokenEnviado)) {
+        if ($acao === 'gerar') {
+            $erroGeracao = 'Não foi possível validar o formulário. Atualize a página e tente novamente.';
+        } else {
+            $erroVerificacao = 'Não foi possível validar o formulário. Atualize a página e tente novamente.';
+        }
     // Gera dois hashes para demonstrar que cada um recebe um salt aleatório próprio.
-    if ($acao === 'gerar') {
+    } elseif ($acao === 'gerar') {
         // Lê a senha enviada apenas para o processamento desta requisição.
         $senhaRecebida = filter_input(INPUT_POST, 'senha', FILTER_UNSAFE_RAW);
 
@@ -39,12 +56,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         } elseif (strlen($senhaRecebida) > 72) {
             $erroGeracao = 'Use até 72 bytes nesta demonstração. O algoritmo padrão deste ambiente é bcrypt.';
         } else {
-            // Cria o primeiro hash com o algoritmo padrão recomendado pela instalação do PHP.
-            $hashGerado = password_hash($senhaRecebida, PASSWORD_DEFAULT);
-            // Gera outro hash da mesma entrada; password_hash cria um salt aleatório novo.
-            $segundoHashGerado = password_hash($senhaRecebida, PASSWORD_DEFAULT);
-            // Registra apenas uma mensagem educativa, sem copiar a senha para a resposta.
-            $mensagemGeracao = 'Dois hashes foram gerados. A senha digitada não será exibida nem armazenada por esta página.';
+            try {
+                [$hashGerado, $segundoHashGerado] = PasswordService::gerarDoisHashes($senhaRecebida);
+                $mensagemGeracao = 'Dois hashes foram gerados. A senha digitada não será exibida nem armazenada por esta página.';
+            } catch (Throwable) {
+                $erroGeracao = 'Não foi possível concluir a demonstração. Atualize a página e tente novamente.';
+            }
         }
 
         // Remove a referência local à senha logo após o processamento.
@@ -68,12 +85,12 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         } elseif (strlen($senhaParaVerificar) > 72) {
             $erroVerificacao = 'Use até 72 bytes nesta demonstração. O algoritmo padrão deste ambiente é bcrypt.';
         } else {
-            // password_verify recalcula a verificação usando algoritmo e salt que estão no hash.
-            $resultadoPrimeiroHash = password_verify($senhaParaVerificar, $hashGerado);
-            // Verifica a mesma entrada contra o segundo hash, que contém outro salt.
-            $resultadoSegundoHash = password_verify($senhaParaVerificar, $segundoHashGerado);
-            // Mantém os hashes na resposta para permitir novas tentativas sem guardar senhas.
-            $mensagemGeracao = 'Hashes mantidos apenas nesta resposta para concluir a demonstração.';
+            try {
+                [$resultadoPrimeiroHash, $resultadoSegundoHash] = PasswordService::verificarContraAmbos($senhaParaVerificar, $hashGerado, $segundoHashGerado);
+                $mensagemGeracao = 'Hashes mantidos apenas nesta resposta para concluir a demonstração.';
+            } catch (Throwable) {
+                $erroVerificacao = 'Não foi possível concluir a verificação. Atualize a página e tente novamente.';
+            }
         }
 
         // Apaga a referência à senha digitada antes de montar a página.
@@ -113,16 +130,17 @@ require __DIR__ . '/includes/cabecalho.php';
 
     <!-- ===== SEÇÃO: GERAR E COMPARAR HASHES ===== -->
     <!-- aria-labelledby associa a seção de geração ao seu título. -->
-    <section class="secao-conteudo secao-alternada" aria-labelledby="titulo-laboratorio-senha">
+    <section class="secao-conteudo secao-alternada" id="laboratorio-senha" aria-labelledby="titulo-laboratorio-senha">
         <div class="site-container">
             <div class="cabecalho-secao">
                 <p class="eyebrow">Laboratório PHP</p>
                 <h2 class="titulo-secao" id="titulo-laboratorio-senha">Uma senha, dois hashes</h2>
-                <p class="texto-apoio">Veja como o PHP cria hashes diferentes para a mesma senha e como conferir uma tentativa sem descriptografar o hash.</p>
+                <p class="texto-apoio">Use apenas uma senha fictícia e consulte a <a href="index.php#tecnica-hash-senha">referência sobre hashes de senhas</a>.</p>
             </div>
 
             <!-- method post envia o campo no corpo da requisição desta demonstração. -->
-            <form class="painel-formulario" action="demo-senha.php" method="post">
+            <form class="painel-formulario" action="demo-senha.php#laboratorio-senha" method="post">
+                <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                 <!-- name acao permite ao PHP identificar que este formulário gera hashes. -->
                 <input type="hidden" name="acao" value="gerar">
                 <div class="row g-3 align-items-end">
@@ -177,16 +195,10 @@ require __DIR__ . '/includes/cabecalho.php';
                         </article>
                     </div>
                 </div>
-                <p class="texto-hash-apoio mt-3">Exibido apenas no ambiente didático. Em sistemas reais, o hash vai para o banco e nunca é mostrado ao usuário.</p>
-
-                <div class="painel-explicacao mt-4">
-                    <h3 class="h5">O que mudou?</h3>
-                    <p class="mb-2">Os valores são diferentes porque cada chamada a <code>password_hash()</code> gera um salt aleatório. O salt e os dados necessários para verificar a senha ficam no próprio hash.</p>
-                    <p class="mb-0">O hash é uma transformação de mão única: a verificação compara a senha digitada com o hash; ela não recupera uma senha original.</p>
-                </div>
 
                 <!-- O formulário envia apenas hashes e uma nova tentativa de senha ao PHP. -->
-                <form class="painel-formulario mt-4" action="demo-senha.php" method="post">
+                <form class="painel-formulario mt-4" action="demo-senha.php#laboratorio-senha" method="post">
+                    <input type="hidden" name="csrf_token" value="<?= htmlspecialchars($csrfToken, ENT_QUOTES, 'UTF-8') ?>">
                     <!-- name acao informa ao PHP que esta requisição verifica a nova tentativa. -->
                     <input type="hidden" name="acao" value="verificar">
                     <!-- name hash_gerado transporta o hash didático, sem incluir a senha original. -->
@@ -228,72 +240,6 @@ require __DIR__ . '/includes/cabecalho.php';
     </section>
     <!-- fim: seção gerar e comparar hashes -->
 
-    <!-- ===== SEÇÃO: LEITURA DO HASH ===== -->
-    <!-- aria-labelledby associa a seção explicativa ao título que a descreve. -->
-    <section class="secao-conteudo" aria-labelledby="titulo-leitura-hash">
-        <div class="site-container">
-            <div class="cabecalho-secao">
-                <h2 class="titulo-secao" id="titulo-leitura-hash">O hash pode ser salvo</h2>
-                <p class="texto-apoio">Em um sistema real, o banco recebe o hash, nunca a senha em texto puro. A aplicação consulta o hash salvo e chama <code>password_verify()</code> durante o login.</p>
-            </div>
-
-            <div class="row g-4">
-                <div class="col-12 col-lg-6">
-                    <article class="painel-explicacao h-100">
-                        <h3 class="h5">Estrutura didática</h3>
-                        <p>Em bcrypt, o texto do hash inclui o identificador do algoritmo, o custo, o salt e o resultado derivado. Outros algoritmos podem usar uma estrutura diferente.</p>
-                        <p class="mb-0"><code>PASSWORD_DEFAULT</code> pode mudar conforme versões futuras do PHP. Por isso, a coluna para guardar o hash deve aceitar pelo menos 255 caracteres.</p>
-                    </article>
-                </div>
-                <div class="col-12 col-lg-6">
-                    <article class="painel-explicacao h-100">
-                        <h3 class="h5">Exemplo conceitual em PHP</h3>
-                        <pre class="bloco-codigo"><code>// Usa somente uma senha fictícia no exemplo.
-$senha = 'ExemploDidatico123';
-// Cria o hash com o algoritmo padrão do PHP.
-$hash = password_hash($senha, PASSWORD_DEFAULT);
-// Confere uma tentativa sem recuperar a senha original.
-$confere = password_verify($senha, $hash);</code></pre>
-                    </article>
-                </div>
-            </div>
-        </div>
-    </section>
-    <!-- fim: seção leitura do hash -->
-
-    <!-- ===== SEÇÃO: ARMAZENAMENTO SQL ===== -->
-    <!-- aria-labelledby associa a seção SQL ao título que a descreve. -->
-    <section class="secao-conteudo secao-alternada" aria-labelledby="titulo-sql-senha">
-        <div class="site-container">
-            <div class="cabecalho-secao">
-                <h2 class="titulo-secao" id="titulo-sql-senha">Como o armazenamento seria preparado</h2>
-                <p class="texto-apoio">O trecho abaixo explica a estrutura e a consulta parametrizada. Esta plataforma não conecta nem grava em banco de dados.</p>
-            </div>
-            <div class="painel-explicacao">
-                <h3 class="h5">Estrutura SQL</h3>
-                <pre class="bloco-codigo"><code>-- Cria uma tabela para dados de demonstração de usuários.
-CREATE TABLE usuarios (
-    id INT AUTO_INCREMENT PRIMARY KEY, -- Identificador único de cada registro.
-    email VARCHAR(255) NOT NULL UNIQUE, -- E-mail obrigatório e sem duplicatas.
-    senha_hash VARCHAR(255) NOT NULL -- Hash da senha, sem guardar o texto original.
-);</code></pre>
-                <h3 class="h5 mt-4">INSERT preparado com PDO</h3>
-                <pre class="bloco-codigo"><code>// Prepara o INSERT sem concatenar valores recebidos.
-$consulta = $pdo-&gt;prepare(
-    'INSERT INTO usuarios (email, senha_hash) VALUES (:email, :senha_hash)'
-);
-// Envia o e-mail e o hash pelos parâmetros nomeados.
-$consulta-&gt;execute([
-    'email' =&gt; $email,
-    'senha_hash' =&gt; $hash
-]);</code></pre>
-                <p class="mb-0">O PHP enviaria os valores pelos parâmetros preparados. O texto da senha não deve ser incluído na tabela, no código de produção, em logs ou em mensagens de erro.</p>
-            </div>
-            <!-- target blank abre o manual em outra aba; rel protege a aba de origem. -->
-            <p class="referencias-php mt-4 mb-0">Referências oficiais: <a href="https://www.php.net/manual/pt_BR/function.password-hash.php" target="_blank" rel="noopener noreferrer">password_hash()</a> e <a href="https://www.php.net/manual/pt_BR/function.password-verify.php" target="_blank" rel="noopener noreferrer">password_verify()</a>.</p>
-        </div>
-    </section>
-    <!-- fim: seção armazenamento SQL -->
 </main>
 <!-- fim: conteúdo principal -->
 

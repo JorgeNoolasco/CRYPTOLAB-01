@@ -8,6 +8,21 @@
 
 // Define os dados editoriais que alimentam tanto os marcadores quanto os painéis.
 require __DIR__ . '/includes/marcos.php';
+require_once __DIR__ . '/app/controllers/CryptoController.php';
+foreach ($marcosHistoricos as &$marcoHistorico) {
+    if ($marcoHistorico['tipoDemo'] === '') {
+        continue;
+    }
+    try {
+        $marcoHistorico['exemploSaida'] = CryptoController::exemploHistorico(
+            $marcoHistorico['tipoDemo'],
+            $marcoHistorico['exemploEntrada']
+        );
+    } catch (Throwable) {
+        $marcoHistorico['exemploSaida'] = 'consulte a referência';
+    }
+}
+unset($marcoHistorico);
 // Usa uma função local para escapar qualquer texto dinâmico no contexto HTML.
 $escaparHtml = static fn (string $texto): string => htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
 // Informa ao cabeçalho compartilhado qual página está ativa.
@@ -44,12 +59,15 @@ require __DIR__ . '/includes/cabecalho.php';
                                     aria-controls="painel-<?= $escaparHtml($marco['id']) ?>"
                                     aria-selected="<?= $indiceMarco === 0 ? 'true' : 'false' ?>"
                                     tabindex="<?= $indiceMarco === 0 ? '0' : '-1' ?>"
-                                    data-marco-id="<?= $escaparHtml($marco['id']) ?>"
-                                    data-tipo-demo="<?= $escaparHtml($marco['tipoDemo']) ?>">
+                                    data-marco-id="<?= $escaparHtml($marco['id']) ?>">
                                     <span class="linha-marco-periodo"><?= $escaparHtml($marco['periodo']) ?></span>
                                     <span class="linha-marco-no" aria-hidden="true"><span class="material-symbols-outlined"><?= $escaparHtml($marco['icone']) ?></span></span>
                                     <span class="linha-marco-titulo"><?= $escaparHtml($marco['titulo']) ?></span>
-                                    <span class="linha-marco-exemplo"><span data-exemplo-entrada><?= $escaparHtml($marco['exemploEntrada']) ?></span><span aria-hidden="true"> → </span><code data-exemplo-saida>calculando…</code></span>
+                                    <?php if ($marco['exemploEntrada'] !== ''): ?>
+                                        <span class="linha-marco-exemplo"><span><?= $escaparHtml($marco['exemploEntrada']) ?></span><span aria-hidden="true"> → </span><code><?= $escaparHtml($marco['exemploSaida']) ?></code></span>
+                                    <?php else: ?>
+                                        <span class="linha-marco-exemplo">Ver referência em Técnicas</span>
+                                    <?php endif; ?>
                                 </button>
                             </li>
                         <?php endforeach; ?>

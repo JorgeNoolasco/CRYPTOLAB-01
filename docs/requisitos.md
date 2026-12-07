@@ -13,9 +13,11 @@
 - [x] Análise de frequência com estimativa identificada como aproximação.
 - [x] Simulação simplificada de rotor/reflector Enigma.
 - [x] Acordo Diffie–Hellman e RSA com valores pequenos, identificados como didáticos.
-- [x] AES-GCM, PBKDF2, salt aleatório e Base64 com Web Crypto.
+- [x] AES-GCM, PBKDF2, salt aleatório e Base64 processados no PHP com OpenSSL.
 - [x] SHA-256, comparação de entrada e demonstração de salt.
 - [x] Hash de senha em PHP com `password_hash()` e verificação com `password_verify()`.
+- [x] Experimentos enviados por POST com token CSRF, limites de entrada e saídas escapadas.
+- [x] JavaScript restrito à navegação e aos estados visuais dos componentes.
 
 ## Segurança, acessibilidade e documentação
 

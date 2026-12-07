@@ -109,7 +109,7 @@ function inicializarScrollSpy() {
         link.addEventListener('click', () => aplicarEstado(link.dataset.navSection));
     });
 
-    const idInicial = window.location.hash.slice(1);
+    const idInicial = window.location.href.split('#')[1]?.split('?')[0] ?? '';
     aplicarEstado(secoes.some((secao) => secao.id === idInicial) ? idInicial : 'inicio');
 
     const alturaCabecalho = document.querySelector('.site-header')?.getBoundingClientRect().height ?? 0;
