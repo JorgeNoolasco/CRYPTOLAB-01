@@ -23,9 +23,13 @@
         </div>
 
         <div class="col-12 col-lg-5">
-            <!-- Esta ilustração local preserva o espaço visual sem publicar uma imagem promocional de filme. -->
+            <!-- Imagem fornecida sobre Alan Turing, acima da demonstração ilustrativa. -->
             <figure class="hero-visual">
                 <figcaption class="hero-visual-legenda">Como uma mensagem pode ser protegida</figcaption>
+                <picture>
+                    <source srcset="assets/img/img_alan_turing.webp" type="image/webp">
+                    <img class="hero-protecao-imagem" src="assets/img/img_alan_turing.png" alt="Representação de Alan Turing diante de uma máquina de criptografia" width="1024" height="1024" loading="eager" decoding="async">
+                </picture>
                 <div class="fluxo-criptografico">
                     <div class="fluxo-bloco">
                         <span class="fluxo-rotulo">Mensagem original</span>
@@ -39,7 +43,6 @@
                     </div>
                 </div>
                 <p class="texto-apoio mb-0">
-                    A demonstração usa símbolos para ilustrar a ideia; ela não representa uma cifra real.
                 </p>
             </figure>
         </div>

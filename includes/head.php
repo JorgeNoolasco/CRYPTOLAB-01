@@ -9,18 +9,19 @@
 <!doctype html>
 <!-- lang informa aos recursos assistivos o idioma principal desta página. -->
 <html lang="pt-BR">
+
 <head>
     <!-- Define a codificação para exibir corretamente o português brasileiro. -->
     <meta charset="utf-8">
     <!-- Aplica a preferência salva ou a do sistema antes de carregar os estilos e pintar a página. -->
     <script>
-        (function () {
+        (function() {
             var tema = 'light';
             try {
                 var salvo = localStorage.getItem('cripto-laboratorio-tema');
-                tema = salvo === 'light' || salvo === 'dark'
-                    ? salvo
-                    : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                tema = salvo === 'light' || salvo === 'dark' ?
+                    salvo :
+                    (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
             } catch (erro) {
                 tema = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
             }
@@ -60,4 +61,5 @@
     <!-- Os scripts diferidos são executados após a leitura do documento HTML. -->
     <?php require __DIR__ . '/scripts.php'; ?>
 </head>
+
 <body>

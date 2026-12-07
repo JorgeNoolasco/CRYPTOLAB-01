@@ -320,6 +320,19 @@
     text-transform: uppercase;
 }
 
+/* Integra a imagem fornecida ao card nos temas claro e escuro. */
+.hero-protecao-imagem {
+    display: block;
+    width: 180px;
+    max-width: 100%;
+    max-height: 180px;
+    height: auto;
+    margin-inline: auto;
+    border: 1px solid var(--cor-borda);
+    border-radius: var(--raio-botao);
+    object-fit: contain;
+}
+
 /* Organiza a ilustração de fluxo em duas colunas de leitura. */
 .fluxo-criptografico {
     display: grid;
@@ -607,6 +620,11 @@
     .hero-visual {
         min-height: 280px;
         padding: var(--espaco-3);
+    }
+
+    .hero-protecao-imagem {
+        width: 140px;
+        max-height: 140px;
     }
 
     .fluxo-criptografico {

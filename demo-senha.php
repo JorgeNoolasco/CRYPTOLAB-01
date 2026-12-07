@@ -27,7 +27,7 @@ $paginaAtual = 'laboratorio';
 $erroGeracao = '';
 $erroVerificacao = '';
 $mensagemGeracao = '';
-            $hashGerado = '';
+$hashGerado = '';
 $segundoHashGerado = '';
 $resultadoPrimeiroHash = null;
 $resultadoSegundoHash = null;
@@ -44,7 +44,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         } else {
             $erroVerificacao = 'Não foi possível validar o formulário. Atualize a página e tente novamente.';
         }
-    // Gera dois hashes para demonstrar que cada um recebe um salt aleatório próprio.
+        // Gera dois hashes para demonstrar que cada um recebe um salt aleatório próprio.
     } elseif ($acao === 'gerar') {
         // Lê a senha enviada apenas para o processamento desta requisição.
         $senhaRecebida = filter_input(INPUT_POST, 'senha', FILTER_UNSAFE_RAW);
@@ -52,7 +52,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         // Rejeita campos ausentes, tipos inesperados e senhas vazias.
         if (!is_string($senhaRecebida) || $senhaRecebida === '') {
             $erroGeracao = 'Digite uma senha fictícia para gerar os hashes.';
-        // Limita a entrada para esta demonstração bcrypt, sem alterar silenciosamente a senha.
+            // Limita a entrada para esta demonstração bcrypt, sem alterar silenciosamente a senha.
         } elseif (strlen($senhaRecebida) > 72) {
             $erroGeracao = 'Use até 72 bytes nesta demonstração. O algoritmo padrão deste ambiente é bcrypt.';
         } else {
@@ -66,7 +66,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
 
         // Remove a referência local à senha logo após o processamento.
         unset($senhaRecebida);
-    // Verifica uma senha fictícia contra os dois hashes enviados pelo próprio formulário.
+        // Verifica uma senha fictícia contra os dois hashes enviados pelo próprio formulário.
     } elseif ($acao === 'verificar') {
         // Lê o texto digitado sem colocá-lo novamente no HTML de resposta.
         // Lê a tentativa sem devolvê-la ao HTML da resposta.
@@ -79,7 +79,7 @@ if (($_SERVER['REQUEST_METHOD'] ?? 'GET') === 'POST') {
         // Garante que os três campos esperados sejam textos não vazios.
         if (!is_string($senhaParaVerificar) || $senhaParaVerificar === '' || !is_string($hashGerado) || $hashGerado === '' || !is_string($segundoHashGerado) || $segundoHashGerado === '') {
             $erroVerificacao = 'Informe uma senha fictícia e gere os hashes novamente antes de verificar.';
-        // Mantém os campos ocultos limitados ao tamanho de coluna recomendado para PASSWORD_DEFAULT.
+            // Mantém os campos ocultos limitados ao tamanho de coluna recomendado para PASSWORD_DEFAULT.
         } elseif (strlen($hashGerado) > 255 || strlen($segundoHashGerado) > 255) {
             $erroVerificacao = 'Os hashes enviados não têm um tamanho válido. Gere novos hashes antes de verificar.';
         } elseif (strlen($senhaParaVerificar) > 72) {
@@ -161,7 +161,7 @@ require __DIR__ . '/includes/cabecalho.php';
 
             <?php if ($erroGeracao !== ''): ?>
                 <!-- role alert e aria-live anunciam o erro sem mover o foco da pessoa. -->
-            <!-- htmlspecialchars escapa a mensagem para impedir que conteúdo seja interpretado como HTML. -->
+                <!-- htmlspecialchars escapa a mensagem para impedir que conteúdo seja interpretado como HTML. -->
                 <div class="alert alert-danger mt-4" role="alert" aria-live="polite"><?= htmlspecialchars($erroGeracao, ENT_QUOTES, 'UTF-8') ?></div>
             <?php endif; ?>
 

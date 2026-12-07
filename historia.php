@@ -24,7 +24,7 @@ foreach ($marcosHistoricos as &$marcoHistorico) {
 }
 unset($marcoHistorico);
 // Usa uma função local para escapar qualquer texto dinâmico no contexto HTML.
-$escaparHtml = static fn (string $texto): string => htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
+$escaparHtml = static fn(string $texto): string => htmlspecialchars($texto, ENT_QUOTES, 'UTF-8');
 // Informa ao cabeçalho compartilhado qual página está ativa.
 $tituloPagina = 'História da criptografia | CRIPTO Laboratório';
 $descricaoPagina = 'Linha do tempo interativa com oito marcos da criptografia e demonstrações didáticas.';
