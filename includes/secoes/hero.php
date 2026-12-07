@@ -11,7 +11,6 @@
 <section class="hero-section" id="inicio" aria-labelledby="titulo-inicio">
     <div class="site-container row align-items-center g-5">
         <div class="col-12 col-lg-7 hero-copy">
-            <span class="hero-selo">Plataforma educacional de segurança digital</span>
             <h1 class="hero-titulo" id="titulo-inicio">A segurança começa pelo conhecimento.</h1>
             <p class="hero-descricao">
                 Explore o universo da criptografia, descubra como as informações são protegidas e
